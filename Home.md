@@ -1,3 +1,2 @@
-Welcome to the Conquest wiki!
+Welcome to the Conquest wiki home page!
 
-todo: crearte the page
