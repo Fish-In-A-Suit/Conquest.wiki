@@ -17,4 +17,6 @@ These are just some of my favourite pictures in low-poly style. The end result o
 ![low poly vikings pack](https://i.pinimg.com/564x/98/4f/1d/984f1d3b32ce054b269ef40c605b2a09.jpg)
 ![cherry tree](https://i.pinimg.com/564x/68/4f/64/684f641370797c767806692e23375be7.jpg)
 ![fire pit](https://i.pinimg.com/564x/69/ba/dd/69baddd0f8d7f70f9b63d2a7a537dadb.jpg)
+![logs](https://i.pinimg.com/564x/b4/92/59/b49259d09d61af1b83bc3f192d5c8aef.jpg)
+![desert](https://i.pinimg.com/564x/d6/26/c0/d626c000b429fdc5cea100f2bdfe4164.jpg)
 
