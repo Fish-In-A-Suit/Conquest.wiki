@@ -50,7 +50,8 @@ If a buffer is not present, then a glClear directed at that buffer has no effect
 
 This is the old way of using OpenGL. The modern way to render in OpenGL is to use VBO and shaders. Example of the old way:
 
-`        glBegin(GL_QUADS);
+`
+        glBegin(GL_QUADS);
             glColor4f(0, 1, 0, 0);
             glVertex3f(-0.5f, 0.5f, 0.5f);
             
