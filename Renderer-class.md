@@ -1,9 +1,9 @@
-# Difference between a framebuffer and a color buffer
+## Difference between a framebuffer and a color buffer
 The framebuffer contains (often) the depth, stencil, color, and accumulation buffers. The color buffers are the most important part, but they are only one part. You can create more color buffers, and you can also create more framebuffers in OpenGL.
 
 When you say "virtual framebuffer" that sometimes means a framebuffer which is not drawn to the screen (e.g., it is written to disk, or used as a texture).
 
-# void glClear(GLbitfield mask) 
+## void glClear(GLbitfield mask) 
 This method clears buffers to preset values. It sets the bitplane area of the window to values previously selected by **glClearColor**, **glClearIndex**, **glClearDepth**, **glClearStencil**, and **glClearAccum**. 
 
 The _**mask**_ parameter is "bitwise OR of masks that indicate the buffers to be cleared. The four masks are: _**GL_COLOR_BUFFER_BIT**_, _**GL_DEPTH_BUFFER_BIT**_, _**GL_ACCUM_BUFFER_BIT**_, _**GL_STENCIL_BUFFER_BIT**_. 
@@ -29,6 +29,9 @@ Indicates the stencil buffer.
 The value to which each buffer is cleared depends on the setting of the clear value for that buffer.
 
 If a buffer is not present, then a glClear directed at that buffer has no effect.
+
+## glBegin()
+[glBegin reference](http://docs.gl/gl3/glBegin)
 
 # Useful references
 * [OpenGL framebuffers](https://open.gl/framebuffers)
