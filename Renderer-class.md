@@ -1,11 +1,38 @@
-# Basics of rendering
+# 1. Theory of rendering
+Rendering or image synthesis is the automatic process of generating a photorealistic or non-photorealistic image from a 2D or 3D model (or models in what collectively could be called a scene file) by means of computer programs.
+
+## 1. 2. Rendering-related terminology
+- **Shading** – how the color and brightness of a surface varies with lighting
+- **Texture-mapping** – a method of applying detail to surfaces
+- **Bump-mapping** – a method of simulating small-scale bumpiness on surfaces
+- **Fogging/participating medium** – how light dims when passing through non-clear atmosphere or air
+- **Shadows** – the effect of obstructing light
+- **Soft shadows** – varying darkness caused by partially obscured light sources
+- **Reflection** – mirror-like or highly glossy reflection
+- **Transparency (optics), transparency (graphic) or opacity** – sharp transmission of light through solid objects
+- **Translucency** – highly scattered transmission of light through solid objects
+- **Refraction** – bending of light associated with transparency
+- **Diffraction** – bending, spreading, and interference of light passing by an object or aperture that disrupts the ray
+- **Indirect illumination** – surfaces illuminated by light reflected off other surfaces, rather than directly from a light source (also known as global illumination)
+- **Caustics** (a form of indirect illumination) – reflection of light off a shiny object, or focusing of light through a transparent object, to produce bright highlights on another object
+- **Depth of field** – objects appear blurry or out of focus when too far in front of or behind the object in focus
+- **Motion blur** – objects appear blurry due to high-speed motion, or the motion of the camera
+- **Non-photorealistic rendering** – rendering of scenes in an artistic style, intended to look like a painting or drawing
+
+
+
+# 2. Basics of OpenGL rendering
+Rendering in OpenGL 
+
+
 Rendering in OpenGL comes down to two main components: **vertex buffer** and **shader**. The vertex buffer is a buffer (an array of bytes in memory), which stores information about various vertices. The difference between the vertex buffer and a normal buffer (for example if an array of chars was to be created - that's a normal buffer - it just stores various bytes of information in memory) is that the vertex buffer resides of the GPU - in the video RAM. 
 
 So the process goes like: define data that represents the model (i. e. vertices), put it inside the GPU's RAM and issue a draw call (CPU: Hey, GPU! Read from that bunch of data that you've got and draw it on the screen!). Furthermore, we can define how the GPU interprets that data in the vertex buffer and puts it onto the screen. This is what the shader does. It is a program that runs on the GPU.
 
 Important: OpenGL operates as a state machine - it mustn't be treated as an object. Instead, you set a series of states. For example: Instead of saying "Hey, draw me a triangle", and passing in all of the stuff that OpenGL needs to draw that triangle, OpenGL knows already what it has to use to draw that triangle, as that is part of the state. You say: "I want you to select this buffer.", "I want you to select this shader.", "Now, draw a triangle." Based on which buffer and which shader is selected, that's going to determine what triangle gets drawn.
 
-# VBOs - Vertex Buffer Objects
+[SilverTiger rendering tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Rendering)
+## VBOs - Vertex Buffer Objects
 [Using VBOs](http://wiki.lwjgl.org/wiki/Using_Vertex_Buffer_Objects_(VBO).html)
 [Quad with draw array](http://wiki.lwjgl.org/wiki/The_Quad_with_DrawArrays.html)
 
@@ -76,6 +103,6 @@ This is the old way of using OpenGL. The modern way to render in OpenGL is to us
 		glEnd();
 		`
 
-# Useful references
+# 3. Useful references
 * [OpenGL framebuffers](https://open.gl/framebuffers)
 * [[yt] OpenGL color buffer](https://www.youtube.com/watch?v=S_xUgzFMIso)
