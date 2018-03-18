@@ -48,7 +48,36 @@ If a buffer is not present, then a glClear directed at that buffer has no effect
 ## glBegin() and glEnd()
 [glBegin reference](http://docs.gl/gl3/glBegin)
 
-This is the old way of using OpenGL. The modern way to render in OpenGL is to use VBO and shaders.
+This is the old way of using OpenGL. The modern way to render in OpenGL is to use VBO and shaders. Example of the old way:
+`		
+		/*the old way of rendering
+        glBegin(GL_QUADS);
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(-0.5f, 0.5f, 0.5f);
+            
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(0.5f, 0.5f, 0.5f);
+            
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(0.5f, -0.5f, 0.5f);
+            
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(-0.5f, -0.5f, 0.5f);
+        glEnd();
+        
+        //this draws a tri
+        glBegin(GL_TRIANGLES);
+            glColor4f(1, 0, 0, 0);
+            glVertex3f(-0.7f, -0.7f, 0.6f);
+        
+            glColor4f(1, 0, 0, 0);
+            glVertex3f(0.7f, 0.7f, 0.3f);
+        
+            glColor4f(1, 0, 0, 0);
+            glVertex3f(0.7f, -0.7f, 0.6f);
+		glEnd();
+		*/
+`
 
 # Useful references
 * [OpenGL framebuffers](https://open.gl/framebuffers)
