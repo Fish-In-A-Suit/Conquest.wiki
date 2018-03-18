@@ -32,3 +32,4 @@ If a buffer is not present, then a glClear directed at that buffer has no effect
 
 # Useful references
 * [OpenGL framebuffers](https://open.gl/framebuffers)
+* [[yt] OpenGL color buffer](https://www.youtube.com/watch?v=S_xUgzFMIso)
