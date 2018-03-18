@@ -1,3 +1,16 @@
+# Basics of rendering
+Rendering in OpenGL comes down to two main components: **vertex buffer** and **shader**. The vertex buffer is a buffer (an array of bytes in memory), which stores information about various vertices. The difference between the vertex buffer and a normal buffer (for example if an array of chars was to be created - that's a normal buffer - it just stores various bytes of information in memory) is that the vertex buffer resides of the GPU - in the video RAM. 
+
+So the process goes like: define data that represents the model (i. e. vertices), put it inside the GPU's RAM and issue a draw call (CPU: Hey, GPU! Read from that bunch of data that you've got and draw it on the screen!). Furthermore, we can define how the GPU interprets that data in the vertex buffer and puts it onto the screen. This is what the shader does. It is a program that runs on the GPU.
+
+Important: OpenGL operates as a state machine - it mustn't be treated as an object. Instead, you set a series of states. For example: Instead of saying "Hey, draw me a triangle", and passing in all of the stuff that OpenGL needs to draw that triangle, OpenGL knows already what it has to use to draw that triangle, as that is part of the state. You say: "I want you to select this buffer.", "I want you to select this shader.", "Now, draw a triangle." Based on which buffer and which shader is selected, that's going to determine what triangle gets drawn.
+
+
+
+
+
+
+
 ## Difference between a framebuffer and a color buffer
 The framebuffer contains (often) the depth, stencil, color, and accumulation buffers. The color buffers are the most important part, but they are only one part. You can create more color buffers, and you can also create more framebuffers in OpenGL.
 
@@ -30,8 +43,10 @@ The value to which each buffer is cleared depends on the setting of the clear va
 
 If a buffer is not present, then a glClear directed at that buffer has no effect.
 
-## glBegin()
+## glBegin() and glEnd()
 [glBegin reference](http://docs.gl/gl3/glBegin)
+
+This is the old way of using OpenGL. The modern way to render in OpenGL is to use VBO and shaders.
 
 # Useful references
 * [OpenGL framebuffers](https://open.gl/framebuffers)
