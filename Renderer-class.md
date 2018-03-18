@@ -5,7 +5,8 @@ So the process goes like: define data that represents the model (i. e. vertices)
 
 Important: OpenGL operates as a state machine - it mustn't be treated as an object. Instead, you set a series of states. For example: Instead of saying "Hey, draw me a triangle", and passing in all of the stuff that OpenGL needs to draw that triangle, OpenGL knows already what it has to use to draw that triangle, as that is part of the state. You say: "I want you to select this buffer.", "I want you to select this shader.", "Now, draw a triangle." Based on which buffer and which shader is selected, that's going to determine what triangle gets drawn.
 
-
+# VBOs - Vertex Buffer Objects
+[Using VBOs](http://wiki.lwjgl.org/wiki/Using_Vertex_Buffer_Objects_(VBO).html)
 
 
 
