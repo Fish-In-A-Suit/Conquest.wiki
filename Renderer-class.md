@@ -29,3 +29,6 @@ Indicates the stencil buffer.
 The value to which each buffer is cleared depends on the setting of the clear value for that buffer.
 
 If a buffer is not present, then a glClear directed at that buffer has no effect.
+
+# Useful references
+* [OpenGL framebuffers](https://open.gl/framebuffers)
