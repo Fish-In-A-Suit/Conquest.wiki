@@ -9,6 +9,7 @@ All of the explanation about this repository and the game can be found here:
 ## Repository-specific settings/principles
 1. [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
 2. [Principles of updating](https://github.com/Fish-In-A-Suit/Conquest/wiki/Principles-of-updating)
+3. [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
 
 ## Gallery
 These are just some of my favourite pictures in low-poly style. The end result of my game should look similar to the graphics presented in these pictures.
