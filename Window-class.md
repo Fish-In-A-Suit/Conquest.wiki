@@ -18,7 +18,7 @@
 ### Public methods
   - init()
 
-## Explanation
+## Theory
 This class deals with creating the window and initializing OpenGL context. Then, the **windowHandle** variable which holds the reference to the window object is set as public, so that it can be used elsewhere in the code, particularly the Main class.
 
 ### Why is the windowHandle of type long?
@@ -37,16 +37,18 @@ In Java, on the other hand, you first create an object reference of a particular
 
 Now with the basics under the hat, let's move on to the code explanation:
 
-  - **int WIDTH**: the width of the window
+##Explanation
+  - `int WIDTH`: the width of the window
  in pixels
-  - **int HEIGHT**: the height of the window in pixels
-  - **String TITLE**: the title of the window
+  - `int HEIGHT`: the height of the window in pixels
+  - `String TITLE`: the title of the window
 
-The main method provided by the Window class is **init()**. It is responsible for:
+The main method provided by the Window class is `init()`. It is responsible for:
   - initializing GLFW and checking if it was properly initialized
   - setting the window hints (those are some of the variables which determine the context - how OpenGL operates)
   - creating a window
   - handling failed window creation
+  - setting the key callback
   - centering the window to the centre of the screen
   - making the context current on the specified window
 
@@ -55,29 +57,29 @@ GLFW is initialized with the method **public static boolean glfwInit()**.
 
 Before most GLFW functions can be used, GLFW must be initialized, and before an application terminates GLFW should be terminated in order to free any resources allocated during or after initialization.
 
-If this function fails, it calls **glfwTerminate()** before returning. If it succeeds, you should call **glfwTerminate()** before the application exits.
+If this function fails, it calls `glfwTerminate()` before returning. If it succeeds, you should call `glfwTerminate()` before the application exits.
 
 There are two return values for this method:
-  - GL_TRUE (if initialization succeeded)
-  - GL_FALSE (initialization failed)
+  - **GL_TRUE** (if initialization succeeded)
+  - **GL_FALSE** (initialization failed)
 
 ### Setting up window hints
 Window hints are a way of determining properties of a to-be-created window and context. Some affect the window itself, others affect the framebuffer and context.
 
 Make sure to set the desired window hints BEFORE the creation of the window. 
 
-These hints are set to their default values at the point of GLFW initialization (glfwInit()). They can be set to different values manually, one by one:
+These hints are set to their default values at the point of GLFW initialization (`glfwInit()`). They can be set to different values manually, one by one:
 **glfwWindowHint(int hint, int value)**
 
 **hint** = the window hint name
-**value **= mainly GL_TRUE or GL_FALSE, look up the API for more different options... values are hint-specific!
+**value **= mainly **GL_TRUE** or **GL_FALSE**, look up the API for more different options... values are hint-specific!
 
 They can be reset to their default values all by once using:
-**glfwDefaultWindowHints()**
+`glfwDefaultWindowHints()`.
 
 Some of the more widely used window hints are:
-  - GL_RESIZABLE; *specifies whether the window can be resized*
-  - GL_VISIBLE; *specifies whether the window is visible*
+  - **GL_RESIZABLE**; specifies whether the window can be resized
+  - **GL_VISIBLE**; specifies whether the window is visible
 
 ### Creating the window
 The window and it's associated OpenGL context are created with the method:
