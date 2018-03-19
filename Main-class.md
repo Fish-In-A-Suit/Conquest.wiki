@@ -45,7 +45,7 @@ Inside `update()`, first all of the pending input events (keyboard, mouse, etc) 
 			} else {
 				keys[key] = false;
 			}
-		});`
+		  });`
 
 
 Then, the program checks whether the statement `window.keys[GLFW_KEY_SPACE == true]` evaluates to **true**. Here, the value of the **GLFW_KEY_SPACE** (which is respresented as an int) plays as an index in the array **keys[]**, and we are checking it's value, which had been set by the second parameter in the `glfwSetKeyCallback(...)` method in the _**Window**_ class.
