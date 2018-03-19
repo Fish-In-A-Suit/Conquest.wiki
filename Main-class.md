@@ -18,13 +18,13 @@
 ## Explanation
 This is the class from where the whole of the program starts.
 
-It implements the `Runnable` interface. This interface should be implemented by any class whose instances are intended to be executed by a thread. That class MUST define a method with no arguments `run()`.
+It implements the _**Runnable**_ interface. This interface should be implemented by any class whose instances are intended to be executed by a thread. That class MUST define a method with no arguments `run()`.
 
-The `Runnable` interface provides only one method, and that is `run()`. Starting the thread (executing the `start()` method on a *Thread* object) causes the object's `run()` method to be called in a separately executing thread.
+The `Runnable` interface provides only one method, and that is `run()`. Starting the thread (executing the `start()` method on a _**Thread**_ object) causes the object's `run()` method to be called in a separately executing thread.
 
  In the `main()` method, a new instance of class **Main** is created and then immediately called it's `start()` method.
 
-The **start()** method first sets the **running** variable to true (which will be used later by the **run()** method). Then, it creates a reference to an object of type **Thread** called **renderingThread**. This is done through the following constructor for *Thread* class:
+The `start()` method first sets the `running` variable to **true** (which will be used later by the `run()` method). Then, it creates a reference to an object of type _**Thread**_ called **renderingThread**. This is done through the following constructor for *Thread* class:
 
 **Thread(Runnable target, String name)**
 
