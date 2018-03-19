@@ -5,7 +5,7 @@ Well, hello there! The Conquest is a **low-poly** 3D game. The details about gam
 So what is meant with low-poly? Please take a look at the Gallery at the bottom of this page.
 
 All of the explanation about this repository and the game can be found here:
-## Repository-specific settings/principles
+## Guide
 1. [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
 2. [Principles of updating](https://github.com/Fish-In-A-Suit/Conquest/wiki/Principles-of-updating)
 3. [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
