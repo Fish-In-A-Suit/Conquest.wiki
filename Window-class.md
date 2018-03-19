@@ -37,7 +37,7 @@ In Java, on the other hand, you first create an object reference of a particular
 
 Now with the basics under the hat, let's move on to the code explanation:
 
-##Explanation
+## Explanation
   - `int WIDTH`: the width of the window
  in pixels
   - `int HEIGHT`: the height of the window in pixels
@@ -71,8 +71,8 @@ Make sure to set the desired window hints BEFORE the creation of the window.
 These hints are set to their default values at the point of GLFW initialization (`glfwInit()`). They can be set to different values manually, one by one:
 **glfwWindowHint(int hint, int value)**
 
-**hint** = the window hint name
-**value **= mainly **GL_TRUE** or **GL_FALSE**, look up the API for more different options... values are hint-specific!
+  - **hint** = the window hint name
+  - **value **= mainly **GL_TRUE** or **GL_FALSE**, look up the API for more different options... values are hint-specific!
 
 They can be reset to their default values all by once using:
 `glfwDefaultWindowHints()`.
@@ -86,23 +86,20 @@ The window and it's associated OpenGL context are created with the method:
 
 **public static long glfwCreateWindow(int width, int height, String title, long monitor, long share)**
 
-This method returns type long which corresponds to the memory address of the window. Therefore, it's safe to create a variable that holds this long address in your code:
+This method returns type **long** which corresponds to the memory address of the window. Therefore, it's safe to create a variable that holds this long address in your code:
 
-*windowHandle = glfwCreateWindow(...)*
+`windowHandle = glfwCreateWindow(...)`
 
-**NOTE** Before you can use the context, you need to make it current!
+**NOTE:** Before you can use the context, you need to make it current!
 
-If monitor is set to null, then the created window will be in windowed mode. If you want to create a fullscreen window, you should specify the primary monitor as the *monitor* parameter inside the glfwCreateWindow(...) method. 
-
-
-Once the window is created, you can switch it between windowed and fullscreen mode using **glfwSetWindowMonitor(...)** //trivial for current knowledge, look it up later
+If monitor is set to null, then the created window will be in windowed mode. If you want to create a fullscreen window, you should specify the primary monitor as the **monitor** parameter inside the `glfwCreateWindow(...)` method. 
 
 ### Handle failed window creation
-Failed window creation throws a **RuntimeException**.
+Failed window creation throws a _**RuntimeException**_.
 
 RuntimeException is the superclass of those exceptions that can be thrown during the normal operation of the Java Virtual Machine.
 
-RuntimeException and its subclasses are unchecked exceptions. Unchecked exceptions do not need to be declared in a method or constructor's throws clause if they can be thrown by the execution of the method.
+RuntimeException and its subclasses are **unchecked exceptions**. Unchecked exceptions do not need to be declared in a method or constructor's throws clause if they can be thrown by the execution of the method.
 
 A runtime exception can be created with the constructor:
 
