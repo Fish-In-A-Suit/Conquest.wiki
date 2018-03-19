@@ -37,8 +37,7 @@ Inside the `run()` method, first the `init()` method of _**Window**_ is called (
 Then, the main loop is started if boolean **running** is **true** (`while(running){}`). 
 Inside the `while(running){}` loop, first all updates are collected via `update()`. Then, a new image is rendered on screen via `render()`.
 
-Inside `update()`, first all of the pending input events (keyboard, mouse, etc) are collected by `glfwPollEvents()`.
-//MODIFY THIS, AS ITS NOW DEPRECATED: Simultaneously, if a key is pressed of course, the `invoke()` method from the _**Input class is called and true/false are assigned whether a specific key was pressed or released.
+Inside `update()`, first all of the pending input events (keyboard, mouse, etc) are collected by `glfwPollEvents()`. Simultaneously, if a key is pressed, the `invoke(...)` which is "hidden" in the second parameter of `glfwSetKeyCallback(...)` is activates and the code inside it executed.
 
 Then, the program checks whether the statement `window.keys[GLFW_KEY_SPACE == true]` evaluates to **true**. Here, the value of the **GLFW_KEY_SPACE** (which is respresented as an int) plays as an index in the array **keys[]**, and we are checking it's value, which had been set by the second parameter in the `glfwSetKeyCallback(...)` method in the _**Window**_ class.
 
