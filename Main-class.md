@@ -30,7 +30,7 @@ The `start()` method first sets the `running` variable to **true** (which will b
 
 The target parameter must be an object which implements the _**Runnable**_ interface - in our example; target is set to **this**, which corresponds to the _**Main**_ object which calls the method.
 
-Then, the `start()` method of that thread object is called, which "indirectly" calls the `run()` method. The `run()` method is provided by the _**Runnable**_ interface. All of the code that resides within the ~run()` method will be executed on the **renderingThread**. 
+Then, the `start()` method of that thread object is called, which "indirectly" calls the `run()` method. The `run()` method is provided by the _**Runnable**_ interface. All of the code that resides within the `run()` method will be executed on the **renderingThread**. 
 
 Inside the `run()` method, first the `init()` method of _**Window**_ is called (`window.init()`).
 
