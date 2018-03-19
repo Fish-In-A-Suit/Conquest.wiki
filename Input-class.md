@@ -1,1 +1,1 @@
-As of snapshot 0.2, this class is deprecated. I've used lambda expressions to pass the parameters of invoke(...) method directly to the glfwSetKeyCallback(...) method.
+As of snapshot 0.2, this class is deprecated. I've used lambda expressions to pass the parameters of **invoke(...)** method directly to the **glfwSetKeyCallback(...)** method.
