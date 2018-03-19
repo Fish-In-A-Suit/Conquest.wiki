@@ -24,29 +24,23 @@ The `Runnable` interface provides only one method, and that is `run()`. Starting
 
  In the `main()` method, a new instance of class **Main** is created and then immediately called it's `start()` method.
 
-The `start()` method first sets the `running` variable to **true** (which will be used later by the `run()` method). Then, it creates a reference to an object of type _**Thread**_ called **renderingThread**. This is done through the following constructor for *Thread* class:
+The `start()` method first sets the `running` variable to **true** (which will be used later by the `run()` method). Then, it creates a reference to an object of type _**Thread**_ called **renderingThread**. This is done through the following constructor for _**Thread**_ class:
 
 **Thread(Runnable target, String name)**
 
-The target parameter must be an object which implements the **Runnable** interface - in our example; target is set to **this**, which corresponds to the **Main** object.
+The target parameter must be an object which implements the _**Runnable**_ interface - in our example; target is set to **this**, which corresponds to the _**Main**_ object which calls the method.
 
-Then, the *start()* method of that thread object is called, which "indirectly" calls the **run()** method. The **run()** method is provided by the **Runnable** interface. All of the code that resides within the run method will be executed on the **renderingThread**. 
+Then, the `start()` method of that thread object is called, which "indirectly" calls the `run()` method. The `run()` method is provided by the _**Runnable**_ interface. All of the code that resides within the ~run()` method will be executed on the **renderingThread**. 
 
-Inside the **run** method, first the init() method of the window is called (*window.init()*). This sets up the window. 
+Inside the `run()` method, first the `init()` method of _**Window**_ is called (`window.init()`).
 
-Then, the main loop is started if boolean **running** is **true** (*while(running){}*). 
+Then, the main loop is started if boolean **running** is **true** (`while(running){}`). 
+Inside the `while(running){}` loop, first all updates are collected via `update()`. Then, a new image is rendered on screen via `render()`.
 
-Inside the *while(running){}* loop, first all updates are collected via **update()**. Then, a new image is rendered on screen via **render()**.
+Inside `update()`, first all of the pending input events (keyboard, mouse, etc) are collected by `glfwPollEvents()`.
+//MODIFY THIS, AS ITS NOW DEPRECATED: Simultaneously, if a key is pressed of course, the `invoke()` method from the _**Input class is called and true/false are assigned whether a specific key was pressed or released.
 
-Inside **update()**, first all of the pending input events (keyboard, mouse, etc) are collected by **glfwPollEvents()**. Simultaneously, if a key is pressed of course, the invoke method from the Input class is called and true/false are assigned whether a specific key was pressed or released.
-
-Then, the program checks whether the statement *Input.keys[GLFW_KEY_SPACE]* evaluates to **true**. Here, the value of the **GLFW_KEY_SPACE** (which is respresented as an int) plays as an index in the array **keys**, and we are checking it's value, which had been set by the invoke(...) method in the Input class. If it is true, then execute the code inside of the if statement:
-
--------------------------------------------------------------
-if (Input.keys[GLFW_KEY_SPACE]) {
-			System.out.println("SPACEBAR was pressed");
-		}
--------------------------------------------------------------
+Then, the program checks whether the statement `window.keys[GLFW_KEY_SPACE == true]` evaluates to **true**. Here, the value of the **GLFW_KEY_SPACE** (which is respresented as an int) plays as an index in the array **keys[]**, and we are checking it's value, which had been set by the second parameter in the `glfwSetKeyCallback(...)` method in the _**Window**_ class.
 
 
 
