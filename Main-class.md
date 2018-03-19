@@ -38,8 +38,9 @@ Then, the main loop is started if boolean **running** is **true** (`while(runnin
 Inside the `while(running){}` loop, first all updates are collected via `update()`. Then, a new image is rendered on screen via `render()`.
 
 Inside `update()`, first all of the pending input events (keyboard, mouse, etc) are collected by `glfwPollEvents()`. Simultaneously, if a key is pressed, the `invoke(...)` which is "hidden" in the second parameter of `glfwSetKeyCallback(...)` is activated and the code inside it executed:
-glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
-			`if (action != GLFW_RELEASE) {
+
+                `glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
+			if (action != GLFW_RELEASE) {
 				keys[key] = true;
 			} else {
 				keys[key] = false;
