@@ -146,24 +146,24 @@ This method  returns the current video mode (hence, the return type is _**GLFWVi
 The method 
 **public static GLFWmonitor glfwGetPrimaryMonitor()** returns the primary monitor (and we need to pass that as a parameter to `glfwGetVideoMode()`).
 
-The monitor object is represented as an opaque type _**GLFWmonitor**_. What the hell was just told!? -> GLFWmonitor is a "**struct**", meaning that it holds several private values which we can acces via methods (such as `height()` and `width()`)
+The monitor object is represented as an opaque type _**GLFWmonitor**_. What the hell was just told!? -> GLFWmonitor is a "**struct**", meaning that it holds several private values which we can acces via methods (such as `width()` and `height`).
 
-//THEORY: ---------------------------------------------
-
--------------------------------------------------------------
 ### Handle window failed creation
 todo
+
 ### Position the window
-The properties of the monitor are captured inside the GLFWVidMode struct (which we assigned the reference/pointer called vidmode). 
+The properties of the monitor are captured inside the _**GLFWVidMode**_ struct (which we assigned the reference/pointer called **vidmode**). 
 
 The height and width of the window can be expressed in screen coordinates like so:
-  - vidmode.height()
-  - vidmode.width()
+  - `vidmode.height()`
+  - `vidmode.width()`
 
-To position the window to the center of the screen, for example, you need to subtract the WIDTH and HEIGHT of window from the width and height of the screen and divide that by two.
+To position the window to the center of the screen, you need to subtract the width and height of window from the width and height of the screen and divide that by two.
 
 Poisition the window using the following method:
-**public static void glfwSetWindowPos(window, xpos, ypos)**, where window represents the variable that holds the information about the window object, xpos and ypos represent the x and y coordibates of the screen.
+**public static void glfwSetWindowPos(window, xpos, ypos)**, where:
+  - **window** represents the variable that holds the information (therefore, is a pointer) about the window's memory location 
+  - **xpos** and **ypos** represent the x and y coordibates of the screen (expressed in screen pixels)
 
 ### Set up a key callback
 To get the input events, you need to create a new GLFWKeyCallback object. To start getting input you will need to set a key callback to GLFW using your GLFWKeyCallback object. 
