@@ -102,6 +102,7 @@ The body can be either a single expression or a statement block. In the expressi
 
 Now, three different approaches will be shown of implementing a Runnable object and starting it's thread:
 Approach one: create and start a thread by creating an anonymous class that implements the _**Runnable**_ interface.
+http://www.codejava.net/java-core/the-java-language/java-8-lambda-runnable-example
 ```
 Runnable task1 = new Runnable(){
     @Override
