@@ -27,12 +27,12 @@ Shouldn't it be an object? LWJGL is an extension library for OpenGL (which was w
 ### Difference between C and Java methods
 C is a function (method) - oriented language, while Java is object oriented. In C you therefore pass an "object" reference as a parameter. This looks like:
 
-*glfwMakeContextCurrent(long window)*
+_**glfwMakeContextCurrent(long window)**_
 
 In Java, on the other hand, you first create an object reference of a particular type/class and then call the type-specific methods of that class through the reference created.
 
-*Window window = new Window();*
-*window.makeContextCurrent();*
+`Window window = new Window();`
+`window.makeContextCurrent();`
 (only as an example)
 
 Now with the basics under the hat, let's move on to the code explanation:
@@ -42,6 +42,7 @@ Now with the basics under the hat, let's move on to the code explanation:
  in pixels
   - `int HEIGHT`: the height of the window in pixels
   - `String TITLE`: the title of the window
+
 
 The main method provided by the Window class is `init()`. It is responsible for:
   - initializing GLFW and checking if it was properly initialized
