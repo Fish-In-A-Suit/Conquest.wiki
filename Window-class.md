@@ -62,8 +62,10 @@ In Java, anonymous inner classes provide a way to implement classes that may occ
 
 `JButton testButton = new JButton("Test Button");
  testButton.addActionListener(new ActionListener(){
-    @Override public void ActionPerformes
- }
+    @Override public void ActionPerformed(ActionEvent ae) {
+        Syste.out.println("Click detected");
+    }
+ }`
 
 ### Lambda expressions
 Lambda expressions are an important feature to Java 8. They provide a clear and concise way to reresent a clear and concise method interface using an expression. 
