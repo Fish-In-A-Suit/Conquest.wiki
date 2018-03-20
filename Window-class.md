@@ -54,6 +54,15 @@ A **pointer** is a variable (or object) whose value refers to (or points to) an 
 
 An **opaque pointer** is a pointer referencing an opaque type (class).
 
+###Anonymous inner classes
+"the basic element of understanding lambda expressions"
+
+### Lambda expressions
+Lambda expressions are an important feature to Java 8. They provide a clear and concise way to reresent a clear and concise method interface using an expression. 
+
+###Difference between an expression and a statement
+todo: https://www.thoughtco.com/expression-2034097
+
 ## Explanation
   - `int WIDTH`: the width of the window
  in pixels
