@@ -94,8 +94,9 @@ Lambda expressions are an important feature to Java 8. They provide a clear and 
 
 Lambda expressions address the bulkiness of anonymous inner classes by converting five lines of code into a single statement. They consist of the following parts:
 
-| argument list | operator | body |
-| ------------- | -------- |
+| argument list | arrow token | body |
+| ------------- | ----------- | ---- |
+| (int x, int y)|     ->      | x + y|
 
 ###Difference between an expression and a statement
 todo: https://www.thoughtco.com/expression-2034097
