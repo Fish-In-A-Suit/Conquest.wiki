@@ -32,6 +32,7 @@ _**glfwMakeContextCurrent(long window)**_
 In Java, on the other hand, you first create an object reference of a particular type/class and then call the type-specific methods of that class through the reference created.
 
 `Window window = new Window();`
+
 `window.makeContextCurrent();`
 (only as an example)
 
@@ -56,6 +57,8 @@ An **opaque pointer** is a pointer referencing an opaque type (class).
 
 ###Anonymous inner classes
 "the basic element of understanding lambda expressions"
+
+In Java, anonymous inner classes provide a way to implement classes that may occur only once in an application. For example, in a standard Swing or JavaFX application a number of event handlers are required for keyboard and mouse events. Rather than writing a separate event-handling class for each event, you can write something like this:
 
 ### Lambda expressions
 Lambda expressions are an important feature to Java 8. They provide a clear and concise way to reresent a clear and concise method interface using an expression. 
