@@ -55,7 +55,7 @@ A **pointer** is a variable (or object) whose value refers to (or points to) an 
 
 An **opaque pointer** is a pointer referencing an opaque type (class).
 
-###Anonymous inner classes
+### Anonymous inner classes
 "the basic element of understanding lambda expressions"
 
 In Java, anonymous inner classes provide a way to implement classes that may occur only once in an application. For example, in a standard Swing or JavaFX application a number of event handlers are required for keyboard and mouse events. Rather than writing a separate event-handling class for each event, you can write something like this:
