@@ -59,14 +59,16 @@ An **opaque pointer** is a pointer referencing an opaque type (class).
 "the basic element of understanding lambda expressions"
 
 In Java, anonymous inner classes provide a way to implement classes that may occur only once in an application. For example, in a standard Swing or JavaFX application a number of event handlers are required for keyboard and mouse events. Rather than writing a separate event-handling class for each event, you can write something like this:
-
-`JButton testButton = new JButton("Test Button");
+```
+JButton testButton = new JButton("Test Button");
 testButton.addActionListener(new ActionListener(){
  @Override public void ActionPerformed(ActionEvent ae) {
-     Syste.out.println("Click detected");
+     System.out.println("Click detected");
  }
 }
-`
+```
+
+Otherwise, a separate class that implements _**ActionListener**_ is required for each event. By creating the class in place where it is needed, the code is a little easier to read. This is also used with the _**GLFWKeyCallback**_ class - instead of creating a separate _**Input**_ class (which is now deprecated in my code) to provide the functionality of _**GLFWKeyCallback**_, you "create an inner class" (IMPROVE THIS SENTENCE AS THIS IS NOT QUITE CORRECT DUE TO THE FACT THAT LAMBDA EXPRESSIONS ARE USED).
 
 
 ### Lambda expressions
