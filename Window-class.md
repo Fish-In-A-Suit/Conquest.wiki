@@ -115,20 +115,20 @@ The properties of a monitor are captured inside the video mode of that monitor. 
 
 To capture the properties of a monitor, first create a reference to the GLFWVidMode class:
 
-*GLFWVidMode vidmode ... (1)*
+`GLFWVidMode vidmode` ... (1)*
 
 then, to assign the reference vidmode the current video mode of a monitor:
 
-(1) ... * = glfwGetVideoMode(glfwGetPrimaryMonitor());*
+(1) ... `= glfwGetVideoMode(glfwGetPrimaryMonitor());`*  
 
-**public static GLFWvidmode glfwGetVideoMode(GLFWmonitor monitor)**:
+`public static GLFWvidmode glfwGetVideoMode(GLFWmonitor monitor)`:
 
-This method  returns the current video mode (hence, the return type is **GLFWVidMode**) of the specified monitor, or NULL, if an error occurred.
+This method  returns the current video mode (hence, the return type is _**GLFWVidMode**_) of the specified monitor, or **NULL**, if an error occurred.
 
 The method 
-**public static GLFWmonitor glfwGetPrimaryMonitor()** returns the primary monitor which (and we need to pass that in inside glfwGetVideoMode()).
+**public static GLFWmonitor glfwGetPrimaryMonitor()** returns the primary monitor (and we need to pass that as a parameter to `glfwGetVideoMode()`).
 
-The monitor object is represented as an opaque type **GLFWmonitor**. What the hell was just told!? -> GLFWmonitor is just a struct, meaning that it holds several private values which we can acces via methods (such as *height()* and *width()*)
+The monitor object is represented as an opaque type _**GLFWmonitor**_. What the hell was just told!? -> GLFWmonitor is a "**struct**", meaning that it holds several private values which we can acces via methods (such as `height()` and `width()`)
 
 //THEORY: ---------------------------------------------
 In computer science, an **opaque data** type is a data type whose concrete **data structure** is not defined in an interface. This enforces information hiding, since its values can only be manipulated by calling subroutines that have access to the missing information. The concrete representation of the type is hidden from its users, and the visible implementation is incomplete. A data type whose representation is visible is called **transparent** (opposite to opaque).
