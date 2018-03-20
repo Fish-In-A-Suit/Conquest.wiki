@@ -166,23 +166,23 @@ Poisition the window using the following method:
   - **xpos** and **ypos** represent the x and y coordibates of the screen (expressed in screen pixels)
 
 ### Set up a key callback
-To get the input events, you need to create a new GLFWKeyCallback object. To start getting input you will need to set a key callback to GLFW using your GLFWKeyCallback object. 
+**DEPRECATED:**
+> To get the input events, you need to create a new _**GLFWKeyCallback**_ object. To start getting input you will need to set a key callback to GLFW using that GLFWKeyCallback object. 
 
-**glfwSetKeyCallback(long window, GLFWkeyfun cbfun);**
+> **glfwSetKeyCallback(long window, GLFWkeyfun cbfun);**
 
-This method sets the key callback of the specified window, which is called when a key is pressed, repeated or released.
+> This method sets the key callback of the specified window, which is called when a key is pressed, repeated or released.
 
-You pass in a window handle as the first parameter and an instance of a class which implements the GLFWKeyCallback with the method invoke(...) as the second parameter.
+> You pass in a window handle as the first parameter and an instance of a class which implements the _**GLFWKeyCallback**_ with the method `invoke(...)` as the second parameter.
 
-The key callback is called every time a key is pressed, released or held. The information about the event is sent off to the invoke(...) method, inside which code is written to handle that event.
+> The key callback is called every time a key is pressed, released or held. The information about the event is sent off to the `invoke(...)` method, inside which code is written to handle that event.
 
 todo: research: typedef void GLFWkeyfun
 
 Another way of achieving the same effect is to use lambda expressions:
--------------------------------------------------------------
-glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
-}));
--------------------------------------------------------------
+`glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
+}));`
+
 
 ### Make the context current
 Think of a context as an object that holds all of OpenGL; when a context is destroyed, OpenGL is destroyed. It comprises various resources/variables, such as:
