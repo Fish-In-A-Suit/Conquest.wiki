@@ -98,7 +98,22 @@ Lambda expressions address the bulkiness of anonymous inner classes by convertin
 | ------------- | ----------- | ---- |
 | (int x, int y)|     ->      | x + y|
 
-###Difference between an expression and a statement
+The body can be either a single expression or a statement block. In the expression form, the body is simply evaluated and returned. In the block form, the body is evaluated like a method body and a return statement returns control to the caller of the anonymous method.
+
+Now, three different approaches will be shown of implementing a Runnable object and starting it's thread:
+Approach one: create and start a thread by creating an anonymous class that implements the _**Runnable**_ interface.
+```
+Runnable task1 = new Runnable(){
+    @Override
+    public void run(){
+        System.out.println("Task #1 is running");
+    }
+};
+Thread thread1 = new Thread(task1);
+thread1.start();
+```
+
+### Difference between an expression and a statement
 todo: https://www.thoughtco.com/expression-2034097
 
 ## Explanation
