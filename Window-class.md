@@ -70,6 +70,16 @@ testButton.addActionListener(new ActionListener(){
 
 Otherwise, a separate class that implements _**ActionListener**_ is required for each event. By creating the class in place where it is needed, the code is a little easier to read. This is also used with the _**GLFWKeyCallback**_ class - instead of creating a separate _**Input**_ class (which is now deprecated in my code) to provide the functionality of _**GLFWKeyCallback**_, you "create an inner class" (IMPROVE THIS SENTENCE AS THIS IS NOT QUITE CORRECT DUE TO THE FACT THAT LAMBDA EXPRESSIONS ARE USED).
 
+The interface of _**ActionListener**_ looks something like:
+```
+package java.awt.event;
+import java.util.EventListener;
+
+    public interface ActionListener extends EventListener {
+        public void actionPerformed(ActionEvent e);
+    }
+```
+
 
 ### Lambda expressions
 Lambda expressions are an important feature to Java 8. They provide a clear and concise way to reresent a clear and concise method interface using an expression. 
