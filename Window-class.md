@@ -202,19 +202,7 @@ RuntimeException and its subclasses are **unchecked exceptions**. Unchecked exce
 
 A runtime exception can be created with the constructor:
 
-**RuntimeException(String message)** - it constructs a new runtime exception with the specified message.
-
-### Set the key callback
-
-```
-glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
-	if (action != GLFW_RELEASE) {
-		keys[key] = true;
-	} else {
-		keys[key] = false;
-	}
-});
-```
+**RuntimeException(String message)** - it constructs a new runtime exception with the specified 
 
 ### Position the window to the center of the screen
 The process of doing it:
@@ -241,10 +229,6 @@ The method
 
 The monitor object is represented as an opaque type _**GLFWmonitor**_. What the hell was just told!? -> GLFWmonitor is a "**struct**", meaning that it holds several private values which we can acces via methods (such as `width()` and `height`).
 
-### Handle window failed creation
-todo
-
-### Position the window
 The properties of the monitor are captured inside the _**GLFWVidMode**_ struct (which we assigned the reference/pointer called **vidmode**). 
 
 The height and width of the window can be expressed in screen coordinates like so:
@@ -275,6 +259,17 @@ Another way of achieving the same effect is to use lambda expressions:
 
 ```glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
 }));```
+
+or: 
+```
+glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
+	if (action != GLFW_RELEASE) {
+		keys[key] = true;
+	} else {
+		keys[key] = false;
+	}
+});
+```
 
 
 ### Make the context current
