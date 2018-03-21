@@ -97,12 +97,12 @@ Lambda expressions address the bulkiness of anonymous inner classes by convertin
 | argument list | arrow token | body |
 | ------------- | ----------- | ---- |
 | (int x, int y)|     ->      | x + y|
+The argument list refers to the method of the interface which you're trying to use lambda expressions for. For example, if you wanted to acces the `run()` method of the _**Runnable**_ interface, you'd write ` () -> System.out.println("lel");`. Whereas, if you're trying to use the `invoke(long window, int key, int scancode, int mods)` method of the GLFWKeyCallbackI interfact with lambdas, you'd write: `(long window, int key, int scancode, iny mods) -> {/block of code/}`
 
 The body can be either a single expression or a statement block. In the expression form, the body is simply evaluated and returned. In the block form, the body is evaluated like a method body and a return statement returns control to the caller of the anonymous method.
 
 Now, three different approaches will be shown of implementing a Runnable object and starting it's thread:
-Approach one: create and start a thread by creating an anonymous class that implements the _**Runnable**_ interface.
-http://www.codejava.net/java-core/the-java-language/java-8-lambda-runnable-example
+Approach one: create and start a thread by creating an anonymous class that implements the _**Runnable**_ interface:
 ```
 Runnable task1 = new Runnable(){
     @Override
@@ -112,6 +112,23 @@ Runnable task1 = new Runnable(){
 };
 Thread thread1 = new Thread(task1);
 thread1.start();
+```
+
+Or pass the anonymous class directly in the thread constructor:
+```
+Thread thread1 = new Thread(new Runnable() {
+    @Override
+    public void run(){
+        System.out.println("Task #1 is running");
+    }
+});
+thread1.start();
+```
+
+Now, for the part with lambda expressions:
+```
+Runnable task2 = () -> { System.out.println("Task #2 is running"); };
+new Thread(task2).start();
 ```
 
 ### Difference between an expression and a statement
