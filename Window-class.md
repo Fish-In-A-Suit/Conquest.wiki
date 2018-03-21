@@ -303,7 +303,7 @@ Instances of GLCapabilities can be created with the `GL.createCapabilities()` me
 
 To create a new instance of _**GLCapabilities**_, call the method `GL.crateCapabilities()` and make sure that the glfwContext is already created.
 
-
+### Enabling and disabling various gl capabilities
 
 
 # Depth test theory
