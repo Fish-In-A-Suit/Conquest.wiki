@@ -299,7 +299,9 @@ In order for any OpenGL commands to work, a context must be current; all OpenGL 
 To make the context current, use the **public static void glfwMakeContextCurrent(long window)** method. Pass in windowHandle.
 
 ## Create the GL capabilities - enable OpenGL methods to be called
-Instances of GLCapabilities can be created with the `GL.createCapabilities()` method. An OpenGL context must be current in the current thread before it is called.  When the aforementioned method is called, a new instance of _**GLCapabilities**_ is created.
+Instances of GLCapabilities can be created with the `GL.createCapabilities()` method. An OpenGL context must be current in the current thread before it is called.  When the aforementioned method is called, a new instance of _**GLCapabilities**_ is created. A complete reference for the GLCapabilities class can be seen [here](https://javadoc.lwjgl.org/org/lwjgl/opengl/GLCapabilities.html).
+
+To create a new instance of _**GLCapabilities**_, call the method `GL.crateCapabilities()` and make sure that the glfwContext is already created.
 
 
 
