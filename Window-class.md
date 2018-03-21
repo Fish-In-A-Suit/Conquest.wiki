@@ -298,6 +298,8 @@ In order for any OpenGL commands to work, a context must be current; all OpenGL 
 
 To make the context current, use the **public static void glfwMakeContextCurrent(long window)** method. Pass in windowHandle.
 
+##Create the GL capabilities
+
 
 
 
