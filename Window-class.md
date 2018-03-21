@@ -204,6 +204,18 @@ A runtime exception can be created with the constructor:
 
 **RuntimeException(String message)** - it constructs a new runtime exception with the specified message.
 
+### Set the key callback
+
+```
+glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
+	if (action != GLFW_RELEASE) {
+		keys[key] = true;
+	} else {
+		keys[key] = false;
+	}
+});
+```
+
 ### Position the window to the center of the screen
 The process of doing it:
   - get the properties of the video mode of the monitor
@@ -258,11 +270,11 @@ Poisition the window using the following method:
 
 > The key callback is called every time a key is pressed, released or held. The information about the event is sent off to the `invoke(...)` method, inside which code is written to handle that event.
 
-todo: research: typedef void GLFWkeyfun
 
 Another way of achieving the same effect is to use lambda expressions:
-`glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
-}));`
+
+```glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
+}));```
 
 
 ### Make the context current
