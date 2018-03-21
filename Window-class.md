@@ -18,7 +18,7 @@
 ### Public methods
   - init()
 
-## Theory
+## Prerequisites/theory
 This class deals with creating the window and initializing OpenGL context. Then, the **windowHandle** variable which holds the reference to the window object is set as public, so that it can be used elsewhere in the code, particularly the Main class.
 
 ### Why is the windowHandle of type long?
