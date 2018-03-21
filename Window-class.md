@@ -257,10 +257,18 @@ Poisition the window using the following method:
 
 Another way of achieving the same effect is to use lambda expressions:
 
-```glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
-}));```
+```
+glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
+        if (action != GLFW_RELEASE) {
+		keys[key] = true;
+	} else {
+		keys[key] = false;
+	}
+}));
+```
 
 or: 
+
 ```
 glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
 	if (action != GLFW_RELEASE) {
