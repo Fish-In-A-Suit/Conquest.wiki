@@ -97,6 +97,7 @@ Lambda expressions address the bulkiness of anonymous inner classes by convertin
 | argument list | arrow token | body |
 | ------------- | ----------- | ---- |
 | (int x, int y)|     ->      | x + y|
+
 The argument list refers to the method of the interface which you're trying to use lambda expressions for. For example, if you wanted to acces the `run()` method of the _**Runnable**_ interface, you'd write ` () -> System.out.println("lel");`. Whereas, if you're trying to use the `invoke(long window, int key, int scancode, int mods)` method of the GLFWKeyCallbackI interfact with lambdas, you'd write: `(long window, int key, int scancode, iny mods) -> {/block of code/}`
 
 The body can be either a single expression or a statement block. In the expression form, the body is simply evaluated and returned. In the block form, the body is evaluated like a method body and a return statement returns control to the caller of the anonymous method.
