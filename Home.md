@@ -1,6 +1,6 @@
 Welcome to the Conquest wiki!
 ## Introduction
-Well, hello there! The Conquest is a **low-poly** 3D game. The details about gameplay will remain a secret just yet, as the main game engine code still has to be written before I can go on to implementing the gamplay itself.
+Well, hello there! The Conquest is a **low-poly** 3D game. The details about gameplay will remain a secret just yet, as the main game engine code still has to be written before I can go on to implement the gamplay itself.
 
 So what is meant with low-poly? Please take a look at the Gallery at the bottom of this page.
 
