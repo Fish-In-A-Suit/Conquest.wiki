@@ -132,6 +132,10 @@ Runnable task2 = () -> { System.out.println("Task #2 is running"); };
 new Thread(task2).start();
 ```
 
+### Depth test
+todo
+[Depth test](https://www.khronos.org/opengl/wiki/Depth_Test)
+
 ### Difference between an expression and a statement
 todo: https://www.thoughtco.com/expression-2034097
 
@@ -303,8 +307,7 @@ Instances of GLCapabilities can be created with the `GL.createCapabilities()` me
 
 To create a new instance of _**GLCapabilities**_, call the method `GL.crateCapabilities()` and make sure that the glfwContext is already created.
 
-### Enabling and disabling various gl capabilities
-
-
-# Depth test theory
-[Depth test](https://www.khronos.org/opengl/wiki/Depth_Test)
+## Enabling and disabling various gl capabilities
+`glEnable` and `glDisable` enable and disable various capabilities. Use `glIsEnabled` or `glGet` to determine the current setting of any capability. The initial value for each capability with the exception of **GL_DITHER** and **GL_MULTISAMPLE** is **GL_FALSE**.
+Both glEnable and glDisable take a single argument, cap, which can assume one of the [following values](https://www.khronos.org/registry/OpenGL-Refpages/gl2.1/xhtml/glEnable.xml). Here, only the values that are used in my code will be explained:
+* **GL_DEPTH_TEST: If enabled, do depth comparisons and update the depth buffer.
