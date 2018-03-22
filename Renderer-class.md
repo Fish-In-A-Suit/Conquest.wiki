@@ -23,7 +23,10 @@ Rendering or image synthesis is the automatic process of generating a photoreali
 
 ## 1. 3. OpenGL rendering
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
+
 This image depicts the programmable OpenGL rendering pipeline. Back in the day it was fixed so the programmers were quite restrained regarding rendering. Although it's now more comprehensive, it provides much more flexibility than the fixed rendering pipeline.
+
+### 1. 3. 1. Vertex speicification
 
 
 Rendering in OpenGL comes down to two main components: **vertex buffer** and **shader**. The vertex buffer is a buffer (an array of bytes in memory), which stores information about various vertices. The difference between the vertex buffer and a normal buffer (for example if an array of chars was to be created - that's a normal buffer - it just stores various bytes of information in memory) is that the vertex buffer resides of the GPU - in the video RAM. 
