@@ -59,7 +59,7 @@ An **opaque pointer** is a pointer referencing an opaque type (class).
 "the basic element of understanding lambda expressions"
 
 In Java, anonymous inner classes provide a way to implement classes that may occur only once in an application. For example, in a standard Swing or JavaFX application a number of event handlers are required for keyboard and mouse events. Rather than writing a separate event-handling class for each event, you can write something like this:
-```
+```java
 JButton testButton = new JButton("Test Button");
 testButton.addActionListener(new ActionListener(){
  @Override public void ActionPerformed(ActionEvent ae) {
@@ -71,7 +71,7 @@ testButton.addActionListener(new ActionListener(){
 Otherwise, a separate class that implements _**ActionListener**_ is required for each event. By creating the class in place where it is needed, the code is a little easier to read. This is also used with the _**GLFWKeyCallback**_ class - instead of creating a separate _**Input**_ class (which is now deprecated in my code) to provide the functionality of _**GLFWKeyCallback**_, you "create an inner class" with the use of lambda expressions.
 
 The interface of _**ActionListener**_ looks something like:
-```
+```java
 package java.awt.event;
 import java.util.EventListener;
 
@@ -104,7 +104,7 @@ The body can be either a single expression or a statement block. In the expressi
 
 Now, three different approaches will be shown of implementing a Runnable object and starting it's thread:
 Approach one: create and start a thread by creating an anonymous class that implements the _**Runnable**_ interface:
-```
+```java
 Runnable task1 = new Runnable(){
     @Override
     public void run(){
@@ -116,7 +116,7 @@ thread1.start();
 ```
 
 Or pass the anonymous class directly in the thread constructor:
-```
+```java
 Thread thread1 = new Thread(new Runnable() {
     @Override
     public void run(){
@@ -127,7 +127,7 @@ thread1.start();
 ```
 
 Now, for the part with lambda expressions:
-```
+```java
 Runnable task2 = () -> { System.out.println("Task #2 is running"); };
 new Thread(task2).start();
 ```
@@ -261,7 +261,7 @@ Poisition the window using the following method:
 
 Another way of achieving the same effect is to use lambda expressions:
 
-```
+```java
 glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
         if (action != GLFW_RELEASE) {
 		keys[key] = true;
@@ -273,7 +273,7 @@ glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, sc
 
 or: 
 
-```
+```java
 glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
 	if (action != GLFW_RELEASE) {
 		keys[key] = true;
