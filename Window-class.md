@@ -310,4 +310,4 @@ To create a new instance of _**GLCapabilities**_, call the method `GL.crateCapab
 ## Enabling and disabling various gl capabilities
 `glEnable` and `glDisable` enable and disable various capabilities. Use `glIsEnabled` or `glGet` to determine the current setting of any capability. The initial value for each capability with the exception of **GL_DITHER** and **GL_MULTISAMPLE** is **GL_FALSE**.
 Both glEnable and glDisable take a single argument, cap, which can assume one of the [following values](https://www.khronos.org/registry/OpenGL-Refpages/gl2.1/xhtml/glEnable.xml). Here, only the values that are used in my code will be explained:
-* **GL_DEPTH_TEST: If enabled, do depth comparisons and update the depth buffer.
+* **GL_DEPTH_TEST**: If enabled, do depth comparisons and update the depth buffer.
