@@ -1,16 +1,23 @@
 Welcome to the Conquest wiki!
-## Introduction
+# Introduction
 Well, hello there! The Conquest is a **low-poly** 3D game. The details about gameplay will remain a secret just yet, as the main game engine code still has to be written before I can go on to implement the gamplay itself.
 
 So what is meant with low-poly? Please take a look at the Gallery at the bottom of this page.
 
 All of the explanation about this repository and the game can be found here:
-## Guide
+# Guide
 1. [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
 2. [Principles of updating](https://github.com/Fish-In-A-Suit/Conquest/wiki/Principles-of-updating)
 3. [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
 
-## Gallery
+# Specifications
+  - rendering method used: flat shading
+  - rendering API: LWJGL (OpenGL)
+
+# Gameplay
+todo
+
+# Gallery
 These are just some of my favourite pictures in low-poly style. The end result of my game should look similar to the graphics presented in these pictures.
 
 ![low poly forest](https://i.pinimg.com/564x/23/d8/3d/23d83d1ad657d41cff75ff19645759af.jpg)
