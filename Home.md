@@ -8,7 +8,8 @@ All of the explanation about this repository and the game can be found here:
 # Guide
 1. [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
 2. [Principles of updating](https://github.com/Fish-In-A-Suit/Conquest/wiki/Principles-of-updating)
-3. [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
+3. [Toolbox](https://github.com/Fish-In-A-Suit/Conquest/wiki/Toolbox)
+4. [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
 
 # Specifications
   - rendering method used: flat shading
