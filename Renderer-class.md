@@ -27,6 +27,14 @@ The English language (a natural language) has **tokens** 'A-Z/0-9/,;"...' which 
 
 Consider this brick-and-mortar example: Imagine if you set out to build a house, the basic materials you might use are: sand, iron, wood, cement, water (just four for simplicity). Anything you build out of these 4 or 5+ items would be **CONSTRUCT**, which in turn helps you build your house.
 
+A language construct is a piece of language syntax. For example, the following is a language construct in C that lets you control the flow of a program:
+```C
+if ( condition ) {
+  /* when condition is true */
+} else {
+  /* when condition is false */
+}
+```
 ## 1. 4. OpenGL rendering pipeline
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
 
