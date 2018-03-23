@@ -19,16 +19,20 @@ Rendering or image synthesis is the automatic process of generating a photoreali
 - **Motion blur** – objects appear blurry due to high-speed motion, or the motion of the camera
 - **Non-photorealistic rendering** – rendering of scenes in an artistic style, intended to look like a painting or drawing
 
+## 1. 3. Prerequisite knowledge
+### 1. 3. 1. What does "construct" mean in terms of programming?
+First, you need to understand that a **constructed language** is a language which was developed for human-like communication, instead of having developed naturally.
 
+The English language (a natural language) has **tokens** 'A-Z/0-9/,;"...' which we use to build **WORDS** and we use language rules to build sentences out of words. So, in the English language a construct is what we build out of tokens.
 
-## 1. 3. OpenGL rendering
+Consider this brick-and-mortar example: Imagine if you set out to build a house, the basic materials you might use are: sand, iron, wood, cement, water (just four for simplicity). Anything you build out of these 4 or 5+ items would be **CONSTRUCT**, which in turn helps you build your house.
+
+## 1. 4. OpenGL rendering pipeline
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
 
 This image depicts the programmable OpenGL rendering pipeline. Back in the day it was fixed so the programmers were quite restrained regarding rendering. Although it's now more comprehensive, it provides much more flexibility than the fixed rendering pipeline.
 
-### 1. 3. 1. Vertex speicification
-
-
+### 1. 4. 1. Vertex speicification
 Rendering in OpenGL comes down to two main components: **vertex buffer** and **shader**. The vertex buffer is a buffer (an array of bytes in memory), which stores information about various vertices. The difference between the vertex buffer and a normal buffer (for example if an array of chars was to be created - that's a normal buffer - it just stores various bytes of information in memory) is that the vertex buffer resides of the GPU - in the video RAM. 
 
 So the process goes like: define data that represents the model (i. e. vertices), put it inside the GPU's RAM and issue a draw call (CPU: Hey, GPU! Read from that bunch of data that you've got and draw it on the screen!). Furthermore, we can define how the GPU interprets that data in the vertex buffer and puts it onto the screen. This is what the shader does. It is a program that runs on the GPU.
