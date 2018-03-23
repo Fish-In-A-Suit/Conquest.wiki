@@ -47,12 +47,23 @@ OpenGL is defined as a **state machine**. The various API calls change the OpenG
 To create an object, you generate the **object's name** (which is represented as an **integer** - the reference must be an int). This creates a reference to that object. However, this does not necessarily create the object's state data. For most object types, the object will only contain its default state when it is first bound to the context; **until it is bound, attempting to use it will fail.**
 
 The methods to generate object names are of the form **glGen***, where * is the object's type in plural form (for example, **glGenVertexArrays**). All methods have the same signature:
-`void glGen*(GLsizei n, GLuint * objects)`
+`void glGen*(GLsizei n, GLuint * objects)`.
 
 This method generates **n** objects of the given type, storing them in the array given by the **objects** parameter. This allows you to create multiple objects with one call.
 
 An object name is always a **GLuint**. These names are not pointers, nor should you assume that they are. They are references, numbers that identify an object. They can be any 32-bit unsigned integer except 0. The **GLsizei** is a 32 bit non-negative integer. The **GLuint** and **GLsizei** are just one of the many OpenGL data types, which can be seen [here](https://www.khronos.org/opengl/wiki/OpenGL_Type).
 
+Once you are finished with an object, you should delete it. The methods for performing object deletion are of type **glDelete***, using the same naming convention as the methods for creating objects:
+`void glDelete*(GLsizei n, const GLUuint *objects);`
+
+**1. 3. 2. 2. OBJECT USAGE - BINDING THEM TO THE CONTEXT**
+Because objects in OpenGL are defined as a collections of state, to modify objects, you must first bind them to the OpenGL context. Binding objects to the context causes the state in them to be set to be the current context's state. This means that any functions that change the state governed by that object will simply change the state within the object, thus preserving that state.
+
+Binding a newly generated object name will create new state for that object. In some cases, the target to which it is first bound (see below) will affect properties of the newly created state for the object.
+
+Different objects have different binding functions. They do share a naming convention and general parameters:` void glBind*(GLenum targed, GLuint object);`
+  - the * is the type of the object and the **object** is the object to be bound
+  - The **target​** is where different object types differ. Some objects can be bound to multiple targets in the context, while others can only be bound to a single specific place. For example, a buffer object can be bound as an array buffer, index buffer, pixel buffer, transform buffer, or various other possibilities. 
 ## 1. 4. OpenGL rendering pipeline
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
 
