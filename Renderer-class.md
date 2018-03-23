@@ -43,7 +43,15 @@ OpenGL is defined as a **state machine**. The various API calls change the OpenG
 
 > For example: Instead of saying "Hey, draw me a triangle", and passing in all of the stuff that OpenGL needs to draw that triangle, OpenGL knows already what it has to use to draw that triangle, as that is part of the state. You say: "I want you to select this buffer.", "I want you to select this shader.", "Now, draw a triangle." Based on which buffer and which shader is selected, that's going to determine what triangle gets drawn.
 
+**1. 3. 2. 1. OBJECT CREATION AND DESTRUCTION:**
+To create an object, you generate the **object's name** (which is represented as an **integer** - the reference must be an int). This creates a reference to that object. However, this does not necessarily create the object's state data. For most object types, the object will only contain its default state when it is first bound to the context; **until it is bound, attempting to use it will fail.**
 
+The methods to generate object names are of the form **glGen***, where * is the object's type in plural form (for example, **glGenVertexArrays**). All methods have the same signature:
+`void glGen*(GLsizei n, GLuint * objects)`
+
+This method generates **n** objects of the given type, storing them in the array given by the **objects** parameter. This allows you to create multiple objects with one call.
+
+An object name is always a **GLuint**. These names are not pointers, nor should you assume that they are. They are references, numbers that identify an object. They can be any 32-bit unsigned integer except 0. The **GLsizei** is a 32 bit non-negative integer. The **GLuint** and **GLsizei** are just one of the many OpenGL data types, which can be seen [here](https://www.khronos.org/opengl/wiki/OpenGL_Type).
 
 ## 1. 4. OpenGL rendering pipeline
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
