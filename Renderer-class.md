@@ -37,7 +37,7 @@ if ( condition ) {
 ```
 
 ### 1. 3. 2. OpenGL object
-An **OpenGL Object** is an **OpenGL construct** that contains some state. When they are bound to the context, the state that they contain is mapped into the context's state. Thus, changes to context state will be stored in this object, and functions that act on this context state will use the state stored in the object.
+An **OpenGL Object** is an **OpenGL construct** that contains some state. When they (objects) are bound to the context, the state that they contain is mapped into the context's state. Thus, changes to context state will be stored in this object, and functions that act on this context state will use the state stored in the object.
 
 OpenGL is defined as a **state machine**. The various API calls change the OpenGL state, query some part of that state, or cause OpenGL to use its current state to render something. Because of this, an OpenGL object mustn't be treated as a regular object. Instead, you set a series of states. 
 
@@ -56,7 +56,7 @@ An object name is always a **GLuint**. These names are not pointers, nor should 
 Once you are finished with an object, you should delete it. The methods for performing object deletion are of type **glDelete***, using the same naming convention as the methods for creating objects:
 `void glDelete*(GLsizei n, const GLUuint *objects);`
 
-**1. 3. 2. 2. OBJECT USAGE - BINDING THEM TO THE CONTEXT**
+**1. 3. 2. 2. OBJECT USAGE - BINDING IT TO THE CONTEXT**
 Because objects in OpenGL are defined as a collections of state, to modify objects, you must first bind them to the OpenGL context. Binding objects to the context causes the state in them to be set to be the current context's state. This means that any functions that change the state governed by that object will simply change the state within the object, thus preserving that state.
 
 Binding a newly generated object name will create new state for that object. In some cases, the target to which it is first bound (see below) will affect properties of the newly created state for the object.
@@ -64,6 +64,20 @@ Binding a newly generated object name will create new state for that object. In 
 Different objects have different binding functions. They do share a naming convention and general parameters:` void glBind*(GLenum targed, GLuint object);`
   - the * is the type of the object and the **object** is the object to be bound
   - The **target​** is where different object types differ. Some objects can be bound to multiple targets in the context, while others can only be bound to a single specific place. For example, a buffer object can be bound as an array buffer, index buffer, pixel buffer, transform buffer, or various other possibilities. 
+
+### 1. 3. 2. 3. Buffer object
+Buffer objects are OpenGL objects that store an array of memory allocated by the OpenGL context (aka the GPU). They can be used to store [vertex data](https://www.khronos.org/opengl/wiki/Vertex_Specification#Vertex_Buffer_Object) = VBO, [pixel data retrieved from images or the framebuffer](https://www.khronos.org/opengl/wiki/Pixel_Buffer_Object), [etc](https://www.khronos.org/opengl/wiki/Buffer_Object#General_use).
+- Creating buffer objects: **void glGenBuffers(GLsizei n, GLuint buffers)**
+  - **n**: specifies the number of buffer object names to be generated
+  - **buffers**: specifies an array in which the generated buffer object names are stored.
+- Deleting buffer objects: **void glDeleteBuffers(GLsizei n, cont GLuint buffers)**
+  - **n**: specifies the number of buffer objects to be deleted
+  - **buffers**: specifies an array of buffer objects to be deleted
+- Binding buffer objects: **void glBindBuffer(enum target, uint bufferName)**
+  - **target:** specifies the target buffer object and must be one of the following for example (**GL_ARRAY_BUFFER** or **GL_UNIFORM_BUFFER**). Take a look [here](https://www.khronos.org/opengl/wiki/GLAPI/glBindBuffer) to see all of the possible **target** values
+  - **buffer**: specifies thge name of a buffer object
+
+
 ## 1. 4. OpenGL rendering pipeline
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
 
