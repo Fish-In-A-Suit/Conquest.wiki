@@ -77,6 +77,33 @@ Buffer objects are OpenGL objects that store an array of memory allocated by the
   - **target:** specifies the target buffer object and must be one of the following for example (**GL_ARRAY_BUFFER** or **GL_UNIFORM_BUFFER**). Take a look [here](https://www.khronos.org/opengl/wiki/GLAPI/glBindBuffer) to see all of the possible **target** values
   - **buffer**: specifies thge name of a buffer object
 
+Buffer objects hold memory. This memory must be allocated before it can be uploaded or used. There are two ways to allocate storage for buffer objects: **mutable** or **immutable**. Allocating immutable storage for a buffer changes how you can interact with the buffer object.
+
+To create **MUTABLE STORAGE** for a buffer object, use: **void glBufferData(enum target, sizeiptr size, const void *data, enum usage)**
+- **target** parameter is just like the one for glBindBuffer; it says which bound buffer to modify
+- **size** represents how many bytes you want to allocate in this buffer object
+- **data** parameter is a pointer to user memory that will be copied into the buffer object's data store. If this value is **NULL**, then no copying will occur, and the buffer object's data will be undefined
+- **usage** specifies the expected usage pattern of the data store. The symbolic constant must be GL_STREAM_DRAW, GL_STREAM_READ, GL_STREAM_COPY, GL_STATIC_DRAW, GL_STATIC_READ, GL_STATIC_COPY, GL_DYNAMIC_DRAW, GL_DYNAMIC_READ, or GL_DYNAMIC_COPY
+
+**glBufferData** creates a new **data store** (a repository for persistently storing and managing collections of data) for the buffer object currently bound to **target​**. Any pre-existing data store is deleted. The new data store is created with the specified size​ in bytes and usage​. If **data​** is not **NULL**, the data store is initialized with data from this pointer. In its initial state, the new data store is not mapped, it has a NULL mapped pointer, and its mapped access is **GL_READ_WRITE**.
+
+**usage​** is a hint to the GL implementation as to how a buffer object's data store will be accessed. This enables the GL implementation to make more intelligent decisions that may significantly impact buffer object performance. It does not, however, constrain the actual usage of the data store. usage​ can be broken down into two parts: first, **the frequency of access** (modification and usage), and second, the **nature of that access**. The frequency of access may be one of these:
+- **STREAM**: The data store contents will be modified once and used at most a few times.
+- **STATIC**: The data store contents will be modified once and used many times.
+- **DYNAMIC**: The data store contents will be modified repeatedly and used many times.
+
+The nature of access may be one of these:
+- **DRAW**: The data store contents are modified by the application, and used as the source for GL drawing and image specification commands - the user will be writing data to the buffer, but the user will not read it
+- **READ**: The data store contents are modified by reading data from the GL, and used to return that data when queried by the application - the user will not be writing data, but will be reading it back
+- **COPY**: The data store contents are modified by reading data from the GL, and used as the source for GL drawing and image specification commands - the user will be neither writing nor reading data
+
+
+DRAW is useful for, as the name suggests, drawing. The user is uploading data, but only the GL is reading it. Buffer objects holding vertex data are generally specified as DRAW, though there can be exceptions.
+
+READ is used when a buffer object is used as the destination for OpenGL commands. This could be rendering to a Buffer Texture, using arbitrary writes to buffer textures, doing a pixel transfer into a buffer object, using Transform Feedback, or any other OpenGL operation that writes to buffer objects.
+
+COPY is used when a buffer object is used to pass data from one place in OpenGL to another. For example, you can read image data into a buffer (you've got an image and perform a read operation on it: the OpenGL reads data from the picture and puts it inside the buffer object), then use that image data as vertex data in a draw call. Your code never actually sends data to the buffer directly, nor does it read data back. You can also use Transform Feedback to achieve the same thing in a more direct way. You have the feedback data go to a buffer object, then use that buffer object as vertex data. And while the user is causing the buffer to be updated via rendering commands, at no time is the user directly either reading from or writing to the buffer's storage.
+
 
 ## 1. 4. OpenGL rendering pipeline
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
