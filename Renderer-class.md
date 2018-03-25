@@ -114,7 +114,7 @@ A Vertex Array Object (VAO) is an OpenGL Object that stores all of the state nee
   - **n**: specifies the number of vertex array object names to generate
   - **arrays**: specifies an array in which the generated vertex array object names are stored
 
-- Deletion: **void glDeleteVertexArrays(GLsizei n​, const GLuint *arrays​);**
+- Deletion: **void glDeleteVertexArrays(GLsizei n​, const GLuint arrays​);**
   - **n**: specifies the number of vertex array object names to generate
   - **arrays**: specifies the address of an array containing the n​ names of the objects to be deleted
 
@@ -126,6 +126,7 @@ A Vertex Array Object (VAO) is an OpenGL Object that stores all of the state nee
 **glBindVertexArray(...)** binds the vertex array object with name **array​**. **array**​ is the name of a vertex array object previously returned from a call to **glGenVertexArrays(...)**, or **zero** to break (to unbind) the existing vertex array object binding.
 
 ## 2. 2. Vertex buffer objects
+A Vertex Buffer Object (VBO) is the common term for a normal Buffer Object when it is used as a source for vertex array data.
 
 ## 2. 3. Shaders
 
