@@ -107,6 +107,9 @@ The nature of access may be one of these:
 # 2. Rendering with LWJGL (OpenGL)
 Submitting vertex data for rendering requires creating a stream of vertices, and then telling OpenGL how to interpret that stream. It stores the **format of the vertex data** as well as the **Buffer Objects (VBOs)** providing the vertex data arrays.
 
+## 2. 1. Vertex array object
+A Vertex Array Object (VAO) is an OpenGL Object that stores all of the state needed to supply vertex data. 
+
 - Creation: **void glGenVertexArrays(GLsizei n​, GLuint arrays​);**
   - **n**: specifies the number of vertex array object names to generate
   - **arrays**: specifies an array in which the generated vertex array object names are stored
@@ -122,10 +125,6 @@ Submitting vertex data for rendering requires creating a stream of vertices, and
 
 **glBindVertexArray(...)** binds the vertex array object with name **array​**. **array**​ is the name of a vertex array object previously returned from a call to **glGenVertexArrays(...)**, or **zero** to break (to unbind) the existing vertex array object binding.
 
-
-
-## 2. 1. Vertex array object
-A Vertex Array Object (VAO) is an OpenGL Object that stores all of the state needed to supply vertex data. 
 ## 2. 2. Vertex buffer objects
 
 ## 2. 3. Shaders
