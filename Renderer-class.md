@@ -79,7 +79,7 @@ Buffer objects are OpenGL objects that store an array of memory allocated by the
 
 Buffer objects hold memory. This memory must be allocated before it can be uploaded or used. There are two ways to allocate storage for buffer objects: **mutable** or **immutable**. Allocating immutable storage for a buffer changes how you can interact with the buffer object.
 
-To create **MUTABLE STORAGE** for a buffer object, use: **void glBufferData(enum target, sizeiptr size, const void *data, enum usage)**
+To create **MUTABLE STORAGE** for a buffer object, use: **void glBufferData(enum target, sizeiptr size, const void data, enum usage)**
 - **target** parameter is just like the one for glBindBuffer; it says which bound buffer to modify
 - **size** represents how many bytes you want to allocate in this buffer object
 - **data** parameter is a pointer to user memory that will be copied into the buffer object's data store. If this value is **NULL**, then no copying will occur, and the buffer object's data will be undefined
