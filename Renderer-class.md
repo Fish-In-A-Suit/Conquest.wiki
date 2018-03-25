@@ -65,7 +65,7 @@ Different objects have different binding functions. They do share a naming conve
   - the * is the type of the object and the **object** is the object to be bound
   - The **target​** is where different object types differ. Some objects can be bound to multiple targets in the context, while others can only be bound to a single specific place. For example, a buffer object can be bound as an array buffer, index buffer, pixel buffer, transform buffer, or various other possibilities. 
 
-### 1. 3. 2. 3. Buffer object
+**1. 3. 2. 3. Buffer object**
 Buffer objects are OpenGL objects that store an array of memory allocated by the OpenGL context (aka the GPU). They can be used to store [vertex data](https://www.khronos.org/opengl/wiki/Vertex_Specification#Vertex_Buffer_Object) = VBO, [pixel data retrieved from images or the framebuffer](https://www.khronos.org/opengl/wiki/Pixel_Buffer_Object), [etc](https://www.khronos.org/opengl/wiki/Buffer_Object#General_use).
 - Creating buffer objects: **void glGenBuffers(GLsizei n, GLuint buffers)**
   - **n**: specifies the number of buffer object names to be generated
@@ -98,11 +98,38 @@ The nature of access may be one of these:
 - **COPY**: The data store contents are modified by reading data from the GL, and used as the source for GL drawing and image specification commands - the user will be neither writing nor reading data
 
 
-DRAW is useful for, as the name suggests, drawing. The user is uploading data, but only the GL is reading it. Buffer objects holding vertex data are generally specified as DRAW, though there can be exceptions.
+**DRAW** is useful for, as the name suggests, drawing. The user is uploading data, but only the GL is reading it. Buffer objects holding vertex data are generally specified as DRAW, though there can be exceptions.
 
-READ is used when a buffer object is used as the destination for OpenGL commands. This could be rendering to a Buffer Texture, using arbitrary writes to buffer textures, doing a pixel transfer into a buffer object, using Transform Feedback, or any other OpenGL operation that writes to buffer objects.
+**READ** is used when a buffer object is used as the destination for OpenGL commands. This could be rendering to a Buffer Texture, using arbitrary writes to buffer textures, doing a pixel transfer into a buffer object, using Transform Feedback, or any other OpenGL operation that writes to buffer objects.
 
-COPY is used when a buffer object is used to pass data from one place in OpenGL to another. For example, you can read image data into a buffer (you've got an image and perform a read operation on it: the OpenGL reads data from the picture and puts it inside the buffer object), then use that image data as vertex data in a draw call. Your code never actually sends data to the buffer directly, nor does it read data back. You can also use Transform Feedback to achieve the same thing in a more direct way. You have the feedback data go to a buffer object, then use that buffer object as vertex data. And while the user is causing the buffer to be updated via rendering commands, at no time is the user directly either reading from or writing to the buffer's storage.
+**COPY** is used when a buffer object is used to pass data from one place in OpenGL to another. For example, you can read image data into a buffer (you've got an image and perform a read operation on it: the OpenGL reads data from the picture and puts it inside the buffer object), then use that image data as vertex data in a draw call. Your code never actually sends data to the buffer directly, nor does it read data back. You can also use Transform Feedback to achieve the same thing in a more direct way. You have the feedback data go to a buffer object, then use that buffer object as vertex data. And while the user is causing the buffer to be updated via rendering commands, at no time is the user directly either reading from or writing to the buffer's storage.
+
+# 2. Rendering with LWJGL (OpenGL)
+Submitting vertex data for rendering requires creating a stream of vertices, and then telling OpenGL how to interpret that stream. It stores the **format of the vertex data** as well as the **Buffer Objects (VBOs)** providing the vertex data arrays.
+
+- Creation: **void glGenVertexArrays(GLsizei n​, GLuint arrays​);**
+  - **n**: specifies the number of vertex array object names to generate
+  - **arrays**: specifies an array in which the generated vertex array object names are stored
+
+- Deletion: **void glDeleteVertexArrays(GLsizei n​, const GLuint *arrays​);**
+  - **n**: specifies the number of vertex array object names to generate
+  - **arrays**: specifies the address of an array containing the n​ names of the objects to be deleted
+
+**glDeleteVertexArrays(...)** deletes **n​** vertex array objects whose names are stored in the array addressed by **arrays**​. Once a vertex array object is deleted it has no contents and its name is again unused.
+
+- Binding: **void glBindVertexArray(GLuint array​);**
+  - **array**: specifies the name of the vertex array to bind
+
+**glBindVertexArray(...)** binds the vertex array object with name **array​**. **array**​ is the name of a vertex array object previously returned from a call to **glGenVertexArrays(...)**, or **zero** to break (to unbind) the existing vertex array object binding.
+
+
+
+## 2. 1. Vertex array object
+A Vertex Array Object (VAO) is an OpenGL Object that stores all of the state needed to supply vertex data. 
+## 2. 2. Vertex buffer objects
+
+## 2. 3. Shaders
+
 
 
 ## 1. 4. OpenGL rendering pipeline
