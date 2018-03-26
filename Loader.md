@@ -70,4 +70,4 @@ This class deals with loading 3D models into memory by storing positional data a
 
 The `loadToVAO(float[] positions){...}` takes in positions of the model's vertices, loads them to VAO and returns information about that VAO as an instance of _**Model**_.
 
-`createVAO()` creates an empty VAO by: `int vaoID = glGenVertexArrays()`. 
+`createVAO()` creates an empty VAO by: `int vaoID = glGenVertexArrays()`. (GL30) **public static int glGenVertexArray()** generates a vertex object array name.
