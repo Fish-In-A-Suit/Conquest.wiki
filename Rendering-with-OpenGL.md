@@ -1,5 +1,7 @@
 Submitting vertex data for rendering requires creating a stream of vertices, and then telling OpenGL how to interpret that stream. It stores the **format of the vertex data** as well as the **Buffer Objects (VBOs)** providing the vertex data arrays.
 
+Basics summed up: take coordinates of object's vertices, store them in a VBO, create a VAO, store the VBO into one of the attribute lists of the VAO, then use id of the VAO to tell OpenGL to render it's contents.
+
 # OpenGL rendering pipeline
 ![OpenGL rendering pipeline](https://www.khronos.org/opengl/wiki_opengl/images/RenderingPipeline.png)
 
