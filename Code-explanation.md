@@ -15,4 +15,4 @@ Code explanation of particular classes + theory:
 
 * [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
 
-* 
+* [Model](https://github.com/Fish-In-A-Suit/Conquest/wiki/Model)
