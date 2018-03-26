@@ -1,6 +1,10 @@
 # 1. Theory of rendering
 Rendering or image synthesis is the automatic process of generating a photorealistic or non-photorealistic image from a 2D or 3D model (or models in what collectively could be called a scene file) by means of computer programs.
 
+READ:
+- 
+- [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
+
 
 ## 1. 2. Rendering-related terminology
 - **Shading** – how the color and brightness of a surface varies with lighting
