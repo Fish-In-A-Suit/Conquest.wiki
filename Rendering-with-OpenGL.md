@@ -31,7 +31,7 @@ How to access the data? Each VAO has a unique ID. Whenever a VAO is stored in me
 
 **glBindVertexArray(...)** binds the vertex array object with name **array​**. **array**​ is the name of a vertex array object previously returned from a call to **glGenVertexArrays(...)**, or **zero** to break (to unbind) the existing vertex array object binding.
 
-## Vertex buffer objects
+### Vertex buffer objects
 A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your video card designed to hold information about vertices. In it's simplest explanation, a VBO is just data. Each VBO can be put in a separate attribute list in a VAO. It may contain the following information:
   - coordinates of vertices
   - colours associated with each vertex
@@ -39,9 +39,9 @@ A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your
   - texture coordinates
   - indices
 
-When you say "virtual framebuffer" that sometimes means a framebuffer which is not drawn to the screen (e.g., it is written to disk, or used as a texture).
+## Vertex shader
 
-#References
+# References
 - [SilverTiger rendering tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Rendering)
 - [Using VBOs](http://wiki.lwjgl.org/wiki/Using_Vertex_Buffer_Objects_(VBO).html)
 -[Quad with draw array](http://wiki.lwjgl.org/wiki/The_Quad_with_DrawArrays.html)
