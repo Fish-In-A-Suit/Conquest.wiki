@@ -11,10 +11,6 @@ Rendering in OpenGL comes down to two main components: **vertex buffer** and **s
 
 So the process goes like: define data that represents the model (i. e. vertices), put it inside the GPU's RAM and issue a draw call (CPU: Hey, GPU! Read from that bunch of data that you've got and draw it on the screen!). Furthermore, we can define how the GPU interprets that data in the vertex buffer and puts it onto the screen. This is what the shader does. It is a program that runs on the GPU.
 
-### VBOs - Vertex Buffer Objects
-[Using VBOs](http://wiki.lwjgl.org/wiki/Using_Vertex_Buffer_Objects_(VBO).html)
-[Quad with draw array](http://wiki.lwjgl.org/wiki/The_Quad_with_DrawArrays.html)
-
 ### Vertex array object
 A Vertex Array Object (VAO) is an OpenGL Object that stores all of the state needed to supply vertex data. 
 
@@ -42,3 +38,5 @@ When you say "virtual framebuffer" that sometimes means a framebuffer which is n
 
 #References
 - [SilverTiger rendering tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Rendering)
+- [Using VBOs](http://wiki.lwjgl.org/wiki/Using_Vertex_Buffer_Objects_(VBO).html)
+-[Quad with draw array](http://wiki.lwjgl.org/wiki/The_Quad_with_DrawArrays.html)
