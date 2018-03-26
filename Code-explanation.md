@@ -1,6 +1,8 @@
 Prior to reading the code explanation, please make sure to familiarise yourself with the conventions used:
 * [Conventions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation-conventions)
 
+- [Random theory](https://github.com/Fish-In-A-Suit/Conquest/wiki/Random-theory)
+
 Code explanation of particular classes + theory:
 * [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
 
