@@ -65,3 +65,9 @@ public class Loader {
 
 }
 ```
+
+This class deals with loading 3D models into memory by storing positional data about the model in a VAO.
+
+The `loadToVAO(float[] positions){...}` takes in positions of the model's vertices, loads them to VAO and returns information about that VAO as an instance of _**Model**_.
+
+`createVAO()` creates an empty VAO by: `int vaoID = glGenVertexArrays()`. 
