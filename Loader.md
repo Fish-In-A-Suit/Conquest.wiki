@@ -1,5 +1,3 @@
-code explanation for Loader class
-
 ```java
 package renderEngine;
 
@@ -65,7 +63,12 @@ public class Loader {
 
 }
 ```
+## Prerequisites:
+  - ArrayList
+  - OpenGL object
+  - Rendering with OpenGL
 
+## Explanation
 This class deals with loading 3D models into memory by storing positional data about the model in a VAO.
 
 The `loadToVAO(float[] positions){...}` takes in positions of the model's vertices, loads them to VAO and returns information about that VAO as an instance of _**Model**_.
