@@ -23,10 +23,7 @@ Rendering or image synthesis is the automatic process of generating a photoreali
 - **Motion blur** – objects appear blurry due to high-speed motion, or the motion of the camera
 - **Non-photorealistic rendering** – rendering of scenes in an artistic style, intended to look like a painting or drawing
 
-
-
-
-
+# Code explanation
 ## void glClear(GLbitfield mask) 
 This method clears buffers to preset values. It sets the bitplane area of the window to values previously selected by **glClearColor**, **glClearIndex**, **glClearDepth**, **glClearStencil**, and **glClearAccum**. 
 
