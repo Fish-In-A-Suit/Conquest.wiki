@@ -1,7 +1,7 @@
-# 1. Theory of rendering
+# 1. Prerequisite knowledge
 Rendering or image synthesis is the automatic process of generating a photorealistic or non-photorealistic image from a 2D or 3D model (or models in what collectively could be called a scene file) by means of computer programs.
 
-READ:
+## 1. 1. Make sure to read:
 - [OpenGL object](https://github.com/Fish-In-A-Suit/Conquest/wiki/OpenGL-object)
 - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
 
@@ -23,7 +23,6 @@ READ:
 - **Motion blur** – objects appear blurry due to high-speed motion, or the motion of the camera
 - **Non-photorealistic rendering** – rendering of scenes in an artistic style, intended to look like a painting or drawing
 
-## 1. 3. Prerequisite knowledge
 ### 1. 3. 1. What does "construct" mean in terms of programming?
 First, you need to understand that a **constructed language** is a language which was developed for human-like communication, instead of having developed naturally.
 
