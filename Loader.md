@@ -1,1 +1,67 @@
 code explanation for Loader class
+
+```java
+package renderEngine;
+
+import static org.lwjgl.opengl.GL30.*;
+import static org.lwjgl.opengl.GL20.*;
+import static org.lwjgl.opengl.GL15.*;
+import static org.lwjgl.opengl.GL11.*;
+
+import static utils.BufferUtilities.*;
+
+import java.awt.List;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+
+/**
+ * @author Aljoša
+ * 
+ * This class loads 3D models into memory by storing positional data about the model in a VAO
+ *
+ */
+public class Loader {
+	
+	private ArrayList<Integer> vaos = new ArrayList<Integer>();
+	private ArrayList<Integer> vbos = new ArrayList<Integer>();
+	
+	public Model loadToVAO(float[] positions) {
+		int vaoID = createVAO();
+		storeDataInAtrributeList(0, positions);
+		unbindVAO();
+        return new Model(vaoID, (int) positions.length/3);
+	}
+	
+	private int createVAO() {
+		int vaoID = glGenVertexArrays();
+		vaos.add(vaoID);
+		glBindVertexArray(vaoID);
+		return vaoID;
+	}
+	
+	public void cleanUp() {
+		for (int vao:vaos) {
+			glDeleteVertexArrays(vao);
+		}
+		
+		for (int vbo:vbos) {
+			glDeleteBuffers(vbo);
+		}
+	}
+	
+	private void storeDataInAtrributeList(int attributeNumber, float[] data) {
+		int vboID = glGenBuffers();
+		vbos.add(vboID);
+		glBindBuffer(GL_ARRAY_BUFFER, vboID);
+		FloatBuffer buffer = createFloatBuffer(data);
+		glBufferData(GL_ARRAY_BUFFER, buffer, GL_STATIC_DRAW);
+		glVertexAttribPointer(attributeNumber, 3, GL_FLOAT, false, 0, 0);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+	}
+	
+	private void unbindVAO() {
+		glBindVertexArray(0);
+	}
+
+}
+```
