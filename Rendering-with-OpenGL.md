@@ -90,7 +90,46 @@ GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
 GL30.glBindVertexArray(0);
 ```
 
+## Rendering with glDrawArrays
+The glDrawArrays(...) method needs the following params:
+  - how to draw the vertices (for example, GL_TRIANGLES)
+  - the first index (start from the beginning at 0)
+  - The vertex count (number of vertices of the model)
+
+OpenGL must also have the VAO (and as a result the linked VBO’s) active in memory so we’ll have to bind them before drawing. Our VBO is linked with the attribute list 0 of our VAO, so we’ll have to enable that list as well. When we’ve drawn our quad we’ll unbind and disable everything again. The render code is this:
+```java
+GL11.glClear(GL11.GL_COLOR_BUFFER_BIT);
+ 
+// Bind to the VAO that has all the information about the quad vertices
+GL30.glBindVertexArray(vaoId);
+GL20.glEnableVertexAttribArray(0);
+ 
+// Draw the vertices
+GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, vertexCount);
+ 
+// Put everything back to default (deselect)
+GL20.glDisableVertexAttribArray(0);
+GL30.glBindVertexArray(0);
+```
+
+## Cleaning up the memory
+Before the application exits:
+```
+// Disable the VBO index from the VAO attributes list
+GL20.glDisableVertexAttribArray(0);
+ 
+// Delete the VBO
+GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
+GL15.glDeleteBuffers(vboId);
+ 
+// Delete the VAO
+GL30.glBindVertexArray(0);
+GL30.glDeleteVertexArrays(vaoId);
+```
+
 ## Vertex shader
+
+
 
 # Terminology
   - **shader**: a program that runs on the GPU which defines how the GPU interprets the data in the vertex buffer and how it is renderer
