@@ -24,6 +24,38 @@ Rendering or image synthesis is the automatic process of generating a photoreali
 - **Non-photorealistic rendering** – rendering of scenes in an artistic style, intended to look like a painting or drawing
 
 # Code explanation
+```java
+package renderEngine;
+
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL20.*;
+import static org.lwjgl.opengl.GL30.*;
+
+/**
+ * 
+ * @author Aljoša
+ * 
+ * This class deals with rendering to the window
+ */
+
+public class Renderer {
+
+/*
+  - mozno je da si pozabu dt GL_CLEAR_DEPTH_BUFFER_BIT k si popraulu renderer class in je mozno da to vrze pol error zto kr mas depth test enejblan.
+*/
+    public void prepare() {
+        glClearColor(1, 0, 0, 1);
+        glClear(GL_CLEAR_COLOR_BUFFER_BIT | GL_CLEAR_DEPTH_BUFFER_BIT);
+    }
+
+    public void render(Model model) {
+        glBindVertexArrat(model.getVaoID());
+        glEnableVertexAttribArray(0);
+        glDrawArrays(GL11.GL_TRIANGLES, 0, model.getVertexCount());
+    }
+
+}
+```
 ## void glClear(GLbitfield mask) 
 This method clears buffers to preset values. It sets the bitplane area of the window to values previously selected by **glClearColor**, **glClearIndex**, **glClearDepth**, **glClearStencil**, and **glClearAccum**. 
 
