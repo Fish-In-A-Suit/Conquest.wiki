@@ -3,6 +3,8 @@ Prior to reading the code explanation, please make sure to familiarise yourself 
 
 It is also advisable to take a look at:
 - [Random theory](https://github.com/Fish-In-A-Suit/Conquest/wiki/Random-theory)
+- [OpenGL object](https://github.com/Fish-In-A-Suit/Conquest/wiki/OpenGL-object)
+- 
 
 Code explanation of particular classes + theory:
 * [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
