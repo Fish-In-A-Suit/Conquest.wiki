@@ -35,20 +35,13 @@ A Vertex Array Object (VAO) is an OpenGL Object which stores one or more vertex 
 
 How to access the data? Each VAO has a unique ID. Whenever a VAO is stored in memory, we can access it by using it's ID.
 
-- Creation: **void glGenVertexArrays(GLsizei n​, GLuint arrays​);**
-  - **n**: specifies the number of vertex array object names to generate
-  - **arrays**: specifies an array in which the generated vertex array object names are stored
+- Creation: **int glGenVertexArrays(​);** _creates a vertex object array in the memory and returns it's name as an int_
 
-- Deletion: **void glDeleteVertexArrays(GLsizei n​, const GLuint arrays​);**
-  - **n**: specifies the number of vertex array object names to generate
-  - **arrays**: specifies the address of an array containing the n​ names of the objects to be deleted
-
-**glDeleteVertexArrays(...)** deletes **n​** vertex array objects whose names are stored in the array addressed by **arrays**​. Once a vertex array object is deleted it has no contents and its name is again unused.
+- Deletion: **void glDeleteVertexArrays(GLuint array);**
+  - **arrays**: _specifies the address of a VAO to be deleted_
 
 - Binding: **void glBindVertexArray(GLuint array​);**
-  - **array**: specifies the name of the vertex array to bind
-
-**glBindVertexArray(...)** binds the vertex array object with name **array​**. **array**​ is the name of a vertex array object previously returned from a call to **glGenVertexArrays(...)**, or **zero** to break (to unbind) the existing vertex array object binding.
+  - **array**: _specifies the name of the vertex array to bind, or 0 to unbind it. VAO cannot be used prior to being bound._
 
 ### Vertex buffer objects
 A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your video card designed to hold information about vertices. In it's simplest explanation, a VBO is just data. It may contain the following information:
@@ -57,6 +50,16 @@ A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your
   - normals
   - texture coordinates
   - indices
+
+- Creation: (class GL15) **public static int glGenBuffers()**: _creates a buffer object in memory and returns it's name/address as an int_
+
+- Deletion: (class GL15) **public static void glDeleteBuffers(int buffer)**: _delete the named buffer object_
+
+- Binding: (class GL15) **public static void glBindBuffer(int target, int buffer)**: _binds a specified buffer object and makes it ready for use_
+
+The target parameter in **glBindBuffer** must be one of the following: ARRAY_BUFFER, ELEMENT_ARRAY_BUFFER, PIXEL_PACK_BUFFER, PIXEL_UNPACK_BUFFER, TRANSFORM_FEEDBACK_BUFFER, UNIFORM_BUFFER, TEXTURE_BUFFER, COPY_READ_BUFFER, COPY_WRITE_BUFFER, DRAW_INDIRECT_BUFFER, ATOMIC_COUNTER_BUFFER, DISPATCH_INDIRECT_BUFFER, SHADER_STORAGE_BUFFER	PARAMETER_BUFFER_ARB.
+
+**todo: research the meaning of the target parameter? what do you actually do when a named buffer object is bound to a target object? is it a place in the vram? what's the meaning of all of them?**
 
 ### Rendering with VAOs, VBOs and glDrawArrays
 Rendering to the window oconsists of two parts: submitting vertices to memory (this operation is performed only once) and actually rendering those vertices on the window (this operation is performed inside the main loop).
