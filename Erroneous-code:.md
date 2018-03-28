@@ -319,6 +319,7 @@ public class Renderer {
 The above classes all make up the program that should open a glfw window, set it's background colour to black and render two triangles to form a squad.
 
 The working code, all jumbled up in one class:
+```java
 package quad;
 
 import java.nio.FloatBuffer;
@@ -512,7 +513,7 @@ public class Quad {
     	glfwPollEvents();
     }
 }
-
+```
 FIX TO THE PROBLEM: the two triangles in my application are actually drawn, but in black colour. Since the colour of the background is black, they can't be seen. To fix it, change glClearColor(0.0f, 0.0f, 0.0f, 0.0f) to glClearColor(1.0f, 1.0f, 1.0f, 1.0f) and see the results 💃💯 now just figure out how to change the colour of the drawn triangles and that's it
 
 
