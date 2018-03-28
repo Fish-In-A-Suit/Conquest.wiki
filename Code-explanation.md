@@ -16,8 +16,8 @@ Code explanation of particular classes + theory:
 
 * [Input](https://github.com/Fish-In-A-Suit/Conquest/wiki/Input-class) [DEPRECATED]
 
-* [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
+* [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class) ... THROWN AWAY
 
-* [Model](https://github.com/Fish-In-A-Suit/Conquest/wiki/Model)
+* [Model](https://github.com/Fish-In-A-Suit/Conquest/wiki/Model) ... THROWN AWAY
 
-* [Loader](https://github.com/Fish-In-A-Suit/Conquest/wiki/Loader)
+* [Loader](https://github.com/Fish-In-A-Suit/Conquest/wiki/Loader) ... THROWN AWAY
