@@ -135,32 +135,72 @@ GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
 // Deselect (bind to 0) the VAO
 GL30.glBindVertexArray(0);
 ```
+b) Rendering with glDrawArrays
+  1. clear the colour buffer with desired colours:
+```java
+    	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+```
+**glClearColor** specifies the red, green, blue, and alpha values used by glClear to clear the color buffers.
 
-## Rendering with glDrawArrays
+  2. Select (bind) the VAO which holds desired info about the vertices:
+```java
+        glBindVertexArray(vaoId);
+```
+  3.Enable the VBO index in the VAO attributes list:
+```java 
+      glEnableVertexAttribArray(0);
+```
+If enabled, the values in the VBO stored in the specified attribute list of the VAO will be accessed and used for rendering when calls are made to vertex array commands such as glDrawArrays or glDrawElements.
+
+  4. Issue a draw command:
+```java
+        glDrawArrays(GL_TRIANGLES, 0, vertexCount);
+```
 The glDrawArrays(...) method needs the following params:
   - how to draw the vertices (for example, GL_TRIANGLES)
   - the first index (start from the beginning at 0)
   - The vertex count (number of vertices of the model)
 
-OpenGL must also have the VAO (and as a result the linked VBO’s) active in memory so we’ll have to bind them before drawing. Our VBO is linked with the attribute list 0 of our VAO, so we’ll have to enable that list as well. When we’ve drawn our quad we’ll unbind and disable everything again. The render code is this:
+  5. Deselect the VBO index from the VAO attribute list:
 ```java
+        glDisableVertexAttribArray(0);
+```
+  6. Deselect the VAO
+```java
+        glBindVertexArray(0);
+```
+Taken all of the knowledge: the rendering code looks like:
+```java
+GL11.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 GL11.glClear(GL11.GL_COLOR_BUFFER_BIT);
  
-// Bind to the VAO that has all the information about the quad vertices
 GL30.glBindVertexArray(vaoId);
 GL20.glEnableVertexAttribArray(0);
  
-// Draw the vertices
 GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, vertexCount);
  
-// Put everything back to default (deselect)
 GL20.glDisableVertexAttribArray(0);
 GL30.glBindVertexArray(0);
 ```
 
-## Cleaning up the memory
-Before the application exits:
+c) Cleaning up the memory before the program ends
+  1. Disable the VBO index from the VAO attributes list:
+```java
+      glDisableVertexAttribArray(0);
 ```
+  2. Deselect and delete the VBO:
+```java
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glDeleteBuffers(vboId);
+```
+  3. Deselect and delete the VAO:
+```java
+        glBindVertexArray(0);
+        glDeleteVertexArrays(vaoId);
+```
+The whole cleanup code:
+```java
 // Disable the VBO index from the VAO attributes list
 GL20.glDisableVertexAttribArray(0);
  
@@ -171,6 +211,153 @@ GL15.glDeleteBuffers(vboId);
 // Delete the VAO
 GL30.glBindVertexArray(0);
 GL30.glDeleteVertexArrays(vaoId);
+```
+
+Now, just so you can look at it as a whole, a class that draws a white quad to a black background of a window:
+```java
+
+import java.nio.FloatBuffer;
+ 
+import org.lwjgl.BufferUtils;
+import org.lwjgl.glfw.GLFWVidMode;
+import org.lwjgl.opengl.GL;
+
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.opengl.GL11.GL_FALSE;
+import static org.lwjgl.opengl.GL11.GL_TRUE;
+
+import static org.lwjgl.opengl.GL.*;
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL15.*;
+import static org.lwjgl.opengl.GL20.*;
+import static org.lwjgl.opengl.GL30.*;
+
+ 
+public class Quad {
+    public static void main(String[] args) {
+        new Quad().start();
+    }
+
+    private long window;
+    private final String WINDOW_TITLE = "The Quad: glDrawArrays";
+    private final int WIDTH = 1920;
+    private final int HEIGHT = 1080;
+    
+    //quad variables
+    private int vaoId = 0;
+    private int vboId = 0;
+    private int vertexCount = 0;
+    
+    private boolean running = false;
+     
+    public void start() {
+    	running = true;
+    	setupOpenGL();
+    	setupQuad();
+    	
+        while (running) {
+            loopCycle();
+            update();
+
+            if(glfwWindowShouldClose(window)) {  
+            	running = false;
+            }
+        }   
+        destroyOpenGL();
+    }
+     
+    public void setupOpenGL() {
+		if(!glfwInit()) {
+			throw new IllegalStateException("Unable to initialize GLFW!");
+		}
+		
+    	glfwDefaultWindowHints();
+	glfwWindowHint(GLFW_VISIBLE, GL_FALSE);
+	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
+
+    	window = glfwCreateWindow(WIDTH, HEIGHT, WINDOW_TITLE, NULL, NULL);
+    	if (window == NULL) {
+    		throw new RuntimeException("Cannot create window!");
+    	}
+    	
+    	glfwMakeContextCurrent(window);
+    	
+	GLFWVidMode vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
+	glfwSetWindowPos(window, (vidmode.width() - WIDTH) / 2, (vidmode.height() - HEIGHT) / 2);
+    	glfwShowWindow(window);
+    	
+    	GL.createCapabilities();
+    }
+     
+    public void setupQuad() {       
+        // OpenGL expects vertices to be defined counter clockwise by default
+        float[] vertices = {
+                // Left bottom triangle
+                -0.5f, 0.5f, 0f,
+                -0.5f, -0.5f, 0f,
+                0.5f, -0.5f, 0f,
+                // Right top triangle
+                0.5f, -0.5f, 0f,
+                0.5f, 0.5f, 0f,
+                -0.5f, 0.5f, 0f
+        };
+
+        FloatBuffer verticesBuffer = BufferUtils.createFloatBuffer(vertices.length);
+        verticesBuffer.put(vertices);
+        verticesBuffer.flip();
+         
+        vertexCount = 6;
+         
+        vaoId = glGenVertexArrays();     
+        glBindVertexArray(vaoId);
+
+        vboId = glGenBuffers();
+        glBindBuffer(GL_ARRAY_BUFFER, vboId);
+        glBufferData(GL_ARRAY_BUFFER, verticesBuffer, GL_STATIC_DRAW);
+        
+        glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
+
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glBindVertexArray(0);  
+    }
+     
+    public void loopCycle() {  
+    	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        glBindVertexArray(vaoId);
+        glEnableVertexAttribArray(0);
+
+        glDrawArrays(GL_TRIANGLES, 0, vertexCount);
+
+        glDisableVertexAttribArray(0);
+        glBindVertexArray(0);
+        
+    }
+     
+    public void destroyOpenGL() {       
+        // Disable the VBO index from the VAO attributes list
+        glDisableVertexAttribArray(0);
+         
+        // Delete the VBO
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glDeleteBuffers(vboId);
+         
+        // Delete the VAO
+        glBindVertexArray(0);
+        glDeleteVertexArrays(vaoId);
+         
+        glfwDestroyWindow(window);
+        glfwTerminate();
+    }
+    
+    public void update() {  
+    	glfwSwapBuffers(window);
+    	glfwPollEvents();
+    }
+
+}
 ```
 
 ## Vertex shader
