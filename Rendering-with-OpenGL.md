@@ -58,17 +58,63 @@ A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your
   - texture coordinates
   - indices
 
+### Rendering with VAOs, VBOs and glDrawArrays
+Rendering to the window oconsists of two parts: submitting vertices to memory (this operation is performed only once) and actually rendering those vertices on the window (this operation is performed inside the main loop).
+
+**a) Submitting vertices to memory**
+  1. Initialize a float array of vertices:
+```java
+    float[] vertices = {
+                // Left bottom triangle
+                -0.5f, 0.5f, 0f,
+                -0.5f, -0.5f, 0f,
+                0.5f, -0.5f, 0f,
+                // Right top triangle
+                0.5f, -0.5f, 0f,
+                0.5f, 0.5f, 0f,
+                -0.5f, 0.5f, 0f
+    };
+```
+  2. Store this array of vertices in a floatbuffer and prepare it to be read from (flip it):
+```java
+        FloatBuffer verticesBuffer = BufferUtils.createFloatBuffer(vertices.length);
+        verticesBuffer.put(vertices);
+        verticesBuffer.flip();
+```
+  3. Create a new vertex array object in memory and select (bind) it:
+```java
+        vaoId = glGenVertexArrays();      
+        glBindVertexArray(vaoId);
+```
+  4. Create a new VBO in memory and select (bind) it:
+```java
+        vboId = glGenBuffers();
+        glBindBuffer(GL_ARRAY_BUFFER, vboId);
+```
+  5. Send the data from the floatbuffer which contains vertices to the currently selected VBO and specify the frequency of data usage (third parameter):
+```java
+    glBufferData(GL_ARRAY_BUFFER, verticesBuffer, GL_STATIC_DRAW);
+```
 To put the data in the VBO, use the **glBufferData(...)** method. Take note of the following params:
   - the type (we're using GL_ARRAY_BUFFER, a default definition for generic data)
   - the buffer (the FloatBuffer that hold the positions of the vertices)
   - the usage (our vertices won't move or change, so the usage is GL_STATIC_DRAW)
 
+  6. Put the VBO in one of the attribute lista of the VAO:
+```java
+    glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
+```
 When putting a VBO in an attribute list of a certain VAO you should first bind the VAO and then call **glVertexAttribPointer(...)** which needs the ID of the list (0 to 15 by default). When using the **glVertexAttribPointer(...)**, which puts the VBO in a specified attribute list of the VAO, you have to be familiar with the following parameters:
   - Index of the attribute lsit (0 in our case)
   - How many values define one data definition (3 floats per one vertex in our case)
   - What types the values have (floats in our case)
   - The stride and offset (set them to 0, not dealing with interleaving data atm)
 
+  7. Deselect the VBO and VAO (bind both to 0)
+```java
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glBindVertexArray(0);
+```
 Taken all of the above knowledge:
 ```java
 // Create a new Vertex Array Object in memory and select it (bind)
