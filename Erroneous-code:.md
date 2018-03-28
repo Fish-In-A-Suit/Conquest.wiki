@@ -41,22 +41,45 @@ public class Main implements Runnable {
 	public void run() {
 		window.init();
 		setupMesh(positions);
+		
+		long lastTime = System.nanoTime();
+		double delta = 0.0;
+		double ns = 1000000000.0 / 60.0;
+		long timer = System.currentTimeMillis();
+		int updates = 0;
+		int frames = 0;
+		
 		while(running) {
-			//update();
-
+			long now = System.nanoTime();
+			delta += (now - lastTime) / ns;
+			lastTime = now;
+					
+			if (delta >= 1.0) {
+				update();
+				updates ++;
+				delta--;
+			}
 			renderer.clear();
-            renderer.render(window, mesh);
-            
-            update();
-	
+		    renderer.render(window, mesh);
+			frames++;
+					
+			if (System.currentTimeMillis() - timer > 1000) {
+				timer += 1000;
+				System.out.println(updates + " ups, " + frames + " fps");
+				updates = 0;
+				frames = 0;
+				runAssertions();
+			}
+					
 			if(glfwWindowShouldClose(window.windowHandle)) {
 				glfwTerminate();
 				running = false;
+
 				glfwDestroyWindow(window.windowHandle);
 				window.keycallback.free();
 			}
 		}
-		
+				
 	}
 	
 	public void update() {
