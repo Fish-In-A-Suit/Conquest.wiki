@@ -59,7 +59,11 @@ A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your
 
 The target parameter in **glBindBuffer** must be one of the following: ARRAY_BUFFER, ELEMENT_ARRAY_BUFFER, PIXEL_PACK_BUFFER, PIXEL_UNPACK_BUFFER, TRANSFORM_FEEDBACK_BUFFER, UNIFORM_BUFFER, TEXTURE_BUFFER, COPY_READ_BUFFER, COPY_WRITE_BUFFER, DRAW_INDIRECT_BUFFER, ATOMIC_COUNTER_BUFFER, DISPATCH_INDIRECT_BUFFER, SHADER_STORAGE_BUFFER	PARAMETER_BUFFER_ARB.
 
-**todo: research the meaning of the target parameter? what do you actually do when a named buffer object is bound to a target object? is it a place in the vram? what's the meaning of all of them?**
+Most OpenGL objects must be bound to locations in the OpenGL context called "targets" for them to be used. A target is nothing more than a place in the context where objects are bound.
+
+Different object types (buffers, textures) have differents sets of targets. Generally speaking, each target has a specific meaning: to bind one object to one target means that you want to use that object in whatever manner that target uses objects bound to it.
+
+Binding an object to one target doesn't affect whether the object is bound to another target (unless it's a texture object, which are treated a bit differently). There are functions (methods) that modify objects or query data from bound objects. They take a target to which the object they are modifying/querying has been bound.
 
 ### Rendering with VAOs, VBOs and glDrawArrays
 Rendering to the window oconsists of two parts: submitting vertices to memory (this operation is performed only once) and actually rendering those vertices on the window (this operation is performed inside the main loop).
