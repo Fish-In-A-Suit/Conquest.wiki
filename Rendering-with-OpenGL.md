@@ -32,7 +32,7 @@ Make sure to keep track of the vertex count, as this will be needed by the **glD
 ### Vertex array object
 A **vertex array object (VAO)** is an OpenGL Object which stores one or more **vertex buffer objects (VBOs)** and is designed to store information for a complete rendered object. It is an object in which you can store data about a 3D model. It has a 16 slots (able to be accessible through numbers 0 to 15) in which you can store data and these slots are called **AttributeLists**. You store different sets of data into different attribute lists (in one attribute list, you might store all the vertex positions, in another all the colours of the vertices, texture coordinates, normal vector of each vertex, etc). The aforementioned data sets are stored in attribute lists of the VAO as vertex buffer objects - VBOs.
 
-How to access the data? Each VAO has a unique ID. Whenever a VAO is stored in memory, we can access it by using it's ID.
+How to access the data? **Each VAO has a unique ID**. Whenever a VAO is stored in memory, you can access it by using it's ID.
 
 - Creation: **int glGenVertexArrays(​);** _creates a vertex object array in the memory and returns it's name as an int_
 
@@ -43,13 +43,14 @@ How to access the data? Each VAO has a unique ID. Whenever a VAO is stored in me
   - **array**: _specifies the name of the vertex array to bind, or 0 to unbind it. VAO cannot be used prior to being bound._
 
 ### Vertex buffer objects
-A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your video card designed to hold information about vertices. In it's simplest explanation, a VBO is just data. It may contain the following information:
+A vertex buffer object (VBO) is a memory buffer in the high speed memory of your video card designed to hold information about vertices. In it's simplest explanation, a VBO is just data. It may contain the following information:
   - coordinates of vertices
   - colours associated with each vertex
   - normals
   - texture coordinates
   - indices
 
+Common methods:
 - Creation: (class GL15) **public static int glGenBuffers()**: _creates a buffer object in memory and returns it's name/address as an int_
 
 - Deletion: (class GL15) **public static void glDeleteBuffers(int buffer)**: _delete the named buffer object_
@@ -58,14 +59,14 @@ A Vertex Buffer Object (VBO) is a memory buffet in the high speed memory of your
 
 The target parameter in **glBindBuffer** must be one of the following: ARRAY_BUFFER, ELEMENT_ARRAY_BUFFER, PIXEL_PACK_BUFFER, PIXEL_UNPACK_BUFFER, TRANSFORM_FEEDBACK_BUFFER, UNIFORM_BUFFER, TEXTURE_BUFFER, COPY_READ_BUFFER, COPY_WRITE_BUFFER, DRAW_INDIRECT_BUFFER, ATOMIC_COUNTER_BUFFER, DISPATCH_INDIRECT_BUFFER, SHADER_STORAGE_BUFFER	PARAMETER_BUFFER_ARB.
 
-Most OpenGL objects must be bound to locations in the OpenGL context called "targets" for them to be used. A target is nothing more than a place in the context where objects are bound.
+Most OpenGL objects must be bound to locations in the OpenGL context called **targets** for them to be used. **A target is a place in the context where objects are bound**.
 
 Different object types (buffers, textures) have differents sets of targets. Generally speaking, each target has a specific meaning: to bind one object to one target means that you want to use that object in whatever manner that target uses objects bound to it.
 
 Binding an object to one target doesn't affect whether the object is bound to another target (unless it's a texture object, which are treated a bit differently). There are functions (methods) that modify objects or query data from bound objects. They take a target to which the object they are modifying/querying has been bound.
 
 ### Rendering with VAOs, VBOs and glDrawArrays
-Rendering to the window oconsists of two parts: submitting vertices to memory (this operation is performed only once) and actually rendering those vertices on the window (this operation is performed inside the main loop).
+Rendering to the window consists of two parts: submitting vertices to memory (this operation is performed only once) and actually rendering those vertices on the window (this operation is performed inside the main loop).
 
 **a) Submitting vertices to memory**
   1. Initialize a float array of vertices:
