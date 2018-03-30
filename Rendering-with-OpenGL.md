@@ -12,18 +12,17 @@ Basics summed up:
 
 This image depicts the programmable OpenGL rendering pipeline. Back in the day it was fixed so the programmers were quite restrained regarding rendering. Although it's now more comprehensive, it provides much more flexibility than the fixed rendering pipeline.
 
-
 ## Vertex speicification
 **Setting up a VAO, or any other object for that matter, follows the following rules**:
   - Request a memory location (returns integer number, the ID of the object)
   - Bind the object using the ID
-  - Manipulate the object (the object is whichever object OpenGL is currently bound to=
+  - Manipulate the object (the object is whichever object OpenGL is currently bound to)
   - Unbind the currently bound object using the ID
 
 Make sure not to forget to unbind the objects (VAOs, VBOs) once they are no longer needed!
 
 ### Defining the vertices
-OpenGL draws anything in triangles. !** Vertices need to be ordered in a counter-clockwise order**! The default OpenGL coordinate system goes from -1 to 1 in all axes. This coordinate system is mapped to the entire screen:
+OpenGL draws anything in triangles. ** Vertices need to be ordered in a counter-clockwise order**! The default OpenGL coordinate system goes from -1 to 1 in all axes. This coordinate system is mapped to the entire screen:
 ![OpenGL default coordinates](http://wiki.lwjgl.org/images/5/53/Defaultcoordinates.png)
 
 Before using the vertices by OpenGL methods, they have to be wrapped in a bytebuffer (usually of type FloatBuffer). Make sure to flip the FloatBuffer once you are done writing to it!
@@ -31,7 +30,7 @@ Before using the vertices by OpenGL methods, they have to be wrapped in a bytebu
 Make sure to keep track of the vertex count, as this will be needed by the **glDrawArrays()** method.
 
 ### Vertex array object
-A Vertex Array Object (VAO) is an OpenGL Object which stores one or more vertex buffer objects (VBOs) and is designed to store information for a complete rendered object. It is an object in which you can store data about a 3D model. It has a load of slots in which you can store data and these slots are called AttributeLists (VAO usually has around 16). You store different sets of data into different attribute lists (in one attribute list, you might store all the vertex positions, in another all the colours of the vertices, texture coordinates, normal vector of each vertex, etc). The aforementioned data sets are stored in attribute lists of the VAO as vertex buffer objects - VBOs.
+A **vertex array object (VAO)** is an OpenGL Object which stores one or more **vertex buffer objects (VBOs)** and is designed to store information for a complete rendered object. It is an object in which you can store data about a 3D model. It has a 16 slots (able to be accessible through numbers 0 to 15) in which you can store data and these slots are called **AttributeLists**. You store different sets of data into different attribute lists (in one attribute list, you might store all the vertex positions, in another all the colours of the vertices, texture coordinates, normal vector of each vertex, etc). The aforementioned data sets are stored in attribute lists of the VAO as vertex buffer objects - VBOs.
 
 How to access the data? Each VAO has a unique ID. Whenever a VAO is stored in memory, we can access it by using it's ID.
 
