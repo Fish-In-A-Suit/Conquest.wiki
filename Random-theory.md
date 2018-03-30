@@ -17,3 +17,34 @@ if ( condition ) {
 
 ## Difference between a framebuffer and a color buffer
 The framebuffer contains (often) the depth, stencil, color, and accumulation buffers. The color buffers are the most important part, but they are only one part. You can create more color buffers, and you can also create more framebuffers in OpenGL.
+
+## glBegin() and glEnd() - the old way of performing rendering
+[glBegin reference](http://docs.gl/gl3/glBegin)
+
+This is the old way of using OpenGL. The modern way to render in OpenGL is to use VBO and shaders. Example of the old way (this code would be put inside the render() method of the Renderer class:
+```java
+         glBegin(GL_QUADS);
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(-0.5f, 0.5f, 0.5f);
+            
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(0.5f, 0.5f, 0.5f);
+            
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(0.5f, -0.5f, 0.5f);
+            
+            glColor4f(0, 1, 0, 0);
+            glVertex3f(-0.5f, -0.5f, 0.5f);
+        glEnd();
+        
+        glBegin(GL_TRIANGLES);
+            glColor4f(1, 0, 0, 0);
+            glVertex3f(-0.7f, -0.7f, 0.6f);
+        
+            glColor4f(1, 0, 0, 0);
+            glVertex3f(0.7f, 0.7f, 0.3f);
+        
+            glColor4f(1, 0, 0, 0);
+            glVertex3f(0.7f, -0.7f, 0.6f);
+		glEnd();
+```
