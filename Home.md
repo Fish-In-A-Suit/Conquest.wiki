@@ -1,6 +1,6 @@
 Welcome to the Conquest wiki!
 # Introduction
-Well, hello there! The Conquest is a 3D **low-poly**, open world, multiplayer, combining the freedom of gameplay of Minecraft with simplified graphics of Runescape.
+Well, hello there! The Conquest is a 3D **low-poly**, open world, multiplayer game combining the freedom of gameplay of Minecraft with simplified graphics of Runescape.
 
 All of the explanation about this repository and the game can be found here:
 # Guide
