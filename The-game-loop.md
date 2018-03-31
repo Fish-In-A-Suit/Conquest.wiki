@@ -1,0 +1,1 @@
+The game loop is the heart of your game and is responsible for updating it and rendering onto the screen.
