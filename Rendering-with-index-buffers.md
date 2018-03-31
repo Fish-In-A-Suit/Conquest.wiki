@@ -20,4 +20,12 @@ Using indexing is very simple. First, you need to create an additional buffer, w
 ```
 An integer array of indices is passed to the method **bindIndicesBuffer**. First, a VBO called **indicesVboID** is created and then added to the ArrayList **vbos** (for keeping track of it, just optional). Then, the indicesVboID is bound to the target **GL_ELEMENT_ARRAY_BUFFER**.
 
-To actually populate **indicesVboID**, you first need to store the array of indices inside an _**IntBuffer**_ (in my code referenced as **indicesBuffer**). Then, send **indicesBuffer** using the method **glBufferData** to the currently bound buffer in context (which is **indicesVboID**).
+To actually populate **indicesVboID**, you first need to store the array of indices inside an _**IntBuffer**_ (in my code referenced as **indicesBuffer**). Then, send **indicesBuffer** using the method **glBufferData** to the currently bound buffer in context (which is **indicesVboID**). This is the method which is responsible for populating an IntBuffer with indices:
+```java
+	private IntBuffer storeDataInIntBuffer(int[] data) {
+		IntBuffer indicesBuffer = BufferUtils.createIntBuffer(data.length);
+		indicesBuffer.put(data);
+		indicesBuffer.flip();
+		return indicesBuffer;
+	}
+```
