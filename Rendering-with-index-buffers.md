@@ -65,4 +65,7 @@ int[] indices = {
 ```
 
 The method which is now used for rendering is **glDrawElements(int mode, int count, int type, long indicesOffset)**
-  - 
+  - **mode**: the kind of primitives (basic shapes) being constructed. One of GL_POINTS, GL_LINE_STRIP, GL_LINE_LOOP, GL_LINES, GL_LINE_STRIP_ADJACENCY, GL_LINES_ADJACENCY, GL_TRIANGLE_STRIP, GL_TRIANGLE_FAN, GL_TRIANGLES, GL_TRIANGLE_STRIP_ADJACENCY, GL_TRIANGLES_ADJACENCY and GL_PATCHES are accepted.
+  - **count**: specifies the number of elements to be rendered (make sure to specify the vertexCount here, which should refer to the number of indices of a particular mesh)
+ - **type**: one of  GL_UNSIGNED_BYTE, GL_UNSIGNED_SHORT, or GL_UNSIGNED_INT, depending on the data type of indices
+  - **indicesOffset**: Specifies an offset of the first index in the array in the data store of the buffer currently bound to the GL_ELEMENT_ARRAY_BUFFER target... 0 if you want the data to be read from the start.
