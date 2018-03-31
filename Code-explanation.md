@@ -5,7 +5,8 @@ It is also advisable to take a look at:
 - [Random theory](https://github.com/Fish-In-A-Suit/Conquest/wiki/Random-theory)
 - [OpenGL object](https://github.com/Fish-In-A-Suit/Conquest/wiki/OpenGL-object)
 - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
-  - [Rendering a quad](https://github.com/Fish-In-A-Suit/Conquest/wiki/Render-a-quad-onto-a-glfw-window)
+  - [Rendering a quad](https://github.com/Fish-In-A-Suit/Conquest/wiki/Render-a-quad-onto-a-glfw-window) 
+  - [Indexed rendering](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
 
 Code explanation of particular classes + theory:
 * [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
