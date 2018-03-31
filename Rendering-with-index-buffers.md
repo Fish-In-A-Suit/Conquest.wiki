@@ -63,3 +63,6 @@ int[] indices = {
         2, 3, 0
 };
 ```
+
+The method which is now used for rendering is **glDrawElements(int mode, int count, int type, long indicesOffset)**
+  - 
