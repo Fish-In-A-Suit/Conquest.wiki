@@ -2,3 +2,6 @@ To help define how OpenGL should render vertices, use **index buffers** (they de
 
 ![indexed rendering quad](http://www.opengl-tutorial.org/assets/images/tuto-9-vbo-indexing/indexing1.png)
 
+The process which enables using one vertex over and over is called **indexing**. and is achieved with an **index buffer**.
+
+Using indexing is very simple. First, you need to create an additional buffer, which you fill with the right indices. The code is the same as before, but now, the target in the context is an **ELEMENT_ARRAY_BUFFER, not an **ARRAY_BUFFER**.
