@@ -29,3 +29,37 @@ To actually populate **indicesVboID**, you first need to store the array of indi
 		return indicesBuffer;
 	}
 ```
+
+Prior to implementing indexed rendering, the float array of vertices would look like:
+```java
+float[] positions = {
+        // Left bottom triangle
+        -0.5f, 0.5f, 0f,
+        -0.5f, -0.5f, 0f,
+        0.5f, -0.5f, 0f,
+        // Right top triangle
+        0.5f, -0.5f, 0f,
+        0.5f, 0.5f, 0f,
+        -0.5f, 0.5f, 0f
+};
+```
+
+But now, since we've removed the need for vertex duplication, only 4 vertices are needed to draw a quad:
+```java
+float[] vertices = {
+        -0.5f, 0.5f, 0f,    // Left top, V0
+        -0.5f, -0.5f, 0f,   // Left bottom, V1
+        0.5f, -0.5f, 0f,    // Right bottom, V2
+        0.5f, 0.5f, 0f  // Right left, V3
+};
+```
+
+Now, however, OpenGL has no way of knowing in which way to connect up the vertices. To specify that, you need to create an int array of indices (0 corresponds to V0, etc ... also note that the indices specify the order of vertices in a counter-clockwise order!):
+```java
+int[] indices = {
+        // Left bottom triangle
+        0, 1, 2,
+        // Right top triangle
+        2, 3, 0
+};
+```
