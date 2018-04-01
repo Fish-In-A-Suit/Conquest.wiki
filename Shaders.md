@@ -10,4 +10,8 @@ The vertex shader executes one time for each vertex of the object that's being r
 The output vertex values are only used as input to the fragment shader.
 
 ## Fragment shader
-Executes one time for each pixel that the object covers on the window.
+Executes one time for each pixel that the object covers on the window. Each time it runs, it uses the output of the vertex shader to caclulate what the final colour of the final pixel should be. The output of the fragment shader is always a colour in rgba format - it represents the colour of the pixel that is being processed.
+
+---
+
+Say you've got two triangles, which form a quad and you want to draw it onto the screen. The vertex shader is executed once for each vertex of the quad (that is, 4times), while the fragment shader is executed for each pixel that is covedered by the surface of the quad (that is, it's executed like 10000+ times)
