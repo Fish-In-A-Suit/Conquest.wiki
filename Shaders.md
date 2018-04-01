@@ -1,0 +1,13 @@
+# Introduction
+When you run the game, a lot of the processing such as game logic, other caclulations and gameplay are run on the CPU. When it comes to rendering the scene, however, the GPU comes into action (for example, by calling **glDrawElements**). The GPU renders the object to the window and determines exactly how they are displayed. It determines whether they have a colour, texture, changes position/scale of objects, do lighting calculations, add particle/fog effects etc. In the old OpenGL, there existed a finite list of methods which could be called in order to achieve the aforementioned results. This was proven to be quite limited and therefore none of those methods exist now. It's now up to the programmer to implement these effects by himself  - you have to program the GPU yourself to tell it exactly how you want the objects to be rendered. This can be achieved through **shaders** - programs that run on the GPU. **GLSL** (OpenGL shading language) is used to do shader programming.
+
+# Types of shaders
+## Vertex shader
+The vertex shader executes one time for each vertex of the object that's being rendered. For this, object's model data is used which is stored in the VAO of that object as the input to the vertex shader. Vertex shader performs the following major operations on the input data:
+  - determine whether the vertex that is being processed should be rendered onto the window or not (by determining the position of that vertex)
+  - output per vertex values (can be any values, whatever you program them to be - 3 floats, 3floats and a 2d vector or any combination of floats, vectors and matrices.
+
+The output vertex values are only used as input to the fragment shader.
+
+## Fragment shader
+Executes one time for each pixel that the object covers on the window.
