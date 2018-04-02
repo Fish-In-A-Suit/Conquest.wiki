@@ -1,4 +1,5 @@
 # Prerequisite knowledge
+  - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
 
 # Class layout
 ## Imports 
