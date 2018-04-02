@@ -8,6 +8,7 @@ It is also advisable to take a look at:
   - [Rendering a quad](https://github.com/Fish-In-A-Suit/Conquest/wiki/Render-a-quad-onto-a-glfw-window) 
   - [Indexed rendering](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
   - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
+  - [Implementation of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Implementation-of-shaders)
 
 Code explanation of particular classes + theory:
 * [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
