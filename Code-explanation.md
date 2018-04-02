@@ -21,6 +21,7 @@ It is also advisable to take a look at:
   - Opaque types
   - Anonymous inner classes
   - Lambda expressions
+* [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh-class)
 
 ### package: input
 * [Input](https://github.com/Fish-In-A-Suit/Conquest/wiki/Input-class) [DEPRECATED]
