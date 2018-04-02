@@ -366,14 +366,6 @@ public class Quad {
 
 }
 ```
-
-## Vertex shader
-
-
-
-# Terminology
-  - **shader**: a program that runs on the GPU which defines how the GPU interprets the data in the vertex buffer and how it is renderer
-
 # References
 - [SilverTiger rendering tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Rendering)
 - [Using VBOs](http://wiki.lwjgl.org/wiki/Using_Vertex_Buffer_Objects_(VBO).html)
