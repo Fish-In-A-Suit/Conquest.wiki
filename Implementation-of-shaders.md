@@ -1,0 +1,1 @@
+this page contains instructions about how to implement shaders
