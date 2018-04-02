@@ -11,9 +11,10 @@ It is also advisable to take a look at:
   - [Implementation of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Implementation-of-shaders)
 
 
-Code explanation of particular classes:
+### package: main
 * [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
 
+### package: renderEngine
 * [Window](https://github.com/Fish-In-A-Suit/Conquest/wiki/Window-class)
   - Difference between C and Java methods
   - Data structures
@@ -21,4 +22,5 @@ Code explanation of particular classes:
   - Anonymous inner classes
   - Lambda expressions
 
+### package: input
 * [Input](https://github.com/Fish-In-A-Suit/Conquest/wiki/Input-class) [DEPRECATED]
