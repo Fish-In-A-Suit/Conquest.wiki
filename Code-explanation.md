@@ -9,6 +9,7 @@ It is also advisable to take a look at:
   - [Indexed rendering](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
   - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
   - [Implementation of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Implementation-of-shaders)
+  - [Theory of GLSL](https://github.com/Fish-In-A-Suit/Conquest/wiki/GLSL---OpenGL-Shading-Language)
 
 
 ### package: main
