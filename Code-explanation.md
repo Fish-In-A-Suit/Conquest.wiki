@@ -26,6 +26,7 @@ It is also advisable to take a look at:
 
 ### package: utils
 * [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
+* [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
 
 ### package: input
 * [Input](https://github.com/Fish-In-A-Suit/Conquest/wiki/Input-class) [DEPRECATED]
