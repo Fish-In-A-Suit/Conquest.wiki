@@ -22,6 +22,10 @@ It is also advisable to take a look at:
   - Anonymous inner classes
   - Lambda expressions
 * [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh-class)
+* [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
+
+### package: utils
+
 
 ### package: input
 * [Input](https://github.com/Fish-In-A-Suit/Conquest/wiki/Input-class) [DEPRECATED]
