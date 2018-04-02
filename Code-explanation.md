@@ -24,6 +24,9 @@ It is also advisable to take a look at:
 * [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh-class)
 * [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
 
+### package: shaders
+* [ShaderProgram](https://github.com/Fish-In-A-Suit/Conquest/wiki/ShaderProgram)
+
 ### package: utils
 * [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
 * [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
