@@ -25,7 +25,7 @@ It is also advisable to take a look at:
 * [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
 
 ### package: utils
-
+* [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
 
 ### package: input
 * [Input](https://github.com/Fish-In-A-Suit/Conquest/wiki/Input-class) [DEPRECATED]
