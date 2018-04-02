@@ -27,6 +27,7 @@ It is also advisable to take a look at:
 ### package: shaders
 * [ShaderProgram](https://github.com/Fish-In-A-Suit/Conquest/wiki/ShaderProgram)
 * [vertexShader.vs](https://github.com/Fish-In-A-Suit/Conquest/wiki/vertexShader.vs)
+* [fragmentShader.fs](https://github.com/Fish-In-A-Suit/Conquest/wiki/fragmentShader.fs)
 
 ### package: utils
 * [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
