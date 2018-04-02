@@ -10,7 +10,8 @@ It is also advisable to take a look at:
   - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
   - [Implementation of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Implementation-of-shaders)
 
-Code explanation of particular classes + theory:
+
+Code explanation of particular classes:
 * [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
 
 * [Window](https://github.com/Fish-In-A-Suit/Conquest/wiki/Window-class)
