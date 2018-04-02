@@ -1,1 +1,1 @@
-this page contains code explanation for the mesh class
+The Mesh class represents a way to create objects which can be drawn to the screen.
