@@ -23,7 +23,7 @@ It is also advisable to take a look at:
   - Opaque types
   - Anonymous inner classes
   - Lambda expressions
-* [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh-class)
+* [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh)
 * [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
 
 ### package: shaders
