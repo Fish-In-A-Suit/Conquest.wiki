@@ -41,4 +41,4 @@
 # Explanation
 
 
-The Mesh class represents a way to create objects which can be drawn to the screen.
+The Mesh class represents a way to create objects which can be drawn to the screen. The vertex attribute of the mesh delivers all of the information the renderer needs for rendering that object (currently that's indices and shaders).
