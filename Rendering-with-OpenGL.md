@@ -107,6 +107,8 @@ To put the data in the VBO, use the **public static void glBufferData(int target
   - the buffer (the FloatBuffer that hold the positions of the vertices)
   - the usage (our vertices won't move or change, so the usage is GL_STATIC_DRAW)
 
+**glBufferData** sends the specified buffer (FloatBuffer/IntBuffer/etc) to buffer object currently bound to **target**.
+
   6. Put the VBO in one of the attribute lists of the VAO:
 ```java
     glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
