@@ -102,12 +102,12 @@ Rendering to the window consists of two parts: submitting vertices to memory (th
 ```java
     glBufferData(GL_ARRAY_BUFFER, verticesBuffer, GL_STATIC_DRAW);
 ```
-To put the data in the VBO, use the **glBufferData(...)** method. Take note of the following params:
+To put the data in the VBO, use the **public static void glBufferData(int target, buffer data, int usage)** method. Take note of the following params:
   - the type (we're using GL_ARRAY_BUFFER, a default definition for generic data)
   - the buffer (the FloatBuffer that hold the positions of the vertices)
   - the usage (our vertices won't move or change, so the usage is GL_STATIC_DRAW)
 
-  6. Put the VBO in one of the attribute lista of the VAO:
+  6. Put the VBO in one of the attribute lists of the VAO:
 ```java
     glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
 ```
