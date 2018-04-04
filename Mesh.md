@@ -57,5 +57,5 @@ A new vertex buffer object for storing the contents of **vertices** is then crea
 
 Then, **verticesBuffer** has to be passed inside the vbo **verticesVboID**. To achieve this, first bind (activate) **verticesVboID** by binding it to the GL_ARRAY_BUFFER target in the OpenGL context: `glBindBuffer(GL_ARRAY_BUFFER, verticesVboID);`. Any further buffer-related method calls will now impact the currently bound buffer - the **verticesVboID**. For example, when calling **glBufferData**, it will affect only the currently bound buffer (which is currently in our case **verticesVboID**)
 
-Then, having bound (activated) **verticesVboID**, you need to store the vertex data inside it. This is done with the method glBufferData(...): ` glBufferData(GL_ARRAY_BUFFER, verticesBuffer, GL_STATIC_DRAW);`.
+Then, having bound (activated) **verticesVboID**, you need to store the vertex data inside it. This is done with the method **glBufferData(...)**: ` glBufferData(GL_ARRAY_BUFFER, verticesBuffer, GL_STATIC_DRAW);`.
 
