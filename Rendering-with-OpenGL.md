@@ -113,7 +113,7 @@ To put the data in the VBO, use the **public static void glBufferData(int target
 ```java
     glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
 ```
-When putting a VBO in an attribute list of a certain VAO you should first bind the VAO and then call **glVertexAttribPointer(...)** which needs the ID of the list (0 to 15 by default). When using the **glVertexAttribPointer(...)**, which puts the VBO in a specified attribute list of the VAO, you have to be familiar with the following parameters:
+When putting a VBO in an attribute list of a certain VAO you should first bind the VAO and then call **void glVertexAttribPointer(int index, int size, int type, boolean normalized, int stride, FloatBuffer buffer)** which needs the ID of the list (0 to 15 by default). When using the **glVertexAttribPointer(...)**, which puts the VBO in a specified attribute list of the VAO, you have to be familiar with the following parameters:
   - Index of the attribute lsit (0 in our case)
   - How many values define one data definition (3 floats per one vertex in our case)
   - What types the values have (floats in our case)
