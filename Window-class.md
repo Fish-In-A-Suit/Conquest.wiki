@@ -5,47 +5,51 @@
   - org.lwjgl.System.MemoryUtil.*;
  
 ### Regular imports
-  - org.lwjgl.glfw.GLFWVidMode
+  - org.lwjgl.glfw.GLFWKeyCallback;
+  - org.lwjgl.glfw.GLFWVidMode;
+  - org.lwjgl.opengl.GL;
+
 
 ### Public instance fields
   - long windowHandle
+  - GLFWKeyCallback keycallback;
+  - boolean[] keys;
 
 ###  Private instance fields
-  - int WIDTH
-  - int HEIGHT
-  - int TITLE
+  - int width; - _the width of the window_
+  - int height; - _the height of the window_
+  - String title; - _the title of the window_
 
 ### Public methods
-  - init()
+  - void init()
+  - void setResized(boolean resized)
+  - boolean isResized()
+  - int getWidth() - returns the value of **width**
+  - int getHeight() - returns the value of **height**
 
 ## Prerequisites/theory
 This class deals with creating the window and initializing OpenGL context. The **windowHandle** variable which holds the reference to the window object is set as public, so that it can be used elsewhere in the code, particularly in the Main class.
 
-  - `int WIDTH`: the width of the window
- in pixels
-  - `int HEIGHT`: the height of the window in pixels
-  - `String TITLE`: the title of the window
-
-
-The main method provided by the Window class is `init()`. It is responsible for:
+`init()` is responsible for:
   - initializing GLFW and checking if it was properly initialized
   - setting the window hints (those are some of the variables which determine the context - how OpenGL operates)
   - creating a window
   - handling failed window creation
+  - setting the resize callback
   - setting the key callback
   - centering the window to the centre of the screen
   - making the context current on the specified window
+  - creating the OpenGL context
 
-### Initialize GLFW and check if it was properly initialized
-GLFW is initialized with the method **public static boolean glfwInit()**. 
-
-Before most GLFW functions can be used, GLFW must be initialized, and before an application terminates GLFW should be terminated in order to free any resources allocated during or after initialization.
-
-If this function fails, it calls `glfwTerminate()` before returning. If it succeeds, you should call `glfwTerminate()` before the application exits.
-
-There are two return values for this method:
-  - **GL_TRUE** (if initialization succeeded)
-  - **GL_FALSE** (initialization failed)
+**Initialize GLFW and check if it was properly initialized**
+GLFW is initialized with the method **public static boolean glfwInit()**. GLFW initialization is achieved by:
+```java
+if(!glfwInit()) {
+	throw new IllegalStateException("Unable to initialize GLFW!");
+}
+```
+Before most GLFW functions can be used, GLFW must be initialized, and before an application terminates GLFW should be terminated in order to free any resources allocated during or after initialization. If the glfw context couldn't be creates by glfwInit, the method body is executed.
+**TODO: CREATE A PAGE FOR EXCEPTIONS AND EXPLAIN THE THEORY BEHIND THEM.**
 
 ### Setting up window hints
 Window hints are a way of determining properties of a to-be-created window and context. Some affect the window itself, others affect the framebuffer and context.
@@ -163,6 +167,8 @@ glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
 	}
 });
 ```
+
+- [Anonymous inner classes and lambda expressions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Anonymous-inner-classes-and-lambdas)
 
 
 ### Make the context current
