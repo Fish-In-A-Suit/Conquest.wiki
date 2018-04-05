@@ -92,7 +92,8 @@ A runtime exception can be created with the constructor:
 
 **RuntimeException(String message)** - it constructs a new runtime exception with the specified 
 
-### Position the window to the center of the screen
+**Position the window to the center of the screen**
+
 The process of doing it:
   - get the properties of the video mode of the monitor
   - extract the width and height from the video mode 
