@@ -53,6 +53,7 @@ Before most GLFW functions can be used, GLFW must be initialized, and before an 
 **TODO: CREATE A PAGE FOR EXCEPTIONS AND EXPLAIN THE THEORY BEHIND THEM.**
 
 **Setting up window hints**
+
 Window hints are a way of determining properties of a to-be-created window and context. Some affect the window itself, others affect the framebuffer and context.
 
 Make sure to set the desired window hints BEFORE the creation of the window. 
