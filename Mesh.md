@@ -52,7 +52,10 @@ glBindVertexArray(vaoID);
 ``` 
 
 Then, the **indices** array is bound to a VBO through the method `bindIndicesBuffer(int[] indices` (**NOTE: Move this method to BufferUtilities class**). This method first creates a new VBO object and references it to **indicesVboID**: `indicesVboID = glGenBuffers();`. Then, it adds the int value of the vbo to the **vbos** ArrayList** ( will be used l8r for cleanup purposes): `vbos.add(indicesVboID);`. After that, it binds the new vbo into context, therefore enabling operations to be performed on it: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indicesVboID);`. 
-Note that **GL_ELEMENT_ARRAY_BUFFER** is used to indicate that the buffer you're presenting contains the indices of each element in the **GL_ARRAY_BUFFER** buffer. In this example, the **GL_ARRAY_BUFFER** is the **verticesVboID** and the **GL_ELEMENT_ARRAY_BUFFER** is the **indicesVboID**. Imagine the following index buffer: `{0, 1, 2} {0, 2, 3}` and the data buffer contains `{{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}`. When you call glDrawElements, OpenGL will correctly pick out the vertices 0, 1 and 2 for the first triangle and 0, 2 and 3 for the second.  Just after that, it creates a new IntBuffer called **indicesBuffer** inside which the contents of the **indices** array are stored. Then, it sends (buffers) that IntBuffer to the currently bound (active) vbo.
+
+Note that **GL_ELEMENT_ARRAY_BUFFER** is used to indicate that the buffer you're presenting contains the indices of each element in the **GL_ARRAY_BUFFER** buffer. In this example, the **GL_ARRAY_BUFFER** is the **verticesVboID** and the **GL_ELEMENT_ARRAY_BUFFER** is the **indicesVboID**. Imagine the following index buffer: `{0, 1, 2} {0, 2, 3}` and the data buffer contains `{{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}`. When you call glDrawElements, OpenGL will correctly pick out the vertices 0, 1 and 2 for the first triangle and 0, 2 and 3 for the second.  
+
+Just after that, it creates a new IntBuffer called **indicesBuffer** inside which the contents of the **indices** array are stored. Then, it sends (buffers) that IntBuffer to the currently bound (active) vbo.
 
 A new vertex buffer object for storing the contents of **vertices** is then created (`int verticesVboID = glGenBuffers()`) and added to the ArrayList vbos (will be used l8r for cleanup). Then, as previously, we need some sort of storage (a buffer) to store the contents of **vertices** - they can't be just passed inside the vbo in their raw form. Since the vertices are represented as floats, we'll be using a FloatBuffer. This is achieved by `verticesBuffer = BufferUtilities.storeDataInFloatBuffer(vertices);`. The method **storeDataInFloatBuffer(float[] result)** takes in an array of floats and returns a FloatBuffer populated with the input array, which can be read from (it's flipped). This FloatBuffer is assigned to **verticesBuffer**.
 
@@ -64,6 +67,24 @@ The method `glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0)` stores the curre
 
 The methods glBindBuffer(GL_ARRAY_BUFFER, 0) and glBindVertexArray(0) deselect the currently bound vbo and vao, since they are no longer used.
 
-## Methods
-The method bind
+## Cleanup
+The method `cleanUp()` is responsible for disabling and deleting all of the vbos and vaos associated with a _**Mesh**_ instance after the program ends.
+
+First, the attribute array at index 0 is disabled: `glDisableVertexAttribArray(0);`. Then, the **verticesVboID** is deselected (unbound) and deleted:
+```java
+glBindBuffer(GL_ARRAY_BUFFER, 0);
+glDeleteBuffers(verticesVboID);
+```
+
+Then, the indicesVboID is unbound and deleted:
+```java
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+glDeleteBuffers(indicesVboID);
+```
+
+Then, the currently bound vao is unbound and deleted:
+```java
+glBindVertexArray(0);
+glDeleteVertexArrays(vaoID);
+```
 
