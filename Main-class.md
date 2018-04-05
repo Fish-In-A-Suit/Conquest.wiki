@@ -48,7 +48,7 @@ The `start()` method first sets the **running** variable to **true** (which will
 
 Then, the `start()` method of **renderingThread** is called, which "indirectly" calls the `run()` method. The `run()` method is provided by the _**Runnable**_ interface. All of the code that resides within the `run()` method will be executed on the **renderingThread**. 
 
-Inside the `run()` method, first the `init()` method is called inside a try - catch clause:
+Inside the `run()` method, first the `init()` method is called inside a try - catch clause, which is responsible for initializing all of the components which are cruicial for the game to run successfully:
 ```java
 try {
 	init();
@@ -67,17 +67,23 @@ private void init() throws Exception {
 }
 ```
 
-The window.init() method is responsible for creating the window.
+The `window.init()` is responsible for creating the window and it's associated context. `render.init()` is responsible  for creating and linking a new shader program. `timer.init()` calls the init() method of the _**Timer**_ class, which initializes the **lastLoopTime** instance field of the _**Timer**_ class - this is used by the game loop. `setupMesh(positions, indices)` creates a new instance of _**Mesh**_ class, which can be rendered.
 
+If the `init()` method succeeds, the `gameLoop()` method is called, which starts the game loop. As long as the boolean **running** remains true, the following will be repeated over and over again:
+  - `processInput`
+  - `update()`
+  - `renderer.render(window, mesh)`
+  - `runAssertions()`
 
-
-
-first the `init()` method of _**Window**_ is called (`window.init()`).
-
-Then, the main loop is started if boolean **running** is **true** (`while(running){}`). 
-Inside the `while(running){}` loop, first all updates are collected via `update()`. Then, a new image is rendered on screen via `render()`.
-
-Inside `update()`, first all of the pending input events (keyboard, mouse, etc) are collected by `glfwPollEvents()`. Simultaneously, if a key is pressed, the `invoke(...)` which is "hidden" in the second parameter of `glfwSetKeyCallback(...)` is activated and the code inside it executed:
+Inside `processInput`, all of the input events are collected by `glfwPollEvents()` and responed to:
+```java
+glfwPollEvents();
+		
+if (window.keys[GLFW_KEY_SPACE] == true) {
+	System.out.println("SPACEBAR was pressed");
+}
+```
+If a key is pressed, the `invoke(...)` which is "hidden" in the second parameter of `glfwSetKeyCallback(...)` is activated and the code inside it executed, which sets the element of the **keys** array at index of the keyboard key (every keyboard key is represented with a number) is set to false. When the key is released, that element is set to true.
 ```java
          glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
              if (action != GLFW_RELEASE) {
@@ -87,9 +93,11 @@ Inside `update()`, first all of the pending input events (keyboard, mouse, etc) 
 	     }
 	 });
 ```
+Then, the program checks whether the statement `window.keys[GLFW_KEY_SPACE == true]` evaluates to **true**. Here, the value of the **GLFW_KEY_SPACE** (which is respresented as an int) plays as an index in the array **keys[]**, and we are checking the value of the element at that index. If it is true (meaning that the key was released), the code inside the if-clause is executed.
 
+Inside `update()`, the front buffer is first swapped with the back buffer: `glfwSwapBuffers(window.windowHandle);`. 
 
-Then, the program checks whether the statement `window.keys[GLFW_KEY_SPACE == true]` evaluates to **true**. Here, the value of the **GLFW_KEY_SPACE** (which is respresented as an int) plays as an index in the array **keys[]**, and we are checking it's value, which had been set by the second parameter in the `glfwSetKeyCallback(...)` method in the _**Window**_ class.
+`renderer.render(window, mesh)` first takes care of window-resize events and then renders to the window.
 
 ## References
   - [Thread API](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.html#Thread(java.lang.Runnable,%20java.lang.String))
