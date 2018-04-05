@@ -48,3 +48,19 @@ This is the old way of using OpenGL. The modern way to render in OpenGL is to us
             glVertex3f(0.7f, -0.7f, 0.6f);
 		glEnd();
 ```
+
+### Why is the windowHandle of type long?
+Shouldn't it be an object? LWJGL is an extension library for OpenGL (which was written in C). There are no objects in C. Instead, you create them as "handles" - which point to a specific memory location. Therefore, the **windowHandle** field is of type long - it holds numbers which point to a location in memory.
+
+### Difference between C and Java methods
+C is a function (method) - oriented language, while Java is object oriented. In C you therefore pass an "object" reference as a parameter. This looks like:
+
+_**glfwMakeContextCurrent(long window)**_
+
+In Java, on the other hand, you first create an object reference of a particular type/class and then call the type-specific methods of that class through the reference created.
+
+`Window window = new Window();`
+
+`window.makeContextCurrent();`
+(only as an example)
+
