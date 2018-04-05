@@ -29,7 +29,7 @@ Using functional interfaces with anonymous inner classes are a common pattern in
 **Therefore, functional interfaces are leveraged for use with lambda expressions.**
 
 ## Lambda expressions
-Lambda expressions are an important feature to Java 8. They provide a clear and concise way to represent a interface using an expression. 
+Lambda expressions are an important feature to Java 8. They provide a clear and concise way to represent an interface using an expression. 
 
 Lambda expressions address the bulkiness of anonymous inner classes by converting five lines of code into a single statement. They consist of the following parts:
 
