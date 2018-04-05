@@ -43,6 +43,7 @@ This class deals with creating the window and initializing OpenGL context. The *
   - creating the OpenGL context
 
 **Initialize GLFW and check if it was properly initialized**
+
 GLFW is initialized with the method **public static boolean glfwInit()**. GLFW initialization is achieved by:
 ```java
 if(!glfwInit()) {
