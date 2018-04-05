@@ -20,11 +20,6 @@ It is also advisable to take a look at:
 
 ### package: renderEngine
 * [Window](https://github.com/Fish-In-A-Suit/Conquest/wiki/Window-class)
-  - Difference between C and Java methods
-  - Data structures
-  - Opaque types
-  - Anonymous inner classes
-  - Lambda expressions
 * [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh)
 * [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
 
