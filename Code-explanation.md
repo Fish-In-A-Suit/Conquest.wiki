@@ -4,6 +4,7 @@ Prior to reading the code explanation, please make sure to familiarise yourself 
 
 It is also advisable to take a look at:
 - [Random theory](https://github.com/Fish-In-A-Suit/Conquest/wiki/Random-theory)
+- [Data structures and opaque types](https://github.com/Fish-In-A-Suit/Conquest/wiki/Data-structures-and-opaque-types)
 - [OpenGL object](https://github.com/Fish-In-A-Suit/Conquest/wiki/OpenGL-object)
 - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
   - [Rendering a quad](https://github.com/Fish-In-A-Suit/Conquest/wiki/Render-a-quad-onto-a-glfw-window) 
