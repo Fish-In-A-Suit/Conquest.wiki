@@ -68,30 +68,25 @@ They can be reset to their default values all by once using:
 
  - `glfwWindowHint(GLFW_VISIBLE, GL_FALSE);` - the window shouldn't be visible while it's still being cunstructed
  - `glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);` - makes the window resizable
- - glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); - this, along with the next window hint, set the OpenGL version to be used to 3.2
- - glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2); - look up!
- - glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); - specifies which OpenGL profile to create the context for. Possible values are one of **GLFW_OPENGL_CORE_PROFILE** or **GLFW_OPENGL_COMPAT_PROFILE**, or **GLFW_OPENGL_ANY_PROFILE** to not request a specific profile. If requesting an OpenGL version below 3.2, **GLFW_OPENGL_ANY_PROFILE** must be used.
- - glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);  - removes all of the deprecated functuonality
+ - `glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);` - this, along with the next window hint, set the OpenGL version to be used to 3.2
+ - `glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);` - look up!
+ - `glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);` - specifies which OpenGL profile to create the context for. Possible values are one of **GLFW_OPENGL_CORE_PROFILE** or **GLFW_OPENGL_COMPAT_PROFILE**, or **GLFW_OPENGL_ANY_PROFILE** to not request a specific profile. If requesting an OpenGL version below 3.2, **GLFW_OPENGL_ANY_PROFILE** must be used.
+ - `glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);`  - removes all of the deprecated functuonality
 
-### Creating the window
+**Creating the window**
+
 The window and it's associated OpenGL context are created with the method:
-
 **public static long glfwCreateWindow(int width, int height, String title, long monitor, long share)**
 
-This method returns type **long** which corresponds to the memory address of the window. Therefore, it's safe to create a variable that holds this long address in your code:
-
-`windowHandle = glfwCreateWindow(...)`
+This method returns type **long** which corresponds to the memory address of the window. Therefore, create a variable that holds this long address in your code: `windowHandle = glfwCreateWindow(...)`
 
 **NOTE:** Before you can use the context, you need to make it current!
 
-If monitor is set to null, then the created window will be in windowed mode. If you want to create a fullscreen window, you should specify the primary monitor as the **monitor** parameter inside the `glfwCreateWindow(...)` method. 
+If **monitor** parameter is set to null, then the created window will be in windowed mode. If you want to create a fullscreen window, you should specify the primary monitor as the **monitor** parameter inside the `glfwCreateWindow(...)` method. 
 
-### Handle failed window creation
-Failed window creation throws a _**RuntimeException**_.
+**Handle failed window creation**
 
-RuntimeException is the superclass of those exceptions that can be thrown during the normal operation of the Java Virtual Machine.
-
-RuntimeException and its subclasses are **unchecked exceptions**. Unchecked exceptions do not need to be declared in a method or constructor's throws clause if they can be thrown by the execution of the method.
+Failed window creation throws a _**RuntimeException**_. RuntimeException is the superclass of those exceptions that can be thrown during the normal operation of the Java Virtual Machine. RuntimeException and its subclasses are **unchecked exceptions**. Unchecked exceptions do not need to be declared in a method or constructor's throws clause if they can be thrown by the execution of the method.
 
 A runtime exception can be created with the constructor:
 
