@@ -27,7 +27,8 @@
   - int getWidth() - returns the value of **width**
   - int getHeight() - returns the value of **height**
 
-## Prerequisites/theory
+---
+
 This class deals with creating the window and initializing OpenGL context. The **windowHandle** variable which holds the reference to the window object is set as public, so that it can be used elsewhere in the code, particularly in the Main class.
 
 `init()` is responsible for:
@@ -51,23 +52,24 @@ if(!glfwInit()) {
 Before most GLFW functions can be used, GLFW must be initialized, and before an application terminates GLFW should be terminated in order to free any resources allocated during or after initialization. If the glfw context couldn't be creates by glfwInit, the method body is executed.
 **TODO: CREATE A PAGE FOR EXCEPTIONS AND EXPLAIN THE THEORY BEHIND THEM.**
 
-### Setting up window hints
+**Setting up window hints**
 Window hints are a way of determining properties of a to-be-created window and context. Some affect the window itself, others affect the framebuffer and context.
 
 Make sure to set the desired window hints BEFORE the creation of the window. 
 
-These hints are set to their default values at the point of GLFW initialization (`glfwInit()`). They can be set to different values manually, one by one:
-**glfwWindowHint(int hint, int value)**
-
+These hints are set to their default values at the point of GLFW initialization (`glfwInit()`). They can be set to different values manually, one by one: **glfwWindowHint(int hint, int value)**
   - **hint** = the window hint name
   - **value **= mainly **GL_TRUE** or **GL_FALSE**, look up the API for more different options... values are hint-specific!
 
 They can be reset to their default values all by once using:
 `glfwDefaultWindowHints()`.
 
-Some of the more widely used window hints are:
-  - **GL_RESIZABLE**; specifies whether the window can be resized
-  - **GL_VISIBLE**; specifies whether the window is visible
+ - `glfwWindowHint(GLFW_VISIBLE, GL_FALSE);` - the window shouldn't be visible while it's still being cunstructed
+ - `glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);` - makes the window resizable
+ - glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); - this, along with the next window hint, set the OpenGL version to be used to 3.2
+ - glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2); - look up!
+ - glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); - specifies which OpenGL profile to create the context for. Possible values are one of **GLFW_OPENGL_CORE_PROFILE** or **GLFW_OPENGL_COMPAT_PROFILE**, or **GLFW_OPENGL_ANY_PROFILE** to not request a specific profile. If requesting an OpenGL version below 3.2, **GLFW_OPENGL_ANY_PROFILE** must be used.
+ - glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);  - removes all of the deprecated functuonality
 
 ### Creating the window
 The window and it's associated OpenGL context are created with the method:
