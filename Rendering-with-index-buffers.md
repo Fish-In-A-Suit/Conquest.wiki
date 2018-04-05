@@ -4,7 +4,7 @@ To help define how OpenGL should render vertices, use **index buffers** (they de
 
 ![indexed rendering quad](http://www.opengl-tutorial.org/assets/images/tuto-9-vbo-indexing/indexing1.png)
 
-The process which enables using one vertex over and over is called **indexing**. and is achieved with an **index buffer**.
+The process which enables using one vertex over and over is called **indexing** and is achieved with an **index buffer**.
 
 Using indexing is very simple. First, you need to create an additional buffer, which you fill with the right indices. The code is the same as before, but now, the target in the context is an **ELEMENT_ARRAY_BUFFER**, not an **ARRAY_BUFFER** (this makes sense... a target in the OpenGL context specifies how input data will be used/modified by OpenGL. Since we're performing indexed rather than non-indexed rendering, it makes sense that OpenGL will use vertices differently):
 
@@ -18,7 +18,7 @@ Using indexing is very simple. First, you need to create an additional buffer, w
 		glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesBuffer, GL_STATIC_DRAW);
           }
 ```
-An integer array of indices is passed to the method **bindIndicesBuffer**. First, a VBO called **indicesVboID** is created and then added to the ArrayList **vbos** (for keeping track of it, just optional). Then, the indicesVboID is bound to the target **GL_ELEMENT_ARRAY_BUFFER**.
+An integer array of indices is passed to the method **bindIndicesBuffer**. First, a vbo called **indicesVboID** is created and then added to the ArrayList **vbos** (for keeping track of it, just optional). Then, the indicesVboID is bound to the target **GL_ELEMENT_ARRAY_BUFFER**.
 
 To actually populate **indicesVboID**, you first need to store the array of indices inside an _**IntBuffer**_ (in my code referenced as **indicesBuffer**). Then, send **indicesBuffer** using the method **glBufferData** to the currently bound buffer in context (which is **indicesVboID**). This is the method which is responsible for populating an IntBuffer with indices:
 ```java
@@ -54,7 +54,7 @@ float[] vertices = {
 };
 ```
 
-Now, however, OpenGL has no way of knowing in which way to connect up the vertices. To specify that, you need to create an int array of indices (0 corresponds to V0, etc ... also note that the indices specify the order of vertices in a counter-clockwise order!):
+Now, however, OpenGL has no way of knowing in which way to connect up the vertices. To specify that, you need to create an int array of indices (0 corresponds to V0, etc ... also note that the indices specify the order of vertices in a **counter-clockwise order**!):
 ```java
 int[] indices = {
         // Left bottom triangle
