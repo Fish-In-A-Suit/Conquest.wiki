@@ -61,7 +61,7 @@ Make sure to set the desired window hints BEFORE the creation of the window.
 
 These hints are set to their default values at the point of GLFW initialization (`glfwInit()`). They can be set to different values manually, one by one: **glfwWindowHint(int hint, int value)**
   - **hint** = the window hint name
-  - **value **= mainly **GL_TRUE** or **GL_FALSE**, look up the API for more different options... values are hint-specific!
+  - **value** = mainly **GL_TRUE** or **GL_FALSE**, look up the API for more different options... values are hint-specific!
 
 They can be reset to their default values all by once using:
 `glfwDefaultWindowHints()`.
