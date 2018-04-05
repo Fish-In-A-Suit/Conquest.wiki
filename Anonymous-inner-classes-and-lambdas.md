@@ -9,7 +9,7 @@ testButton.addActionListener(new ActionListener(){
  }
 }
 ```
-Otherwise, a separate class that implements _**ActionListener**_ is required for each event. By creating the class in place where it is needed, the code is a little easier to read. This is also used with the _**GLFWKeyCallback**_ class - instead of creating a separate _**Input**_ class (which is now deprecated in my code) to provide the functionality of _**GLFWKeyCallback**_, you "create an inner class" with the use of lambda expressions.
+Otherwise, a separate class that implements _**ActionListener**_ is required for each event. By creating the class in place where it is needed, the code is a little easier to read. This is also used with the _**GLFWKeyCallback**_ class - instead of creating a separate _**Input**_ class to provide the functionality of _**GLFWKeyCallback**_, you "create an inner class" with the use of lambda expressions.
 
 The interface of _**ActionListener**_ looks something like:
 ```java
