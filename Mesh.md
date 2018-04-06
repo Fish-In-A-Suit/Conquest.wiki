@@ -55,7 +55,15 @@ Then, the **indices** array is bound to a VBO through the method `bindIndicesBuf
 
 Note that **GL_ELEMENT_ARRAY_BUFFER** is used to indicate that the buffer you're presenting contains the indices of each element in the **GL_ARRAY_BUFFER** buffer. In this example, the **GL_ARRAY_BUFFER** is the **verticesVboID** and the **GL_ELEMENT_ARRAY_BUFFER** is the **indicesVboID**. Imagine the following index buffer: `{0, 1, 2} {0, 2, 3}` and the data buffer contains `{{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}`. When you call glDrawElements, OpenGL will correctly pick out the vertices 0, 1 and 2 for the first triangle and 0, 2 and 3 for the second.  
 
-Just after that, it creates a new IntBuffer called **indicesBuffer** inside which the contents of the **indices** array are stored. Then, it sends (buffers) that IntBuffer to the currently bound (active) vbo.
+Just after that, it creates a new IntBuffer called **indicesBuffer** inside which the contents of the **indices** array are stored. Then, it sends (buffers) that IntBuffer to the currently bound (active) vbo:
+```java
+indicesVboID = glGenBuffers();
+vbos.add(indicesVboID);
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indicesVboID);
+		
+IntBuffer indicesBuffer = BufferUtilities.storeDataInIntBuffer(indices);
+glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesBuffer, GL_STATIC_DRAW);
+```
 
 A new vertex buffer object for storing the contents of **vertices** is then created (`int verticesVboID = glGenBuffers()`) and added to the ArrayList vbos (will be used l8r for cleanup). Then, as previously, we need some sort of storage (a buffer) to store the contents of **vertices** - they can't be just passed inside the vbo in their raw form. Since the vertices are represented as floats, we'll be using a FloatBuffer. This is achieved by `verticesBuffer = BufferUtilities.storeDataInFloatBuffer(vertices);`. The method **storeDataInFloatBuffer(float[] result)** takes in an array of floats and returns a FloatBuffer populated with the input array, which can be read from (it's flipped). This FloatBuffer is assigned to **verticesBuffer**.
 
