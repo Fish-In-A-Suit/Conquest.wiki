@@ -105,7 +105,7 @@ This method clears the background colour of the window. It is called from the st
 
 `glClearColor(1.0f, 1.0f, 1.0f, 1.0f);` specifies the bit depths of blue, red, green and alpha channels of **GL_COLOR_BUFFER_BIT**. The parameters are ordered as follows: **red**, **green**, **blue**, **alpha**. The specified values can range from 0.0f to 1.0f. 0.0f indicates the lowest colour intensity (black), while 1.0f indicates the highest colour intensity (white). The alpha value indicates transparency (0.0f == fully transparent, 1.0f == opaque/non-transparent).
 
-`glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)` sets the background color of the window to the values specified in the GL_COLOR_BUFFER_BIT. Ignore the GL_DEPTH_BUFFER_BIT for now.
+`glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)` sets the background color of the window to the values specified in the **GL_COLOR_BUFFER_BIT**. Ignore the **GL_DEPTH_BUFFER_BIT** for now.
 
 ### void render(Window window, Mesh mesh)
 This method handles window resize events and draws the specified Mesh instance onto the window. 
@@ -126,11 +126,23 @@ If the value of **resize** field if window instance is true (checked by: `window
 After resizing the viewport, the **resize** field of the **window** is set to false by calling `window.setResized(false)`.
 
 Then, the methods which collectively produce the seen image on the window are called. First, the `bind()` method is called on **shaderProgram** (`shaderProgram.bind()`), which in turn calls the method `glUseProgram(programID)`. It installs the program object specified by **programID** as part of the current rendering state. Take a further look in the ShaderProgram class explanation.
+```java
+//bind() method of ShaderProgram class
+public void bind() {
+    glUseProgram(programID);
+}
+```
 
-Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter to this method), is bound to the context (enabled) by `glBindVertexArray(mesh.getVaoID());`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`. 
-
+Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter to this method), is bound to the context (enabled) by `glBindVertexArray(mesh.getVaoID());`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`.
+```java
+glBindVertexArray(mesh.getVaoID());
+glEnableVertexAttribArray(0);
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());
+```
 With all of the components for rendering in place, a call is made to **glDrawElements** method to draw the image to the back-screen buffer: `glDrawElements(GL_TRIANGLES, mesh.getVertexCount(), GL_UNSIGNED_INT, 0);`. When **glDrawElements** is called, it uses "`mesh.getVertexCount()`" (which equals the length of the indices array) sequential elements from an enabled array object, starting at 0 (the last parameter - 0 means the first element in the array) to construct a sequence of geometric primitives specified by the first parameter. **If more than one array is enabled, each of them is used.**
-
+```java
+`glDrawElements(GL_TRIANGLES, mesh.getVertexCount(), GL_UNSIGNED_INT, 0);`
+```
 After the image is drawn, everything is disabled in the reverse order in which they were enabled:
 ```java
 glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
@@ -141,7 +153,27 @@ shaderProgram.unbind();
 
 ### void cleanup()
 This method cleans the shader program from the memory by calling its cleanup() method: `shaderProgram.cleanup()`. First, the program is specified as not being used anymore: `glUseProgram(0);` and then deleted: `glDeleteProgram(programID);`
+```java
+public void cleanup() {
+	if (shaderProgram != null) {
+		shaderProgram.cleanup();
+	}
+}
+```
+```java
+//cleanup() and unbind() of ShaderProgram class
 
+public void cleanup() {
+	unbind();
+	if (programID != 0) {
+		glDeleteProgram(programID);
+	}
+}
+
+public void unbind() {
+	glUseProgram(0);
+}	
+```
 
 
 
