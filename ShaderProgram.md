@@ -44,10 +44,11 @@ public ShaderProgram() throws Exception {
 
 One or more executables are created in a program object by successfully attaching shader objects to it with **glAttachShader**, successfully compiling the shader objects with **glCompileShader**, and successfully linking the program object with **glLinkProgram**. These executables are made part of current state when glUseProgram is called. Program objects can be deleted by calling **glDeleteProgram**. The memory associated with the program object will be deleted when it is no longer part of current rendering state for any context.
 
-### createShader(String shaderPath, int shaderType)
-This method is used to create different types of shaders. 
+### createShader(String shaderPath, int shaderType) 
 - **shaderType** can be one of **GL_VERTEX_SHADER**, **GL_TESS_CONTROL_SHADER**, **GL_TESS_EVALUATION_SHADER**, **GL_GEOMETRY_SHADER**, **GL_FRAGMENT_SHADER** or **GL_COMPUTE_SHADER**
 - **shaderPath** is the file path of the specified shader file
+
+This method creates, populates with source code, compiles the source code and attaches a shader object of particular type to the currently active program.
 
 First, it declares a new variable called **shaderID** and initializes it with the value provided by `glCreateShader(shaderType)`. The method **ps int glCreateShader(int type)** creates an empty shader object and returns a non-zero value by which it can be referenced. A shader object is used to maintain the source code strings that define a file of that shader. The **type** parameter indicates the type of shader to be created.
 
@@ -67,6 +68,12 @@ Now, we already have the source code specified in an existent shader object. Tha
 ```java
 glCompileShader(shaderID);
 ```
+Attaching shaders to programs is achieved with the method: **void glAttachShader(int program, int shader)**
+  - **program**: the program object to which a shader object will be attached
+  -** shader**: the shader object that is to be attached
+In order to create a complete shader program, there must be a way to specify the list of things that will be linked together. Program objects provide this mechanism. Shaders that are to be linked together in a program object must first be attached to that program object. **glAttachShader** attaches the shader object specified by **shader** to the program object specified by **program**. This indicates that shader will be included in link operations that will be performed on program.
+
+All operations that can be performed on a shader object are valid whether or not the shader object is attached to a program object. It is permissible to attach a shader object to a program object before source code has been loaded into the shader object or before the shader object has been compiled. It is permissible to attach multiple shader objects of the same type because each may contain a portion of the complete shader. It is also permissible to attach a shader object to more than one program object. If a shader object is deleted while it is attached to a program object, it will be flagged for deletion, and deletion will not occur until glDetachShader is called to detach it from all program objects to which it is attached.
 
 ### createVertexShader(String shaderPath)
 This method assigns an int value to the vertexShaderID field, which references the created vertex shader object. 
