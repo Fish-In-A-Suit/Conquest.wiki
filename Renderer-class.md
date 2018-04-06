@@ -51,5 +51,13 @@ This method is responsible for setting up the shaders. As the rest of the render
 ```
 Now, explanation for this piece of code: `shaderProgram.createVertexShader(FileUtilities.loadResource("/shaders/vertexShader.vs"));`. Obviously, the `public void createVertexShader(String shaderPath) throws Exception` is called by the **shaderProgram** instance. The `FileUtilities.loadResource("/shaders/vertexShader.vs")` part specifies the full String file path to the specified file (vertexShader.vs). So, long story short, the **full file path of the vertexShader.vs file is passed into the createVertexShader(String shaderPath) method of class ShaderProgram**.
 
+Inside the **createVertexShader** method, the following code is executed: `vertexShaderID = createShader(shaderPath, GL_VERTEX_SHADER);`. It creates a new shader of the specified type (GL_VERTEX_SHADER), specifies the source file for that shader, compiles the shader and attaches the shader to the currently running program (**programID**). Further explanation can be found in the ShaderProgram class.
+
+The same is repeated to create a fragment shader, using the fragmentShader.fs file: `shaderProgram.createFragmentShader(FileUtilities.loadResource("/shaders/fragmentShader.fs"));`
+
+So, in the end we end up with a shader program (programID) with attached vertex and fragment shader.
+
+Then, the `link()` method of the **shaderProgram** instance is called: `shaderProgram.link()`. The attached vertex shader (**GL_VERTEX_SHADER**) and fragment shader (**GL_FRAGMENT_SHADER**) are used to create an executable that will run on the programmable vertex/fragment processor (this is performed by `glLinkProgram(programID)` method inside the _**ShaderProgram**_ class). Then, the executables contained in programID, which had been created by `glLinkProgram(programID)` are checked whether they can execute given the current OpenGL state by `glValidateProgram(programID)`.
+
 
  
