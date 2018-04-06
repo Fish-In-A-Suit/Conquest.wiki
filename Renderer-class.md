@@ -100,5 +100,32 @@ So, in the end we end up with a shader program (programID) with attached vertex 
 
 Then, the `link()` method of the **shaderProgram** instance is called: `shaderProgram.link()`. The attached vertex shader (**GL_VERTEX_SHADER**) and fragment shader (**GL_FRAGMENT_SHADER**) are used to create an executable that will run on the programmable vertex/fragment processor (this is performed by `glLinkProgram(programID)` method inside the _**ShaderProgram**_ class). Then, the executables contained in programID, which had been created by `glLinkProgram(programID)` are checked whether they can execute given the current OpenGL state by `glValidateProgram(programID)`.
 
+### void clear()
+This method clears the background colour of the window. It is called from the start of the render
+
+`glClearColor(1.0f, 1.0f, 1.0f, 1.0f);` specifies the bit depths of blue, red, green and alpha channels of **GL_COLOR_BUFFER_BIT**. The parameters are ordered as follows: **red**, **green**, **blue**, **alpha**. The specified values can range from 0.0f to 1.0f. 0.0f indicates the lowest colour intensity (black), while 1.0f indicates the highest colour intensity (white). The alpha value indicates transparency (0.0f == fully transparent, 1.0f == opaque/non-transparent).
+
+`glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)` sets the background color of the window to the values specified in the GL_COLOR_BUFFER_BIT. Ignore the GL_DEPTH_BUFFER_BIT for now.
+
+### void render(Window window, Mesh mesh)
+This method handles window resize events and draws the specified Mesh instance onto the window. 
+
+First, the background colour is cleared: `clear();`.
+
+Then, the window resize events are handled:
+ ```java
+		if (window.isResized()) {
+			glViewport(0, 0, window.getWidth(), window.getHeight());
+			window.setResized(false);
+		}
+```
+If the value of **resize** field if window instance is true (checked by: `window.isResized()`,), then the contents of the if-clause will be executed. If the window is resized, you need to take care of adjusting the viewport (the area captured by the borders of the windows onto which the image is rendered). This is done by the **glViewport(int x, int y, int width, int height)** method, where:
+  - **x**, **y**: _specify the lower left corner of the viewport rectangle_
+  - **width**, **height**: _specify the width and height of the viewport - to capture the whole area of the window, set them to the width and height of the **window**_.
+
+After resizing the viewport, the **resize** field of the **window** is set to false by calling `window.setResized(false)`.
+
+
+
 
  
