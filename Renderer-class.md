@@ -175,6 +175,9 @@ public void unbind() {
 }	
 ```
 
+## Debugging:
+  - `System.out.println("Name of the active program object: " + glGetInteger(GL_CURRENT_PROGRAM));` returns the name of the program object that is currently active or 0 if no program object is active.
+
 
 
 
