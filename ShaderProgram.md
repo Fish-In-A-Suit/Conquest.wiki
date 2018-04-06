@@ -45,9 +45,28 @@ public ShaderProgram() throws Exception {
 One or more executables are created in a program object by successfully attaching shader objects to it with **glAttachShader**, successfully compiling the shader objects with **glCompileShader**, and successfully linking the program object with **glLinkProgram**. These executables are made part of current state when glUseProgram is called. Program objects can be deleted by calling **glDeleteProgram**. The memory associated with the program object will be deleted when it is no longer part of current rendering state for any context.
 
 ### createShader(String shaderPath, int shaderType)
-This method is used to create different types of shaders (can be one of GL_VERTEX_SHADER, GL_TESS_CONTROL_SHADER, GL_TESS_EVALUATION_SHADER, GL_GEOMETRY_SHADER, GL_FRAGMENT_SHADER or GL_COMPUTE_SHADER), provided that the path to the shader file in the system is specified.
+This method is used to create different types of shaders. 
+- **shaderType** can be one of **GL_VERTEX_SHADER**, **GL_TESS_CONTROL_SHADER**, **GL_TESS_EVALUATION_SHADER**, **GL_GEOMETRY_SHADER**, **GL_FRAGMENT_SHADER** or **GL_COMPUTE_SHADER**
+- **shaderPath** is the file path of the specified shader file
+
+First, it declares a new variable called **shaderID** and initializes it with the value provided by `glCreateShader(shaderType)`. The method **ps int glCreateShader(int type)** creates an empty shader object and returns a non-zero value by which it can be referenced. A shader object is used to maintain the source code strings that define a file of that shader. The **type** parameter indicates the type of shader to be created.
+
+Then, the success of creating a new shader object is eavluated by checking the value of shaderID. If it's 0, the shader object couldn't be created --> exception:
+```java
+if (shaderID == 0) {
+	throw new Exception("Error creating shader. Type: " + shaderType);
+}
+```
+
+After that, the empty shader object has to be populated with source code. This is achieved with the method void **glShaderSource(int shader, java.lang.CharSequence string)**:
+  - **shader**: the shader object to which the source code should be written from the array of strings specified by string
+  - **string**: specifies an array of pointers to strings containing the source code to be loaded into the shader
+glShaderSource sets the source code of a shader object specified by shader to the source code in the array of strings specified by string. It copies the contents of the specific shader file to the actual shader object - say you had a **vertexShader.vs** file and a **vertexShaderID** shader object reference, you would copy the contents of **vertexShader.vs** into the vertex shader referenced by **vertexShaderID**.
+
+Now, we already have the source code specified in an existent shader object. That source code, however, cannot be run in its raw form. It is written in a high-language called GLSL, devised to enable us easier programming. The machine can't understand this high-level language. So the raw source code of the shader has to be compiled so as the "machine" can read and use it. This is achieved by **glCompileShader(int shader)** method. It compiles the source code strings which have been stored in the shader object of the specified shader object (reference it as an int!):
+```java
+glCompileShader(shaderID);
+```
 
 ### createVertexShader(String shaderPath)
-This method assigns an int value to the vertexShaderID field, which references the created vertex shader object. First, it declares a new variable called **shaderID** and initializes with the value provided by `glCreateShader(shaderType)`. The method **ps int glCreateShader(int type)** creates an empty shader object and returns a non-zero value by which it can be referenced. A shader object is used to maintain the source code strings that define a file of that shader. The **type** parameter indicates the type of shader to be created.
-
-
+This method assigns an int value to the vertexShaderID field, which references the created vertex shader object. 
