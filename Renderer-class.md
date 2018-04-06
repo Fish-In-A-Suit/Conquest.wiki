@@ -49,9 +49,50 @@ This method is responsible for setting up the shaders. As the rest of the render
 		}
 	} 
 ```
-Now, explanation for this piece of code: `shaderProgram.createVertexShader(FileUtilities.loadResource("/shaders/vertexShader.vs"));`. Obviously, the `public void createVertexShader(String shaderPath) throws Exception` is called by the **shaderProgram** instance. The `FileUtilities.loadResource("/shaders/vertexShader.vs")` part specifies the full String file path to the specified file (vertexShader.vs). So, long story short, the **full file path of the vertexShader.vs file is passed into the createVertexShader(String shaderPath) method of class ShaderProgram**.
+Now, explanation for this piece of code: `shaderProgram.createVertexShader(FileUtilities.loadResource("/shaders/vertexShader.vs"));`. Obviously, the `public void createVertexShader(String shaderPath) throws Exception` is called by the **shaderProgram** instance. The `FileUtilities.loadResource("/shaders/vertexShader.vs")` part specifies the full String file path to the specified file (vertexShader.vs). So, long story short, the **full file path of the vertexShader.vs file is passed into the createVertexShader(String shaderPath) method of class ShaderProgram**:
+```java
+	public void init() throws Exception {
+		shaderProgram = new ShaderProgram();
+		shaderProgram.createVertexShader(FileUtilities.loadResource("/shaders/vertexShader.vs"));
+		shaderProgram.createFragmentShader(FileUtilities.loadResource("/shaders/fragmentShader.fs"));
+		shaderProgram.link();
+	}
+```
 
 Inside the **createVertexShader** method, the following code is executed: `vertexShaderID = createShader(shaderPath, GL_VERTEX_SHADER);`. It creates a new shader of the specified type (GL_VERTEX_SHADER), specifies the source file for that shader, compiles the shader and attaches the shader to the currently running program (**programID**). Further explanation can be found in the ShaderProgram class.
+
+```java
+//in ShaderProgram class
+	public void createVertexShader(String shaderPath) throws Exception {
+		vertexShaderID = createShader(shaderPath, GL_VERTEX_SHADER);
+	}
+```
+```java
+//in ShaderProgram class
+	public void createFragmentShader(String shaderPath) throws Exception {
+		fragmentShaderID = createShader(shaderPath, GL_FRAGMENT_SHADER);
+	}
+```
+```java
+//in ShaderProgram class
+	protected int createShader(String shaderPath, int shaderType) throws Exception {
+		int shaderID = glCreateShader(shaderType);
+		
+		if (shaderID == 0) {
+			throw new Exception("Error creating shader. Type: " + shaderType);
+		}
+		
+		glShaderSource(shaderID, shaderPath);
+		glCompileShader(shaderID);
+		
+		if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
+			throw new Exception("Error compiling shader code: " + glGetShaderInfoLog(shaderID, 1024));
+		}
+		
+		glAttachShader(programID, shaderID);
+		return shaderID;
+	}
+```
 
 The same is repeated to create a fragment shader, using the fragmentShader.fs file: `shaderProgram.createFragmentShader(FileUtilities.loadResource("/shaders/fragmentShader.fs"));`
 
