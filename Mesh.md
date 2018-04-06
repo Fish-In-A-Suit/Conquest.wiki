@@ -1,5 +1,6 @@
 # Prerequisite knowledge
   - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
+  - [Rendering with index buffers](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
 
 # Class layout
 ## Imports 
