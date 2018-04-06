@@ -131,6 +131,18 @@ Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter 
 
 With all of the components for rendering in place, a call is made to **glDrawElements** method to draw the image to the back-screen buffer: `glDrawElements(GL_TRIANGLES, mesh.getVertexCount(), GL_UNSIGNED_INT, 0);`. When **glDrawElements** is called, it uses "`mesh.getVertexCount()`" (which equals the length of the indices array) sequential elements from an enabled array object, starting at 0 (the last parameter - 0 means the first element in the array) to construct a sequence of geometric primitives specified by the first parameter. **If more than one array is enabled, each of them is used.**
 
+After the image is drawn, everything is disabled in the reverse order in which they were enabled:
+```java
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+glDisableVertexAttribArray(0);
+glBindVertexArray(0);
+shaderProgram.unbind();
+```
+
+### void cleanup()
+This method cleans the shader program from the memory by calling its cleanup() method: `shaderProgram.cleanup()`. First, the program is specified as not being used anymore: `glUseProgram(0);` and then deleted: `glDeleteProgram(programID);`
+
+
 
 
 
