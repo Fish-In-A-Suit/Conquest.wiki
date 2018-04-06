@@ -127,6 +127,9 @@ After resizing the viewport, the **resize** field of the **window** is set to fa
 
 Then, the methods which collectively produce the seen image on the window are called. First, the `bind()` method is called on **shaderProgram** (`shaderProgram.bind()`), which in turn calls the method `glUseProgram(programID)`. It installs the program object specified by **programID** as part of the current rendering state. Take a further look in the ShaderProgram class explanation.
 
+Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter to this method), is bound to the context (enabled) by `glBindVertexArray(mesh.getVaoID());`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`. 
+
+With all of the components for rendering in place, a call is made to **glDrawElements** method to draw the image to the back-screen buffer: `glDrawElements(GL_TRIANGLES, mesh.getVertexCount(), GL_UNSIGNED_INT, 0);`. When **glDrawElements** is called, it uses "`mesh.getVertexCount()`" (which equals the length of the indices array) sequential elements from an enabled array object, starting at 0 (the last parameter - 0 means the first element in the array) to construct a sequence of geometric primitives specified by the first parameter. **If more than one array is enabled, each of them is used.**
 
 
 
