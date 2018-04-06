@@ -125,6 +125,10 @@ If the value of **resize** field if window instance is true (checked by: `window
 
 After resizing the viewport, the **resize** field of the **window** is set to false by calling `window.setResized(false)`.
 
+Then, the methods which collectively produce the seen image on the window are called. First, the `bind()` method is called on **shaderProgram** (`shaderProgram.bind()`), which in turn calls the method `glUseProgram(programID)`. It installs the program object specified by **programID** as part of the current rendering state. Take a further look in the ShaderProgram class explanation.
+
+
+
 
 
 
