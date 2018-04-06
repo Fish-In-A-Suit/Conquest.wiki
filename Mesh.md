@@ -73,7 +73,7 @@ Then, having bound (activated) **verticesVboID**, you need to store the vertex d
 
 The method `glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0)` stores the currently bound vbo to the specified attribute list of the vao (first parameter is zero, so the **verticesVboID** will be bound to the attribute list at index 0 of the currently bound vertexArray (which is **vaoID**). Along with that, some other parameters are specified: 3 represents that each vertex is associated with three values, GL_FLOAT specifies that the contents of the **verticesVboID** are floats, **false** denotes non-normalized data, and stride and offset are set to **0** (since we want to start to start "reading" vertices from the beginning).
 
-The methods glBindBuffer(GL_ARRAY_BUFFER, 0) and glBindVertexArray(0) deselect the currently bound vbo and vao, since they are no longer used.
+The methods `glBindBuffer(GL_ARRAY_BUFFER, 0)` and `glBindVertexArray(0)` deselect the currently bound vbo and vao, since they are no longer used.
 
 ## Cleanup
 The method `cleanUp()` is responsible for disabling and deleting all of the vbos and vaos associated with a _**Mesh**_ instance after the program ends.
