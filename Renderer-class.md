@@ -152,7 +152,7 @@ shaderProgram.unbind();
 ```
 
 ### void cleanup()
-This method cleans the shader program from the memory by calling its cleanup() method: `shaderProgram.cleanup()`. First, the program is specified as not being used anymore: `glUseProgram(0);` and then deleted: `glDeleteProgram(programID);`
+This method cleans the shader program from the memory by calling its cleanup() method: `shaderProgram.cleanup()`. First, the program is specified as not being used anymore: `glUseProgram(0);` and then deleted: `glDeleteProgram(programID);`. This method should be called in the shutdown process of the program.
 ```java
 public void cleanup() {
 	if (shaderProgram != null) {
