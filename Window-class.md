@@ -131,6 +131,7 @@ Poisition the window using the following method:
   - **xpos** and **ypos** represent the x and y coordibates of the screen (expressed in screen pixels)
 
 **Set up a key callback**
+
 **DEPRECATED:**
 > To get the input events, you need to create a new _**GLFWKeyCallback**_ object. To start getting input you will need to set a key callback to GLFW using that GLFWKeyCallback object. 
 
@@ -171,6 +172,7 @@ glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
 
 
 **Make the context current**
+
 Think of a context as an object that holds all of OpenGL; when a context is destroyed, OpenGL is destroyed. It comprises various resources/variables, such as:
   - driver resources in RAM
   - texture IDs assigned
@@ -187,6 +189,7 @@ In order for any OpenGL commands to work, a context must be current; all OpenGL 
 To make the context current, use the **public static void glfwMakeContextCurrent(long window)** method. Pass in windowHandle.
 
 **Create the GL capabilities - enable OpenGL methods to be called**
+
 Instances of GLCapabilities can be created with the `GL.createCapabilities()` method. An OpenGL context must be current in the current thread before it is called.  When the aforementioned method is called, a new instance of _**GLCapabilities**_ is created. A complete reference for the GLCapabilities class can be seen [here](https://javadoc.lwjgl.org/org/lwjgl/opengl/GLCapabilities.html).
 
 To create a new instance of _**GLCapabilities**_, call the method `GL.crateCapabilities()` and make sure that the glfwContext is already created.
