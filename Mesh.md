@@ -44,7 +44,7 @@ The Mesh class represents a way to create objects which can be drawn to the scre
 ## Instance creation
 The constructor `Mesh(float[] vertices, int[] indices)` enables you to pass the corresponding arrays of vertices and indices to the creation process of the Mesh instance. 
 
-First, it sets the value of **vertexCount** to match the number of indices (`vertexCount = indices.length)).Then, a new vertex array object is created and bound to the context:
+First, it sets the value of **vertexCount** to match the number of indices (`vertexCount = indices.length`).Then, a new vertex array object is created and bound to the context:
 ``` java
 vaoID = glGenVertexArrays();
 vaos.add(vaoID);
