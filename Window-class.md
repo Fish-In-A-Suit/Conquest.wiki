@@ -113,10 +113,9 @@ then, to assign the reference vidmode the current video mode of a monitor:
 
 This method  returns the current video mode (hence, the return type is _**GLFWVidMode**_) of the specified monitor, or **NULL**, if an error occurred.
 
-The method 
-**public static GLFWmonitor glfwGetPrimaryMonitor()** returns the primary monitor (and we need to pass that as a parameter to `glfwGetVideoMode()`).
+The method **public static GLFWmonitor glfwGetPrimaryMonitor()** returns the primary monitor (and we need to pass that as a parameter to `glfwGetVideoMode()`).
 
-The monitor object is represented as an opaque type _**GLFWmonitor**_. What the hell was just told!? -> GLFWmonitor is a "**struct**", meaning that it holds several private values which we can acces via methods (such as `width()` and `height`).
+The monitor object is represented as an [opaque type](https://github.com/Fish-In-A-Suit/Conquest/wiki/Data-structures-and-opaque-types) _**GLFWmonitor**_. It is a "**struct**", meaning that it holds several private values which we can acces via methods (such as `width()` and `height`).
 
 The properties of the monitor are captured inside the _**GLFWVidMode**_ struct (which we assigned the reference/pointer called **vidmode**). 
 
@@ -131,7 +130,7 @@ Poisition the window using the following method:
   - **window** represents the variable that holds the information (therefore, is a pointer) about the window's memory location 
   - **xpos** and **ypos** represent the x and y coordibates of the screen (expressed in screen pixels)
 
-### Set up a key callback
+**Set up a key callback**
 **DEPRECATED:**
 > To get the input events, you need to create a new _**GLFWKeyCallback**_ object. To start getting input you will need to set a key callback to GLFW using that GLFWKeyCallback object. 
 
@@ -171,7 +170,7 @@ glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
 - [Anonymous inner classes and lambda expressions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Anonymous-inner-classes-and-lambdas)
 
 
-### Make the context current
+**Make the context current**
 Think of a context as an object that holds all of OpenGL; when a context is destroyed, OpenGL is destroyed. It comprises various resources/variables, such as:
   - driver resources in RAM
   - texture IDs assigned
@@ -183,18 +182,16 @@ Think of a context as an object that holds all of OpenGL; when a context is dest
 
 Contexts are localized within a particular process of execution (an application, more or less) on an operating system. A process can create multiple OpenGL contexts. Each context can represent a separate viewable surface, like a window in an application.
 
-Each context has its own set of OpenGL objects, which are independent of those from other contexts. A context's objects can be shared with other contexts.
-
 In order for any OpenGL commands to work, a context must be current; all OpenGL commands affect the state of whichever context is current. The current context is a thread-local variable, so a single process can have several threads, each of which has its own current context. However, a single context cannot be current in multiple threads at the same time.
 
 To make the context current, use the **public static void glfwMakeContextCurrent(long window)** method. Pass in windowHandle.
 
-## Create the GL capabilities - enable OpenGL methods to be called
+**Create the GL capabilities - enable OpenGL methods to be called**
 Instances of GLCapabilities can be created with the `GL.createCapabilities()` method. An OpenGL context must be current in the current thread before it is called.  When the aforementioned method is called, a new instance of _**GLCapabilities**_ is created. A complete reference for the GLCapabilities class can be seen [here](https://javadoc.lwjgl.org/org/lwjgl/opengl/GLCapabilities.html).
 
 To create a new instance of _**GLCapabilities**_, call the method `GL.crateCapabilities()` and make sure that the glfwContext is already created.
 
-## Enabling and disabling various gl capabilities
+**Enabling and disabling various gl capabilities**
 `glEnable` and `glDisable` enable and disable various capabilities. Use `glIsEnabled` or `glGet` to determine the current setting of any capability. The initial value for each capability with the exception of **GL_DITHER** and **GL_MULTISAMPLE** is **GL_FALSE**.
 Both glEnable and glDisable take a single argument, cap, which can assume one of the [following values](https://www.khronos.org/registry/OpenGL-Refpages/gl2.1/xhtml/glEnable.xml). Here, only the values that are used in my code will be explained:
 * **GL_DEPTH_TEST**: If enabled, do depth comparisons and update the depth buffer.
