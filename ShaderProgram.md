@@ -137,3 +137,14 @@ public void createFragmentShader(String shaderPath) throws Exception {
 	fragmentShaderID = createShader(shaderPath, GL_FRAGMENT_SHADER);
 }
 ```
+
+### link()
+**glLinkProgram(programID)** links the program object specified by **programID**. If any shader objects of type **GL_VERTEX_SHADER** are attached to program, they will be used to create an executable that will run on the programmable vertex processor. If any shader objects of type **GL_GEOMETRY_SHADER** are attached to program, they will be used to create an executable that will run on the programmable geometry processor. If any shader objects of type **GL_FRAGMENT_SHADER** are attached to program, they will be used to create an executable that will run on the programmable fragment processor.
+
+The status of the link operation will be stored as part of the program object's state. This status can be queried by performing the following:
+```java
+if (glGetProgrami(programID, GL_LINK_STATUS) == 0) {
+	throw new Exception("Error linking shader code: " + glGetProgramInfoLog(programID, 1024));
+}
+```
+**int glGetProgrami(int program, int pname)** returns a parameter for the program object. Look in the Retrieving object parameters section of Rendering with shaders to see the full method description.
