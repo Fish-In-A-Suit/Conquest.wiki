@@ -5,7 +5,7 @@ OpenGL is defined as a **state machine**. The various API calls change the OpenG
 
 > For example: Instead of saying "Hey, draw me a triangle", and passing in all of the stuff that OpenGL needs to draw that triangle, OpenGL knows already what it has to use to draw that triangle, as that is part of the state. You say: "I want you to select this buffer.", "I want you to select this shader.", "Now, draw a triangle." Based on which buffer and which shader is selected, that's going to determine what triangle gets drawn.
 
-**1. 3. 2. 1. OBJECT CREATION AND DESTRUCTION:**
+**OBJECT CREATION AND DESTRUCTION:**
 To create an object, you generate the **object's name** (which is represented as an **integer** - the reference must be an int). This creates a reference to that object. However, this does not necessarily create the object's state data. For most object types, the object will only contain its default state when it is first bound to the context; **until it is bound, attempting to use it will fail.**
 
 The methods to generate object names are of the form **glGen***, where * is the object's type in plural form (for example, **glGenVertexArrays**). All methods have the same signature: `glGen*()`, which creates an object name (which you have to store in some variable of type int, since the name will be given as an int).
@@ -15,7 +15,7 @@ An object name is always a **GLuint**. These names are not pointers, nor should 
 Once you are finished with an object, you should delete it. The methods for performing object deletion are of type **glDelete***, using the same naming convention as the methods for creating objects:
 `void glDelete*();`
 
-**1. 3. 2. 2. OBJECT USAGE - BINDING IT TO THE CONTEXT**
+**OBJECT USAGE - BINDING IT TO THE CONTEXT**
 Because objects in OpenGL are defined as a collections of state, to modify objects, you must first bind them to the OpenGL context. Binding objects to the context causes the state in them to be set to be the current context's state. This means that any methods that change the state governed by that object will simply change the state within the object, thus preserving that state.
 
 Binding a newly generated object name will create new state for that object. In some cases, the target to which it is first bound (see below) will affect properties of the newly created state for the object.
@@ -59,3 +59,25 @@ The nature of access may be one of these:
 **READ** is used when a buffer object is used as the destination for OpenGL commands. This could be rendering to a Buffer Texture, using arbitrary writes to buffer textures, doing a pixel transfer into a buffer object, using Transform Feedback, or any other OpenGL operation that writes to buffer objects.
 
 **COPY** is used when a buffer object is used to pass data from one place in OpenGL to another. For example, you can read image data into a buffer (you've got an image and perform a read operation on it: the OpenGL reads data from the picture and puts it inside the buffer object), then use that image data as vertex data in a draw call. Your code never actually sends data to the buffer directly, nor does it read data back. You can also use Transform Feedback to achieve the same thing in a more direct way. You have the feedback data go to a buffer object, then use that buffer object as vertex data. And while the user is causing the buffer to be updated via rendering commands, at no time is the user directly either reading from or writing to the buffer's storage.
+
+## Retrieving parameters of objects
+OpenGL objects (such as shaders or programs) contain various different parameters, which can be quieried by different methods. OpenGL could be imagined like an onion. The whole OpenGL is represented as the context, which is further divided into various functionality/fields, which in turn, contain even more parameters, which specify their state.
+
+### Parameters of shader objects
+The parameters of shader objects can be queried by public static int **glGetShaderi(int shader, int pname)** method.
+  - **shader**: the shader object to be queried
+  - **pname**: the object parameter, one of **SHADER_TYPE**, **DELETE_STATUS**, **COMPILE_STATUS**, **INFO_LOG_LENGTH**, **SHADER_SOURCE_LENGTH**
+
+### Parameters of program objects
+can be queried by the public static int **glGetProgrami(int program, int pname)** method:
+  - program: the program object to be queried
+  - pname: the object parameter
+
+pname can contain one of the following values: 
+DELETE_STATUS	LINK_STATUS	VALIDATE_STATUS
+INFO_LOG_LENGTH	ATTACHED_SHADERS	ACTIVE_ATTRIBUTES
+ACTIVE_ATTRIBUTE_MAX_LENGTH	ACTIVE_UNIFORMS	ACTIVE_UNIFORM_MAX_LENGTH
+TRANSFORM_FEEDBACK_BUFFER_MODE	TRANSFORM_FEEDBACK_VARYINGS	TRANSFORM_FEEDBACK_VARYING_MAX_LENGTH
+ACTIVE_UNIFORM_BLOCKS	ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH	GEOMETRY_VERTICES_OUT
+GEOMETRY_INPUT_TYPE	GEOMETRY_OUTPUT_TYPE	PROGRAM_BINARY_LENGTH
+ACTIVE_ATOMIC_COUNTER_BUFFERS	COMPUTE_WORK_GROUP_SIZE
