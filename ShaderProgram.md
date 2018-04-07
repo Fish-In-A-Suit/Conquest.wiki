@@ -139,7 +139,9 @@ public void createFragmentShader(String shaderPath) throws Exception {
 ```
 
 ### link()
-**glLinkProgram(programID)** links the program object specified by **programID**. If any shader objects of type **GL_VERTEX_SHADER** are attached to program, they will be used to create an executable that will run on the programmable vertex processor. If any shader objects of type **GL_GEOMETRY_SHADER** are attached to program, they will be used to create an executable that will run on the programmable geometry processor. If any shader objects of type **GL_FRAGMENT_SHADER** are attached to program, they will be used to create an executable that will run on the programmable fragment processor.
+**glLinkProgram(programID)** links the program object specified by **programID**. It is called from the init() method of the **Renderer **class, after the shader objects are created.
+
+If any shader objects of type **GL_VERTEX_SHADER** are attached to program, they will be used to create an executable that will run on the programmable vertex processor. If any shader objects of type **GL_GEOMETRY_SHADER** are attached to program, they will be used to create an executable that will run on the programmable geometry processor. If any shader objects of type **GL_FRAGMENT_SHADER** are attached to program, they will be used to create an executable that will run on the programmable fragment processor.
 
 The status of the link operation will be stored as part of the program object's state. This status can be queried by performing the following:
 ```java
