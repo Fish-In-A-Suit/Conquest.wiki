@@ -147,4 +147,8 @@ if (glGetProgrami(programID, GL_LINK_STATUS) == 0) {
 	throw new Exception("Error linking shader code: " + glGetProgramInfoLog(programID, 1024));
 }
 ```
-**int glGetProgrami(int program, int pname)** returns a parameter for the program object. Look in the Retrieving object parameters section of Rendering with shaders to see the full method description.
+**int glGetProgrami(int program, int pname)** returns a parameter for the program object. Look in the Retrieving object parameters section of [OpenGL object](https://github.com/Fish-In-A-Suit/Conquest/wiki/OpenGL-object) to see the full method description.
+
+  - `glGetProgrami(programID, GL_LINK_STATUS)` returns 1 if the last link operation performed on programID was successful, or 0 if unsuccessful.
+
+  - `glGetProgramInfoLog(programID, 1024)` returns the information log for the program object specified by programID, of max length 1024 lines.
