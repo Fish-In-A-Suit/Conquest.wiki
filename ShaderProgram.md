@@ -101,4 +101,17 @@ protected int createShader(String shaderPath, int shaderType) throws Exception {
 ```
 
 ### createVertexShader(String shaderPath)
-This method assigns an int value to the vertexShaderID field, which references the created vertex shader object. 
+This method assigns an int value to the **vertexShaderID** field, which references an existing vertex shader object. To achieve this, the **createShader** method is called (note that **shaderPath** can be specified by the user as a parameter to the method, whereas the **GL_VERTEX_SHADER** parameter is fixed):
+```java
+public void createVertexShader(String shaderPath) throws Exception {
+	vertexShaderID = createShader(shaderPath, GL_VERTEX_SHADER);
+}
+```
+
+### createFragmentShader(String shaderPath)
+This method assigns an int value to the **fragmentShaderID** field, which references an existing fragment shader object. To achieve this, the **createShader** method is called (note that **shaderPath** can be specified by the user as a parameter to the method, whereas the **GL_FRAGMENT_SHADER** parameter is fixed):
+```java
+public void createFragmentShader(String shaderPath) throws Exception {
+	fragmentShaderID = createShader(shaderPath, GL_FRAGMENT_SHADER);
+}
+```
