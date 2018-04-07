@@ -152,3 +152,5 @@ if (glGetProgrami(programID, GL_LINK_STATUS) == 0) {
   - `glGetProgrami(programID, GL_LINK_STATUS)` returns 1 if the last link operation performed on programID was successful, or 0 if unsuccessful.
 
   - `glGetProgramInfoLog(programID, 1024)` returns the information log for the program object specified by programID, of max length 1024 lines.
+
+If any of the shader objects don't exist at this poit (their ID is 0), they should be detached from the program to which they are currently attached to. This is done with the method glDetachShader
