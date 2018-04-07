@@ -68,16 +68,16 @@ The parameters of shader objects can be queried by public static int **glGetShad
   - **shader**: the shader object to be queried
   - **pname**: the object parameter, one of **SHADER_TYPE**, **DELETE_STATUS**, **COMPILE_STATUS**, **INFO_LOG_LENGTH**, **SHADER_SOURCE_LENGTH**
 
+Only the parameters which are used inside the source code will be described:
+  - **GL_COMPILE_STATUS**: returns 1 if the last compile operation on **shader** was succesful, or 0 otherwise
+  - **GL_SHADER_TYPE**: returns **GL_VERTEX_SHADER** if shader is a vertex shader object, **GL_GEOMETRY_SHADER** if shader is a geometry shader object, and **GL_FRAGMENT_SHADER** if shader is a fragment shader object.
+
 ### Parameters of program objects
 can be queried by the public static int **glGetProgrami(int program, int pname)** method:
-  - program: the program object to be queried
-  - pname: the object parameter
+  - **program**: the program object to be queried
+  - **pname**: the object parameter
 
-pname can contain one of the following values: 
-DELETE_STATUS	LINK_STATUS	VALIDATE_STATUS
-INFO_LOG_LENGTH	ATTACHED_SHADERS	ACTIVE_ATTRIBUTES
-ACTIVE_ATTRIBUTE_MAX_LENGTH	ACTIVE_UNIFORMS	ACTIVE_UNIFORM_MAX_LENGTH
-TRANSFORM_FEEDBACK_BUFFER_MODE	TRANSFORM_FEEDBACK_VARYINGS	TRANSFORM_FEEDBACK_VARYING_MAX_LENGTH
-ACTIVE_UNIFORM_BLOCKS	ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH	GEOMETRY_VERTICES_OUT
-GEOMETRY_INPUT_TYPE	GEOMETRY_OUTPUT_TYPE	PROGRAM_BINARY_LENGTH
-ACTIVE_ATOMIC_COUNTER_BUFFERS	COMPUTE_WORK_GROUP_SIZE
+**pname** can contain one of the following values: DELETE_STATUS, LINK_STATUS, VALIDATE_STATUS, INFO_LOG_LENGTH, ATTACHED_SHADERS, ACTIVE_ATTRIBUTES, ACTIVE_ATTRIBUTE_MAX_LENGTH, ACTIVE_UNIFORMS, ACTIVE_UNIFORM_MAX_LENGTH, TRANSFORM_FEEDBACK_BUFFER_MODE, TRANSFORM_FEEDBACK_VARYINGS, TRANSFORM_FEEDBACK_VARYING_MAX_LENGTH, ACTIVE_UNIFORM_BLOCKS, ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH, GEOMETRY_VERTICES_OUT, GEOMETRY_INPUT_TYPE, GEOMETRY_OUTPUT_TYPE, PROGRAM_BINARY_LENGTH, ACTIVE_ATOMIC_COUNTER_BUFFERS, COMPUTE_WORK_GROUP_SIZE
+
+Only the values which are used inside the source code will be explained:
+  - **GL_LINK_STATUS**: returns 1 if the last link operation on the specified **program** was successful, or 0 otherwise.
