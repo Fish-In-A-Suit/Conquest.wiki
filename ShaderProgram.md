@@ -177,8 +177,24 @@ if (glGetProgrami(programID, GL_VALIDATE_STATUS) == 0) {
 ```
 
 ### bind()
-This method contains only one method: `glUseProgram(programID)`. It installs the program object **programID** as part of the current rendering state. One or more executables are created in a program object by successfully attaching shader objects to it with **glAttachShader**, successfully compiling the shader objects with **glCompileShader**, and successfully linking the program object with **glLinkProgram**.
+This method contains only one method: `glUseProgram(programID)`. It is called at the very start of the `render()` method of _**Renderer**_, prior to issuing the draw call. 
+
+It installs the program object **programID** as part of the current rendering state. One or more executables are created in a program object by successfully attaching shader objects to it with **glAttachShader**, successfully compiling the shader objects with **glCompileShader**, and successfully linking the program object with **glLinkProgram**.
 
 A program object will contain an executable that will run on the vertex processor if it contains one or more shader objects of type **GL_VERTEX_SHADER** that have been successfully compiled and linked. A program object will contain an executable that will run on the geometry processor if it contains one or more shader objects of type **GL_GEOMETRY_SHADER** that have been successfully compiled and linked. Similarly, a program object will contain an executable that will run on the fragment processor if it contains one or more shader objects of type **GL_FRAGMENT_SHADER** that have been successfully compiled and linked.
 
 While a program object is in use, applications are free to modify attached shader objects, compile attached shader objects, attach additional shader objects, and detach or delete shader objects. None of these operations will affect the executables that are part of the current state. However, relinking the program object that is currently in use will install the program object as part of the current rendering state if the link operation was successful (see glLinkProgram ). If the program object currently in use is relinked unsuccessfully, its link status will be set to 0, but the executables and associated state will remain part of the current state until a subsequent call to **glUseProgram** removes it from use. After it is removed from use, it cannot be made part of current state until it has been successfully relinked.
+
+### unbind()
+This method contains only one line of code: `glUseProgram(0);`. It's called at the end of the `render()` method of _**Renderer**_, after the draw call had been issued. It removes the current program object from the current rendering state.
+
+### cleanup()
+This method first unbinds the current program from the rendering state (`unbind()`) and then, if the programID isn't already 0, deletes it:
+```java
+public void cleanup() {
+	unbind();
+	if (programID != 0) {
+		glDeleteProgram(programID);
+	}
+}	
+```
