@@ -61,8 +61,7 @@ if (shaderID == 0) {
 
 After that, the empty shader object has to be populated with source code. This is achieved with the method void **glShaderSource(int shader, java.lang.CharSequence string)**:
   - **shader**: the shader object to which the source code should be written from the array of strings specified by string
-  - **string**: specifies an array of pointers to strings containing the source code to be loaded into the shader
-glShaderSource sets the source code of a shader object specified by shader to the source code in the array of strings specified by string. It copies the contents of the specific shader file to the actual shader object - say you had a **vertexShader.vs** file and a **vertexShaderID** shader object reference, you would copy the contents of **vertexShader.vs** into the vertex shader referenced by **vertexShaderID**.
+  - **string**:  sets the source code of a shader object specified by **shader** to the source code in the array of strings specified by **string**. It copies the contents of the specific shader file to the actual shader object - say you had a **vertexShader.vs** file and a **vertexShaderID** shader object reference, you would copy the contents of **vertexShader.vs** into the vertex shader referenced by **vertexShaderID**.
 
 Now, we already have the source code specified in an existent shader object. That source code, however, cannot be run in its raw form. It is written in a high-language called GLSL, devised to enable us easier programming. The machine can't understand this high-level language. So the raw source code of the shader has to be compiled so as the "machine" can read and use it. This is achieved by **glCompileShader(int shader)** method. It compiles the source code strings which have been stored in the shader object of the specified shader object (reference it as an int!):
 ```java
@@ -74,6 +73,32 @@ Attaching shaders to programs is achieved with the method: **void glAttachShader
 In order to create a complete shader program, there must be a way to specify the list of things that will be linked together. Program objects provide this mechanism. Shaders that are to be linked together in a program object must first be attached to that program object. **glAttachShader** attaches the shader object specified by **shader** to the program object specified by **program**. This indicates that shader will be included in link operations that will be performed on program.
 
 All operations that can be performed on a shader object are valid whether or not the shader object is attached to a program object. It is permissible to attach a shader object to a program object before source code has been loaded into the shader object or before the shader object has been compiled. It is permissible to attach multiple shader objects of the same type because each may contain a portion of the complete shader. It is also permissible to attach a shader object to more than one program object. If a shader object is deleted while it is attached to a program object, it will be flagged for deletion, and deletion will not occur until glDetachShader is called to detach it from all program objects to which it is attached.
+
+After the shader is attached to the program, the reference value for that shader is returned:
+```java
+return shaderID;
+```
+
+The full code of the method `createShader(String shaderPath, int shaderType)`
+```java
+protected int createShader(String shaderPath, int shaderType) throws Exception {
+	int shaderID = glCreateShader(shaderType);
+	
+	if (shaderID == 0) {
+		throw new Exception("Error creating shader. Type: " + shaderType);
+	}
+		
+	glShaderSource(shaderID, shaderPath);
+	glCompileShader(shaderID);
+	
+	if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
+		throw new Exception("Error compiling shader code: " + glGetShaderInfoLog(shaderID, 1024));
+	}
+	
+	glAttachShader(programID, shaderID);
+	return shaderID;
+}
+```
 
 ### createVertexShader(String shaderPath)
 This method assigns an int value to the vertexShaderID field, which references the created vertex shader object. 
