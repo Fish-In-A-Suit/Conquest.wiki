@@ -77,9 +77,10 @@ if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
 **int glGetShaderi(int shader, int pname)** method returns a parameter from a shader object.
   - **shader**: the shader object to be queried
   - **pname**: the object parameter, one of: **SHADER_TYPE**, **DELETE_STATUS**, **COMPILE_STATUS**, **SHADER_SOURCE_LENGTH**, **INFO_LOG_LENGTH**
+
 Attaching shaders to programs is achieved with the method: **void glAttachShader(int program, int shader)**
   - **program**: the program object to which a shader object will be attached
-  -** shader**: the shader object that is to be attached
+  - **shader**: the shader object that is to be attached
 
 If the compilation of the specified shader was unsuccessful, the value of its GL_COMPILE_STATUS parameter will be 0 --> if that is true, then throw an exception:
 ```java
