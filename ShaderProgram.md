@@ -68,12 +68,13 @@ Now, we already have the source code specified in an existent shader object. Tha
 glCompileShader(shaderID);
 ```
 
-After the shader is compiled, it's wise to check the success of the compilation:
+If the compilation of the specified shader was unsuccessful, the value of its GL_COMPILE_STATUS parameter will be 0 --> if that is true, then throw an exception:
 ```java
 if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
 	throw new Exception("Error compiling shader code: " + glGetShaderInfoLog(shaderID, 1024));
 }
 ```
+
 **int glGetShaderi(int shader, int pname)** method returns a parameter from a shader object.
   - **shader**: the shader object to be queried
   - **pname**: the object parameter, one of: **SHADER_TYPE**, **DELETE_STATUS**, **COMPILE_STATUS**, **SHADER_SOURCE_LENGTH**, **INFO_LOG_LENGTH**
@@ -82,12 +83,6 @@ Attaching shaders to programs is achieved with the method: **void glAttachShader
   - **program**: the program object to which a shader object will be attached
   - **shader**: the shader object that is to be attached
 
-If the compilation of the specified shader was unsuccessful, the value of its GL_COMPILE_STATUS parameter will be 0 --> if that is true, then throw an exception:
-```java
-if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
-	throw new Exception("Error compiling shader code: " + glGetShaderInfoLog(shaderID, 1024));
-}
-```
 The **glGetShaderInfoLog(int shader, int maxLength)** returns the information log for a specified **shader** object, with the specified number of lines limit (**maxLength**).
 
 In order to create a complete shader program, there must be a way to specify the list of things that will be linked together. Program objects provide this mechanism. Shaders that are to be linked together in a program object must first be attached to that program object. **glAttachShader(int program, int shader)** attaches the shader object specified by **shader** to the program object specified by **program**. This indicates that shader will be included in link operations that will be performed on program:
