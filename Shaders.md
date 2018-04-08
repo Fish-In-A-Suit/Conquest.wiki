@@ -27,6 +27,8 @@ Once the shader objects have been compiled successfully, you can attach them int
   - **shader** is the shader object which will be attached to the program
 This can be called multiple times with different shader objects.
 
+**START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
+
 A number of parameters can be set up that will affect the linking proces. These include:
   - [vertex shader input attribute locations](https://www.khronos.org/opengl/wiki/Vertex_Shader#Inputs)
   - [fragment shader output colour numbers](https://www.khronos.org/opengl/wiki/Fragment_Shader#Output_buffers)
@@ -34,7 +36,6 @@ A number of parameters can be set up that will affect the linking proces. These 
   - [program separation](https://www.khronos.org/opengl/wiki/Shader_Compilation#Separate_programs)
 
 These values can't be changed after linking; if you don't set them before linking, you can't set them at all.
-
 
 ## Introspection
 https://www.khronos.org/opengl/wiki/Program_Introspection
