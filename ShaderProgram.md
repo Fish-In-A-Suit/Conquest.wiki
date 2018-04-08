@@ -83,7 +83,7 @@ Attaching shaders to programs is achieved with the method: **void glAttachShader
   - **program**: the program object to which a shader object will be attached
   - **shader**: the shader object that is to be attached
 
-The **glGetShaderInfoLog(int shader, int maxLength)** returns the information log for a specified **shader** object, with the specified number of lines limit (**maxLength**).
+The **glGetShaderInfoLog(int shader, int maxLength)** returns the information log for a specified **shader** object, with the specified number of bytes (characters) limit which will be displayed (**maxLength**).
 
 In order to create a complete shader program, there must be a way to specify the list of things that will be linked together. Program objects provide this mechanism. Shaders that are to be linked together in a program object must first be attached to that program object. **glAttachShader(int program, int shader)** attaches the shader object specified by **shader** to the program object specified by **program**. This indicates that shader will be included in link operations that will be performed on program:
 ```java
