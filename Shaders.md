@@ -19,14 +19,22 @@ A program object can contain the executable code for all of the shader stages, s
 **With this method of program creation, shader text is first fed through a compiler, thus producing a shader object. To get the executable program object, one or more shader objects must be linked together.**
 
 ## Creation
-further information: [here](https://www.khronos.org/opengl/wiki/Shader_Compilation)
-
 Empty program objects are created with this function: **int glCreateProgram()**, which returns an int reference to the created empty program object.
 
-Empty program objects must then be populated with executable code. **Shader compilation** is the term used to describe the process by which GLSL scripts are loaded into OpenGL to be used as shaders.
-
-
 ## Pre-link setup
+Once the shader objects have been compiled successfully, you can attach them into a program (make sure that the program is  already created). After creating the program, the shader objects must be attached to the program. This is done via the method **void glAttachShader(int program, int shader)**, where
+  - **program** is the program object
+  - **shader** is the shader object which will be attached to the program
+This can be called multiple times with different shader objects.
+
+A number of parameters can be set up that will affect the linking proces. These include:
+  - [vertex shader input attribute locations](https://www.khronos.org/opengl/wiki/Vertex_Shader#Inputs)
+  - [fragment shader output colour numbers](https://www.khronos.org/opengl/wiki/Fragment_Shader#Output_buffers)
+  - [transform feedback output capturing](https://www.khronos.org/opengl/wiki/Transform_Feedback#Shader_setup)
+  - [program separation](https://www.khronos.org/opengl/wiki/Shader_Compilation#Separate_programs)
+
+These values can't be changed after linking; if you don't set them before linking, you can't set them at all.
+
 
 ## Introspection
 
