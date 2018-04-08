@@ -11,13 +11,57 @@ The OpenGL rendering pipeline defines the following shaders, with their enumerat
 | fragment shader | GL_FRAGMENT_SHADER |
 | compute shader | GL_COMPUTE_SHADER |
 
+# Program objects
+Shaders by themselves don't carry much meaning. In order for them to be used effectively, they need to be coupled with a **program object**. A program object represent fully processed executable code (written in GLSL) for one or more shader stages. A program object is an OpenGL object, but doesn't follow the standard OpenGL object model (glGen, glDelete etc).
 
-  - tesselation control and evaluation shader: GL_TESS_CONTROL_SHADER and GL_TESS_EVALUATION_SHADER
-  - geometry shaders: GL_GEOMETRY_SHADER
-  - fragment shaders: GL_FRAGMENT_SHADER
-  - compute shaders: GL_COMPUTE_SHADER
+A program object can contain the executable code for all of the shader stages, so that all that is needed to render is to bind only one program object. Building programs that contain multiple shader stages require a two-stage compilation process. This two-stage compilation process mirrors the standard compile/link setup for C and C++ source code. C/C++ text is first fed through a compiler, thus producing an object file. To get the executable code, one or more object files must be linked together.
 
-# Types of shaders
+**With this method of program creation, shader text is first fed through a compiler, thus producing a shader object. To get the executable program object, one or more shader objects must be linked together.**
+
+## Creation - shader compilation
+further information: [here](https://www.khronos.org/opengl/wiki/Shader_Compilation)
+
+Empty program objects are created with this function: **int glCreateProgram()**, which returns an int reference to the created empty program object.
+
+Empty program objects must then be populated with executable code. **Shader compilation** is the term used to describe the process by which GLSL scripts are loaded into OpenGL to be used as shaders.
+
+
+## Pre-link setup
+
+## Introspection
+
+## Program usage
+
+# Shader objects
+## Shader object compilation
+The first step is to create shader objects for each shader that you intend to use and compile them. To create a shader object, you call **int glCreateShader(int shaderType)**, which creates an empty shader object for the shader stage given by **shaderType** and provides a reference to it via an int value.
+  - **shaderType** must be one of: **GL_VERTEX_SHADER**, **GL_TESS_CONTROL_SHADER**, **GL_TESS_EVALUATION_SHADER**, **GL_GEOMETRY_SHADER**, **GL_FRAGMENT_SHADER**, or **GL_COMPUTE_SHADER**
+
+Once the empty shader object is created, you will have to populate it with the actual text string representing GLSL source code: **void glShaderSource(int shader, java.lang.CharSequence string)**. It takes in an array of strings specified by **string** and stores it into the specified shader object (**shader**). OpenGL will copy these strings into internal memory.
+
+Once shader strings have been set into a shader object, it can be compiled by calling: **void glCompileSShader(int shader)**. When the shader is compiled, it will be compiled as if all of the given strings were concatenated end-to-end. This makes it easy for the user to load most of a shader from a file. 
+
+## Shader error handling
+Compilation may or may not succeed. Shader compilation failure is not an OpenGL Error; you need to check for it specifically. Every shader object holds several parameters "inside" it. These are **GL_SHADER_TYPE**, **GL_DELETE_STATUS**, **GL_COMPILE_STATUS**, **GL_SHADER_SOURCE_LENGTH**, **GL_INFO_LOG_LENGTH**. 
+
+The value of these shader object  parameters can be queried by **int glGetShaderi(int shader, int pname)**.
+  - **shader**: the shader object whose parameter to query
+  - **pname**: one of the above parameters
+
+If the shader object wasn't created, an error should be thrown:
+```java
+if (shaderID == 0) {
+	throw new Exception("Error creating shader. Type: " + shaderType);
+}
+```
+
+GLSL source code might fail to compile by a call to int glCompileShader(int shader). Therefore, it's wise to check the success of compilation after the aforementioned method is called. If the GL_COMPILE_STATUS parameter of a shader object is 0 after compilation, that means that the compilation wasn't successful. Therefore, query the value of the GL_COMPILE_STATUS of a shader object that has undergone compilation and compare it against 0 in an if-clause:
+```java
+if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
+	throw new Exception("Error compiling shader code: " + glGetShaderInfoLog(shaderID, 1024));
+}
+```
+
 ## Vertex shader
 The vertex shader executes one time for each vertex of the object that's being rendered. For this, object's model data is used which is stored in the VAO of that object as the input to the vertex shader. Vertex shader performs the following major operations on the input data:
   - determine whether the vertex that is being processed should be rendered onto the window or not (by determining the position of that vertex)
