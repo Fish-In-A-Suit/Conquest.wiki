@@ -37,8 +37,10 @@ These values can't be changed after linking; if you don't set them before linkin
 
 
 ## Introspection
+https://www.khronos.org/opengl/wiki/Program_Introspection
 
 ## Program usage
+https://www.khronos.org/opengl/wiki/GLSL_Object
 
 # Shader objects
 ## Shader object compilation
