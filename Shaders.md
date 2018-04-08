@@ -18,7 +18,7 @@ A program object can contain the executable code for all of the shader stages, s
 
 **With this method of program creation, shader text is first fed through a compiler, thus producing a shader object. To get the executable program object, one or more shader objects must be linked together.**
 
-## Creation - shader compilation
+## Creation
 further information: [here](https://www.khronos.org/opengl/wiki/Shader_Compilation)
 
 Empty program objects are created with this function: **int glCreateProgram()**, which returns an int reference to the created empty program object.
@@ -60,6 +60,28 @@ GLSL source code might fail to compile by a call to int glCompileShader(int shad
 if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
 	throw new Exception("Error compiling shader code: " + glGetShaderInfoLog(shaderID, 1024));
 }
+```
+
+It's often useful to know why a certain operation regarding shader objects was failed. This is provided as text messages. OpenGl allows you to query a log containing this information: **java.lang.String glGetShaderInfoLog(int shader, int maxLength)**. **maxLength** represents the maximum number of bytes (characters in the character buffer) which will be displayed.
+ 
+---
+
+Shader compilation stage summed up:
+```java
+int shaderID = glCreateShader(SHADER_TYPE);
+
+if (shaderID == 0) {
+    throw new Exception("Failed to create shader!");
+
+glShaderSource(shaderID, SHADER_FILE);
+
+glCompileShader(shaderID);
+
+if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
+    throw new Exception("Failed to compile shader: " + glGetShaderi(shaderID, GL_SHADER_TYPE);
+    System.out.println("Shader info log: " + glGetShaderInfoLog(shaderID, 1024);
+}
+
 ```
 
 ## Vertex shader
