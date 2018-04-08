@@ -55,7 +55,7 @@ if (shaderID == 0) {
 }
 ```
 
-GLSL source code might fail to compile by a call to int glCompileShader(int shader). Therefore, it's wise to check the success of compilation after the aforementioned method is called. If the GL_COMPILE_STATUS parameter of a shader object is 0 after compilation, that means that the compilation wasn't successful. Therefore, query the value of the GL_COMPILE_STATUS of a shader object that has undergone compilation and compare it against 0 in an if-clause:
+GLSL source code might fail to compile by a call to **int glCompileShader(int shader)**. Therefore, it's wise to check the success of compilation after the aforementioned method is called. If the **GL_COMPILE_STATUS** parameter of a shader object is **0** after compilation, that means that the compilation wasn't successful. Therefore, query the value of the **GL_COMPILE_STATUS** of a shader object that has undergone compilation and compare it against **0** in an if-clause:
 ```java
 if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
 	throw new Exception("Error compiling shader code: " + glGetShaderInfoLog(shaderID, 1024));
