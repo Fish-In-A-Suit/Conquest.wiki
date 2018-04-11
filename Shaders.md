@@ -25,6 +25,9 @@ Empty program objects are created with this function: **int glCreateProgram()**,
 Once the shader objects have been compiled successfully, you can attach them into a program (make sure that the program is  already created). After creating the program, the shader objects must be attached to the program. This is done via the method **void glAttachShader(int program, int shader)**, where
   - **program** is the program object
   - **shader** is the shader object which will be attached to the program
+
+
+
 This can be called multiple times with different shader objects.
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
