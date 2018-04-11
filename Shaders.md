@@ -30,20 +30,10 @@ Once the shader objects have been compiled successfully, you can attach them int
 The vertex shader is invoked once per vertex. Its main job is to process the data associated with the vertex, and pass it (and possibly other information) along to the next stage of the pipeline. In order to give our vertex shader something to work with, we must have some way of providing (per-vertex) input to the shader. Typically, this includes the vertex position, normal vector, and texture coordinate (among other things). In earlier versions of OpenGL (prior to 3.0), each piece of vertex information had a specifc "channel" in the pipeline. It was provided to the shaders using functions such as glVertex, glTexCoord, and glNormal (or within vertex arrays using glVertexPointer, glTexCoordPointer, or glNormalPointer).The shader would then access these values via built-in variables such as gl_Vertex and gl_Normal. This functionality was deprecated in OpenGL 3.0 and later removed. Instead, now vertex information must be provided using generic vertex attributes, usually in conjunction
 with (vertex) buffer objects.
 
-The programmer is now free to define an arbitrary set of per-vertex attributes to provide as input to the vertex shader. For example, in order to implement normal mapping, we might decide that position, normal vector, and tangent vector should be provided along with each vertex. With OpenGL 4.0, it's easy to defne this as the set of input attributes. This gives us a great deal of ﬂexibility to defne our vertex information in any way that is appropriate for our application, but may require a bit of getting used to for those of us who are used to the old way of doing things. In the vertex shader, per-vertex input attributes are declared by using the GLSL qualifer in. For example, to defne a 3-component vector input attribute named VertexColor, we use the following code:
+The programmer is now free to define an arbitrary set of per-vertex attributes to provide as input to the vertex shader. For example, in order to implement normal mapping, we might decide that position, normal vector, and tangent vector should be provided along with each vertex. With OpenGL 4.0, it's easy to define this as the set of input attributes. This gives us a great deal of ﬂexibility to defne our vertex information in any way that is appropriate for our application, but may require a bit of getting used to for those of us who are used to the old way of doing things. In the vertex shader, per-vertex input attributes are declared by using the GLSL qualifer **in**. For example, to defne a 3-component vector input attribute named VertexColor, we use the following code:
 ```c
 in vec3 VertexColour;
-
 ```
-
-A custom, user-defined attribute can also be defined. The OpenGL function glBindAttribLocation associates the name of the variable with an index. For example, `glBindAttribLocation(ProgramObject, 10, "VertexColour")` would bind the attribute `VertexColour` to index 10.
-
-The maximum number of attribute locations is limited by the graphics hardware. You can retrieve the maximum supported number of vertex attributes with glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &n).
-
-Setting attribute values can be done using glVertexAttrib function.
-
-Unfortunately there are certain limitations when using this on NVidia Hardware. According to NVidia:
-"GLSL attempts to eliminate aliasing of vertex attributes but this is integral to NVIDIA’s hardware approach and necessary for maintaining compatibility with existing OpenGL applications that NVIDIA customers rely on. NVIDIA’s GLSL implementation therefore does not allow built-in vertex attributes to collide with a generic vertex attributes that is assigned to a particular vertex attribute index with glBindAttribLocation. For example, you should not use gl_Normal (a built-in vertex attribute) and also use glBindAttribLocation to bind a generic vertex attribute named "whatever" to vertex attribute index 2 because gl_Normal aliases to index 2."
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
 
