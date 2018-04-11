@@ -32,10 +32,18 @@ with (vertex) buffer objects.
 
 The programmer is now free to define an arbitrary set of per-vertex attributes to provide as input to the vertex shader. For example, in order to implement normal mapping, we might decide that position, normal vector, and tangent vector should be provided along with each vertex. With OpenGL 4.0, it's easy to defne this as the set of input attributes. This gives us a great deal of ﬂexibility to defne our vertex information in any way that is appropriate for our application, but may require a bit of getting used to for those of us who are used to the old way of doing things. In the vertex shader, per-vertex input attributes are declared by using the GLSL qualifer in. For example, to defne a 3-component vector input attribute named VertexColor, we use the following code:
 ```c
-in vec3 VertexColor;
+in vec3 VertexColour;
 
 ```
-This can be called multiple times with different shader objects.
+
+A custom, user-defined attribute can also be defined. The OpenGL function glBindAttribLocation associates the name of the variable with an index. For example, `glBindAttribLocation(ProgramObject, 10, "VertexColour")` would bind the attribute `VertexColour` to index 10.
+
+The maximum number of attribute locations is limited by the graphics hardware. You can retrieve the maximum supported number of vertex attributes with glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &n).
+
+Setting attribute values can be done using glVertexAttrib function.
+
+Unfortunately there are certain limitations when using this on NVidia Hardware. According to NVidia:
+"GLSL attempts to eliminate aliasing of vertex attributes but this is integral to NVIDIA’s hardware approach and necessary for maintaining compatibility with existing OpenGL applications that NVIDIA customers rely on. NVIDIA’s GLSL implementation therefore does not allow built-in vertex attributes to collide with a generic vertex attributes that is assigned to a particular vertex attribute index with glBindAttribLocation. For example, you should not use gl_Normal (a built-in vertex attribute) and also use glBindAttribLocation to bind a generic vertex attribute named "whatever" to vertex attribute index 2 because gl_Normal aliases to index 2."
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
 
