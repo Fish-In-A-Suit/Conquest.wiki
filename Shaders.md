@@ -34,6 +34,15 @@ The programmer is now free to define an arbitrary set of per-vertex attributes t
 ```c
 in vec3 VertexColour;
 ```
+Of course, the data for this attribute must be supplied by the OpenGL program. To do so, we
+make use of vertex buffer objects. The buffer object contains the values for the input attribute
+and in the main OpenGL program we make the connection between the buffer and the input
+attribute, and defne how to "step through" the data. Then, when rendering, OpenGL pulls data
+for the input attribute from the buffer for each invocation of the vertex shader.
+For this recipe, we'll draw the simplest OpenGL shape, a triangle. Our vertex attributes will
+include the position and color. We'll use a fragment shader to blend the colors of each vertex
+across the triangle to produce an image similar to the one shown in the following screenshot.
+The vertices of the triangle are red, green, and blue, and the interior of the triangle has those
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
 
