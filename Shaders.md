@@ -42,7 +42,7 @@ for the input attribute from the buffer for each invocation of the vertex shader
 For this recipe, we'll draw the simplest OpenGL shape, a triangle. Our vertex attributes will
 include the position and color. The vertices of the triangle are red, green, and blue, and the interior of the triangle has those three colours blended together.
 
-The most basic of a vertex shader is a semi-pass through one. It collects the positions (coordinates) of vertices and their corresponding colours via the **in** keyword:
+The most basic of a vertex shader is a semi-pass through one. It collects (defines the input attributes) the positions (coordinates) of vertices and their corresponding colours via the **in** keyword:
 ```
 //basic vertex shader
 #version 400
@@ -57,6 +57,7 @@ void main() {
     Colour = VertexColour;
 }
 ```
+The main program needs to provide data for the input attributes (**VertexPosition**, **VertexColour**) by mapping
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
 
