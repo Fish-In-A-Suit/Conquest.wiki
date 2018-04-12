@@ -58,6 +58,13 @@ void main() {
 }
 ```
 The main program needs to provide data for the input attributes (**VertexPosition**, **VertexColour**) by mapping
+mesh data (data of a 3D model) to the input attributes of the vertex shader. To define this method, use the **glBingAttribLocation(int program, int index, CharSequence name)** method:
+  - **program:** the program object in which the mapping is to be made
+  - **index**: the index of the attribute list of a vao to be bound
+  - **name**: the vertex shader input variable (case sensitive) to which the ibdex will be bound
+
+**This method should be called prior to linking the program!**
+
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
 
