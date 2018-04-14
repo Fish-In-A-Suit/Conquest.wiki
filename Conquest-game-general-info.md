@@ -1,4 +1,7 @@
-# The 5 main questions
+# What is the game about?
+Conquest takes place on a map of the same size and shape to the planet Earth.
+
+# # The 5 main questions# 
 ## What is the genre of the game?
 Conquest is a game which encompasses features of many different genres:
   - **survival**, as it takes place in an open world in which the player starts out with an empty inventory and must then collect resources from the nature to survive
