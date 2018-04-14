@@ -17,4 +17,6 @@ The target audience for the game are english-speaking teenagers and possibly adu
 ## What makes my game different?
 There are various different games which are open-world and MMO (such as Runescape, World of Warcraft), but none of them provide sufficient player-world interaction (such as Minecraft, where the player can modify the virtual world to his liking at any different time). Therefore, I'd like to bridge this gap. 
 
-This game will be played on a persistent virtual world by thousands of players, each of them with the ability to modify (terraform, build, destroy) the world to their liking.
+This game will be played on a persistent virtual world by thousands of players, each of them with the ability to modify (terraform, build, destroy) the world to their liking. Every building constructed/destroyef, every kingdom created/brought to it's knees will leave its own specific mark on the world.
+
+This brings us to the fact that every player will be able to leave his mark in this game. As opposed to games with pre-written storyline, the storyline of Conquest will be created dynamically by the players. 
