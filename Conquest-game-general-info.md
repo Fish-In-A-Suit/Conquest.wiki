@@ -1,5 +1,9 @@
 # What is the game about?
-Conquest takes place on a map of the same size and shape to the planet Earth.
+Conquest takes place on a map of the same size and shape to the planet Earth. The initial spawn location for the players are equatorial regions of the world (Central America, Africa, central Asia). The farther north a player ventures, the harsher the conditions become (colder climate, less crops, higher tier hostile NPCs), but should the player survive, rewards in form of invaluable items await.
+
+A player can create a kingdom and give it one of predefined names (you wouldn't like to see kindom names such as "Eminem" right?). That player then becomes a king and is provided with various functionality which helps to monitor/lead the kingdom. Other people can join a kingdom by means of an application, which a king accepts/denies. A king can also create various ranks and assign associated functionality to them (eg accepting kingdom applications, etc). Then, anyone which is given that specific rank will acquire the associated functionality.
+
+Players aren't the only inhabitants of the world, however. Various native tribes can be found across the world, which can provide the player with valuable items or knowledge.
 
 # # The 5 main questions# 
 ## What is the genre of the game?
