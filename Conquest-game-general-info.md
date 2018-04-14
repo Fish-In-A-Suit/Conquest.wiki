@@ -1,6 +1,6 @@
 # The 5 main questions
 ## What is the genre of the game?
-Conquest is a game which encompassee features of many different genres:
+Conquest is a game which encompasses features of many different genres:
   - **survival**, as it takes place in an open world in which the player starts out with an empty inventory and must then collect resources from the nature to survive
   - **exploration**, as the world is vast, full of wonders and mystical creatures or tribes to be discovered
   - **MMO**, as it connects thousands of players in one persistent world
@@ -8,6 +8,9 @@ Conquest is a game which encompassee features of many different genres:
   - **sandbox**, as the player can change/modify the virtual world by his/her will
 
 ## Who will play the game?
+The target audience for the game are english-speaking teenagers and possibly adults from 20 - 25 years of age.
+
 ## How will the target audience be reached?
+
 ## How will development be financed?
 ## What makes my game different?
