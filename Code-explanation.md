@@ -1,3 +1,6 @@
+Please read:
+  - [Conquest, general info](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-game-general-info)
+
 Prior to reading the code explanation, please make sure to familiarise yourself with the conventions used:
 * [Conventions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation-conventions)
 * [Class explanation framework](https://github.com/Fish-In-A-Suit/Conquest/wiki/Class-explanation-framework)
