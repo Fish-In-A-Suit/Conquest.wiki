@@ -5,7 +5,10 @@ Conquest takes place on a **map** of the same size and shape to the planet Earth
 
 A player can create a **kingdom** and give it one of predefined names (you wouldn't like to see kindom names such as "Eminem" right?). That player then becomes a king and is provided with various functionality which helps to monitor/lead the kingdom. Other people can join a kingdom by means of an application, which a king accepts/denies. A king can also create various ranks and assign associated functionality to them (eg accepting kingdom applications, etc). Then, anyone who is given that specific rank will acquire the associated functionality.
 
-When a kingdom is created, the only thing that exists is its name. It doesn't come into official, in-game existence until the first region of land is claimed. When the aforementioned occurs, a **kinstone** is spawned in the centre of that region. A kinstone is the heart of any kingdom. It basically determines whether a kingdom exists or not. If the kinstone is destroyed, the kingdom loses control over all of the regions of land it used to control. 
+When a kingdom is created, the only thing that exists is its name. It doesn't come into official, in-game existence until the first region of land is claimed. When the aforementioned occurs, a **kinstone** is spawned in the centre of that region. A kinstone is the heart of any kingdom. It basically determines whether a kingdom exists or not. A kinstone has a limited amount of lifepoints. These lifepoints start to decrease if:
+  - the players of a kingdom haven't been active for 32 days (no enemied kamen odvzemanja
+  - 
+If the kinstone is destroyed, the kingdom loses control over all of the regions of land it used to control. 
 
 A game isn't perfect without **alliances and wars**, is it? Any kingdom can therefore declare war on another kingdom or forge an alliance with it.
 
