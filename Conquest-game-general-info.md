@@ -10,7 +10,7 @@ When a kingdom is created, the only thing that exists is its name. It doesn't co
   - all players of the kingdom have been inactive for 7 days (enemied elrith has been placed)
   - all players of the kingdom have been killed && enemied elrith is placed
 
-If the first condition is met, a kingdom just loses all of its regions and none acquires them. In the second and the third condition, the word elrith appears. So what is an **elrith** you ask? An elrith is similar to a kinstone, just that it's used to conquer the regions of another kingdom. If the second or third condition is met, the kingdom whose elrith is placed on one of the regions of the enemied kingdom acauires the regions owned by that enemy kingdom.
+If the first condition is met, a kingdom just loses all of its regions and none acquires them. In the second and the third condition, the word elrith appears. So what is an **elrith** you ask? An elrith is similar to a kinstone, just that it's used to conquer the regions of another kingdom. If the second or third condition is met, the kingdom whose elrith is placed on one of the regions of the enemied kingdom acauires the regions owned by that enemy kingdom. After having acquired the enemied regions, the elrith transforms itself into a /drugi kinstone/.
 
 A game isn't perfect without **alliances and wars**, is it? Any kingdom can therefore declare war on another kingdom or forge an alliance with it.
 
