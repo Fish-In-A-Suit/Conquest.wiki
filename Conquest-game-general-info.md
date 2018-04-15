@@ -1,11 +1,15 @@
 # What is the game about?
 Conquest takes place on a **map** of the same size and shape to the planet Earth. The initial spawn location of the first-time-login players are equatorial regions of the world (Central America, Africa, central Asia). The farther north a player ventures, the harsher the conditions become (colder climate, less crops, higher tier hostile NPCs), but should the player survive, rewards in the form of invaluable items await.
 
-A player can create a **kingdom** and give it one of predefined names (you wouldn't like to see kindom names such as "Eminem" right?). That player then becomes a king and is provided with various functionality which helps to monitor/lead the kingdom. Other people can join a kingdom by means of an application, which a king accepts/denies. A king can also create various ranks and assign associated functionality to them (eg accepting kingdom applications, etc). Then, anyone who is given that specific rank will acquire the associated functionality.
+//tuki nared kako player zgleda k se prvic logira
 
-Players aren't the only inhabitants of the world, however. Various native tribes can be found across the world, which can provide the player with valuable items or knowledge.
+A player can create a **kingdom** and give it one of predefined names (you wouldn't like to see kindom names such as "Eminem" right?). That player then becomes a king and is provided with various functionality which helps to monitor/lead the kingdom. Other people can join a kingdom by means of an application, which a king accepts/denies. A king can also create various ranks and assign associated functionality to them (eg accepting kingdom applications, etc). Then, anyone who is given that specific rank will acquire the associated functionality. When 
 
-# # The 5 main questions# 
+A game isn't perfect without **alliances and wars**, is it? Any kingdom can therefore declare war on another kingdom or forge an alliance with it.
+
+Players aren't the only inhabitants of the world, however. Various native tribes can be found across the world, which can provide the player with valuable items or knowledge, such as obtaining new abilities. There is also 
+
+# The 5 main questions
 ## What is the genre of the game?
 Conquest is a game which encompasses features of many different genres:
   - **survival**, as it takes place in an open world in which the player starts out with an empty inventory and must then collect resources from the nature to survive
