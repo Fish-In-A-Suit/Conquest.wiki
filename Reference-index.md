@@ -1,11 +1,18 @@
+# Core functionality
+  - [Creating the game window](https://tutorialedge.net/java/lwjgl3/creating-game-window-lwjgl3-glfw/) by TutorialEdge
+  - [Main game loop](https://tutorialedge.net/java/lwjgl3/lwjgl-3-fps-main-game-loop/) by TutorialEdge
+  - [Managing game states](https://tutorialedge.net/java/lwjgl3/managing-game-state-with-lwjgl3/) by TutorialEdge
 # Rendering
   - [Basics of modern OpenGL pt I](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.4-Basics-of-modern-OpenGL-%28Part-I%29)
   - [Basics of modern OpenGL pt II](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.5-Basics-of-modern-OpenGL-%28Part-II%29)
   - [Ray tracing with OpenGL compute shaders pt I](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.1.-Ray-tracing-with-OpenGL-Compute-Shaders-%28Part-I%29)
   - [Ray tracing with OpenGL compute shaders pt II](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.2.-Ray-tracing-with-OpenGL-Compute-Shaders-%28Part-II%29)
+  - [Orthographic camera](https://tutorialedge.net/java/lwjgl3/lwjgl-3-orthographic-camera-tutorial/) by TutorialEdge
 
 # Input
   - [Input handling with GLFW](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.3-Input-handling-with-GLFW) by Heiko Brumme aka SilverTiger
+  - [Collecting keyboard input](https://tutorialedge.net/java/lwjgl3/lwjgl-3-keyboard-input-handler-tutorial/) by TutorialEdge
+  - [Collecting mouse input](https://tutorialedge.net/java/lwjgl3/lwjgl-3-mouse-current-position-tutorial/) by TutorialEdge
 
 # Game physics
 
