@@ -1,4 +1,4 @@
-# Nvigation
+# Navigation
 ## Introductory pages
 [Home](https://github.com/Fish-In-A-Suit/Conquest/wiki)
 [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
