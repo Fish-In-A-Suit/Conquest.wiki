@@ -3,7 +3,7 @@ Conquest takes place on a **map** of the same size and shape to the planet Earth
 
 The main goal of Conquest is, as its name implies, creating, building and conquering kingdoms. As inter-player cooperation, as player-NPC interaction is forced by the game. To achieve the full potential, one can't go without learning from native tribesmen. They will usually be more skilled than the players, so wiping them out should be no easy task.
 
-Exploration is another key aspect of the game. Whether on foot or by horse/ship, the players inner adventurer will be catered for by various picturesque landmarks, romantic sun-sets and vast cave-systems.
+Exploration is another key aspect of the game. Whether on foot or by horse/ship, the player's inner adventurer will be catered for by various picturesque landmarks, romantic sun-sets and vast cave-systems.
 
 ---
 
