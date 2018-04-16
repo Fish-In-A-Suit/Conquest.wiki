@@ -14,9 +14,15 @@
   - [Collecting keyboard input](https://tutorialedge.net/java/lwjgl3/lwjgl-3-keyboard-input-handler-tutorial/) by TutorialEdge
   - [Collecting mouse input](https://tutorialedge.net/java/lwjgl3/lwjgl-3-mouse-current-position-tutorial/) by TutorialEdge
 
+# World generation
+  - [Making maps with perlin noise](https://www.redblobgames.com/maps/terrain-from-noise/)
+
 # Game physics
 
 # AI
 
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
+
+# Must read
+  - [Procedurally generating a planet](https://experilous.com/1/blog/post/procedural-planet-generation)
