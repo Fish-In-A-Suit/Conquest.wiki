@@ -17,6 +17,9 @@
 
 # Math
   - [OpenGL matrices](http://www.opengl-tutorial.org/beginners-tutorials/tutorial-3-matrices/) A++
+  - [Rotation matrix](http://mathworld.wolfram.com/RotationMatrix.html) by WolframMath
+  - [RotationMatrix](https://www.opengl.org/discussion_boards/showthread.php/171651-Rotation-Matrix) (forum question)
+  - [Transformations in OpenGL](https://open.gl/transformations)
 
 # World generation
   - [Making maps with perlin noise](https://www.redblobgames.com/maps/terrain-from-noise/)
