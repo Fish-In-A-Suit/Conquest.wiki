@@ -19,17 +19,24 @@
     - [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh)
     - [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
   - package: shaders
+    - [ShaderProgram](https://github.com/Fish-In-A-Suit/Conquest/wiki/ShaderProgram)
     - [fragmentShader](https://github.com/Fish-In-A-Suit/Conquest/wiki/fragmentShader.fs)
   - package: input
   - package: utils
     - [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
     - [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
 
-## "Code" theory
+## "Other" and "code" theory
+  - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
   - [GLSL](https://github.com/Fish-In-A-Suit/Conquest/wiki/GLSL---OpenGL-Shading-Language)
+  - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
   - [Rendering with index buffers](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
+
+  - [Setting up Eclipse for LWJGL development](https://github.com/Fish-In-A-Suit/Conquest/wiki/Setting-up-Eclipse-for-LWJGL-development)
   - [Lamba expressions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Anonymous-inner-classes-and-lambdas)
   - [Data structures and opaque types](https://github.com/Fish-In-A-Suit/Conquest/wiki/Data-structures-and-opaque-types)
+  - [The game loop](https://github.com/Fish-In-A-Suit/Conquest/wiki/The-game-loop)
+
   - [OpenGL object](https://github.com/Fish-In-A-Suit/Conquest/wiki/OpenGL-object)
   - [Random theory](https://github.com/Fish-In-A-Suit/Conquest/wiki/Random-theory)
     -[Rendering with glDrawArrays](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-glDrawArrays)
