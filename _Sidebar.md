@@ -1,12 +1,14 @@
 # Navigation
 ## Introductory pages
-[Home](https://github.com/Fish-In-A-Suit/Conquest/wiki)
-[Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
-[Principles of updating](https://github.com/Fish-In-A-Suit/Conquest/wiki/Principles-of-updating)
+- [Home](https://github.com/Fish-In-A-Suit/Conquest/wiki)
+- [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
+- [Principles of updating](https://github.com/Fish-In-A-Suit/Conquest/wiki/Principles-of-updating)
 
-[Class explanation framework](https://github.com/Fish-In-A-Suit/Conquest/wiki/Class-explanation-framework)
-[Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
-[Conventions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation-conventions)
+- [Class explanation framework](https://github.com/Fish-In-A-Suit/Conquest/wiki/Class-explanation-framework)
+- [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
+- [Conventions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation-conventions)
+
+- [Reference index](https://github.com/Fish-In-A-Suit/Conquest/wiki/Reference-index)
 
 ## Game related
   - [General information](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-game-general-info)
