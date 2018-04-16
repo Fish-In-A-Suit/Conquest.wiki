@@ -15,8 +15,6 @@ Exploration is another key aspect of the game. Whether on foot or by horse/ship,
 
 ---
 
-Players aren't the only inhabitants of the world, however. Various native tribes can be found across the world, which can provide the player with valuable items or knowledge, such as obtaining new abilities. There is also 
-
 # The 5 main questions
 ## What is the genre of the game?
 Conquest is a game which encompasses features of many different genres:
