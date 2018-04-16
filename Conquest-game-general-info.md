@@ -8,7 +8,10 @@ Exploration is another key aspect of the game. Whether on foot or by horse/ship,
 ---
 
 ### Further reading about the content
-- 
+- [Kingdoms](https://github.com/Fish-In-A-Suit/Conquest/wiki/Kingdoms)
+- world map
+  - biomes
+  - NPCs
 
 ---
 
