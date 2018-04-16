@@ -1,3 +1,4 @@
+# Nvigation
 ## Introductory pages
 [Home](https://github.com/Fish-In-A-Suit/Conquest/wiki)
 [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
@@ -7,12 +8,11 @@
 [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
 [Conventions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation-conventions)
 
-
-Game related
+## Game related
   - [General information](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-game-general-info)
   - [Kingdoms](https://github.com/Fish-In-A-Suit/Conquest/wiki/Kingdoms)
 
-Game-engine related
+## Game-engine related
   - package: main
     - [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
   - package: renderEngine
@@ -25,7 +25,7 @@ Game-engine related
     - [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
     - [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
 
-"Code" theory
+## "Code" theory
   - [GLSL](https://github.com/Fish-In-A-Suit/Conquest/wiki/GLSL---OpenGL-Shading-Language)
   - [Lamba expressions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Anonymous-inner-classes-and-lambdas)
   - [Data structures and opaque types](https://github.com/Fish-In-A-Suit/Conquest/wiki/Data-structures-and-opaque-types)
