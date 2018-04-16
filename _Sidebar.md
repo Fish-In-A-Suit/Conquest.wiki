@@ -9,6 +9,7 @@
 - [Conventions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation-conventions)
 
 - [Reference index](https://github.com/Fish-In-A-Suit/Conquest/wiki/Reference-index)
+  - [Text snippets](https://github.com/Fish-In-A-Suit/Conquest/wiki/Text-snippets)
 
 ## Game related
   - [General information](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-game-general-info)
