@@ -16,15 +16,18 @@
   - package: main
     - [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
   - package: renderEngine
+    - [Window](https://github.com/Fish-In-A-Suit/Conquest/wiki/Window-class)
     - [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh)
     - [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
   - package: shaders
     - [ShaderProgram](https://github.com/Fish-In-A-Suit/Conquest/wiki/ShaderProgram)
+    - [vertexShader](https://github.com/Fish-In-A-Suit/Conquest/wiki/vertexShader.vs)
     - [fragmentShader](https://github.com/Fish-In-A-Suit/Conquest/wiki/fragmentShader.fs)
   - package: input
   - package: utils
     - [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
     - [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
+    - [Timer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Timer)
 
 ## "Other" and "code" theory
   - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
