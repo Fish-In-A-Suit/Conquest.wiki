@@ -1,7 +1,7 @@
 
 A player can create a **kingdom** and give it one of predefined names (you wouldn't like to see kindom names such as "Eminem" right?). That player then becomes a king and is provided with various functionality which helps to monitor/lead the kingdom. Other people can join a kingdom by means of an application, which a king accepts/denies. A king can also create various ranks and assign associated functionality to them (eg accepting kingdom applications, etc). Then, anyone who is given that specific rank will acquire the associated functionality.
 
-When a kingdom is created, the only thing that exists is its name. It doesn't come into official, in-game existence until the first region of land is claimed. When the aforementioned occurs, a **kinstone** is spawned in the centre of that region. A kinstone is the heart of any kingdom. It basically determines whether a kingdom exists or not. A kinstone is destroyed in a massive explosion if one of the following conditions is met:
+When a kingdom is created, the only thing that exists is its name. It doesn't come into official, in-game existence until the first region of land is claimed. When the aforementioned occurs, a **kinstone** is spawned in the centre of that region. A kinstone is the heart of any kingdom. It basically determines whether a kingdom exists or not. A kinstone (along with all land which is controlled by that kinstone) is destroyed in a massive explosion if one of the following conditions is met:
   - all players of a kingdom have been inactive for 32 days (enemied elrith hasn't been placed)
   - all players of the kingdom have been inactive for 7 days (enemied elrith has been placed)
   - all players of the kingdom have been killed && enemied elrith is placed
