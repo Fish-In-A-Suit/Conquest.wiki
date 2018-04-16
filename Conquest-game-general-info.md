@@ -15,10 +15,6 @@ Exploration is another key aspect of the game. Whether on foot or by horse/ship,
 
 ---
 
-// razlozi kako deluje land claiming
-
-A game isn't perfect without **alliances and wars**, is it? Any kingdom can therefore declare war on another kingdom or forge an alliance with it.
-
 Players aren't the only inhabitants of the world, however. Various native tribes can be found across the world, which can provide the player with valuable items or knowledge, such as obtaining new abilities. There is also 
 
 # The 5 main questions
