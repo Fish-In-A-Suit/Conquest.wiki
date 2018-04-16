@@ -27,6 +27,7 @@
 
 ## "Code" theory
   - [GLSL](https://github.com/Fish-In-A-Suit/Conquest/wiki/GLSL---OpenGL-Shading-Language)
+  - [Rendering with index buffers](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
   - [Lamba expressions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Anonymous-inner-classes-and-lambdas)
   - [Data structures and opaque types](https://github.com/Fish-In-A-Suit/Conquest/wiki/Data-structures-and-opaque-types)
   - [OpenGL object](https://github.com/Fish-In-A-Suit/Conquest/wiki/OpenGL-object)
