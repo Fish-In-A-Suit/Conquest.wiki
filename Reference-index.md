@@ -1,6 +1,7 @@
 # Core functionality
   - [Creating the game window](https://tutorialedge.net/java/lwjgl3/creating-game-window-lwjgl3-glfw/) by TutorialEdge
   - [Main game loop](https://tutorialedge.net/java/lwjgl3/lwjgl-3-fps-main-game-loop/) by TutorialEdge
+  - [Main game loop](https://gamedevelopment.tutsplus.com/articles/gamedev-glossary-what-is-the-game-loop--gamedev-2469) by tutsplus
   - [Managing game states](https://tutorialedge.net/java/lwjgl3/managing-game-state-with-lwjgl3/) by TutorialEdge
 # Rendering
   - [Basics of modern OpenGL pt I](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.4-Basics-of-modern-OpenGL-%28Part-I%29)
@@ -19,10 +20,14 @@
 
 # World generation
   - [Making maps with perlin noise](https://www.redblobgames.com/maps/terrain-from-noise/)
+  - [Procedural terrain generation](http://pcg.wikidot.com/category-pcg-algorithms)
 
 # Game physics
 
 # AI
+
+# User Interface
+  - [Scale UI for different screen resolutions](https://www.gamedev.net/forums/topic/687364-scaling-ui-graphics-for-different-screen-resolutions/)
 
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
