@@ -2,14 +2,16 @@
   - [Creating the game window](https://tutorialedge.net/java/lwjgl3/creating-game-window-lwjgl3-glfw/) by TutorialEdge
   - [Main game loop](https://tutorialedge.net/java/lwjgl3/lwjgl-3-fps-main-game-loop/) by TutorialEdge
   - [Main game loop](https://gamedevelopment.tutsplus.com/articles/gamedev-glossary-what-is-the-game-loop--gamedev-2469) by tutsplus
-  - [Main game loop](https://gamedev.stackexchange.com/questions/651/how-should-i-write-a-main-game-loop)(form question)
+  - [Main game loop](https://gamedev.stackexchange.com/questions/651/how-should-i-write-a-main-game-loop) (forum question)
   - [Managing game states](https://tutorialedge.net/java/lwjgl3/managing-game-state-with-lwjgl3/) by TutorialEdge
+
 # Rendering
   - [Basics of modern OpenGL pt I](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.4-Basics-of-modern-OpenGL-%28Part-I%29)
   - [Basics of modern OpenGL pt II](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.5-Basics-of-modern-OpenGL-%28Part-II%29)
   - [Ray tracing with OpenGL compute shaders pt I](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.1.-Ray-tracing-with-OpenGL-Compute-Shaders-%28Part-I%29)
   - [Ray tracing with OpenGL compute shaders pt II](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.2.-Ray-tracing-with-OpenGL-Compute-Shaders-%28Part-II%29)
   - [Orthographic camera](https://tutorialedge.net/java/lwjgl3/lwjgl-3-orthographic-camera-tutorial/) by TutorialEdge
+  - [How to design a rendering engine?](https://www.gamedev.net/forums/topic/476852-engine-design-renderer---scene-manager-interaction/) (forum question)
 
 # Input
   - [Input handling with GLFW](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.3-Input-handling-with-GLFW) by Heiko Brumme aka SilverTiger
@@ -37,6 +39,7 @@
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
   - [Generating realistic terrain](http://www.drdobbs.com/parallel/generating-realistic-terrain/184409269)
+  - [Multithreaded game engine architecture](https://www.gamasutra.com/view/feature/1830/multithreaded_game_engine_.php) by Gamasutra
 
 # Must read
   - [Procedurally generating a planet](https://experilous.com/1/blog/post/procedural-planet-generation)
