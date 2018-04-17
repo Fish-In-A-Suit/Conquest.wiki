@@ -2,6 +2,7 @@
   - [Creating the game window](https://tutorialedge.net/java/lwjgl3/creating-game-window-lwjgl3-glfw/) by TutorialEdge
   - [Main game loop](https://tutorialedge.net/java/lwjgl3/lwjgl-3-fps-main-game-loop/) by TutorialEdge
   - [Main game loop](https://gamedevelopment.tutsplus.com/articles/gamedev-glossary-what-is-the-game-loop--gamedev-2469) by tutsplus
+  - [Main game loop](https://gamedev.stackexchange.com/questions/651/how-should-i-write-a-main-game-loop)(form question)
   - [Managing game states](https://tutorialedge.net/java/lwjgl3/managing-game-state-with-lwjgl3/) by TutorialEdge
 # Rendering
   - [Basics of modern OpenGL pt I](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.4-Basics-of-modern-OpenGL-%28Part-I%29)
