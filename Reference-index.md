@@ -52,8 +52,11 @@
   - [What is optimization?](https://www.pcgamer.com/what-optimization-really-means-in-games/) by PCGamer
 
 # Java related
+  - [OOP principles](https://stackoverflow.com/questions/2411270/when-should-i-use-this-in-a-class)
   - [Early vs late binding](https://softwareengineering.stackexchange.com/questions/200115/what-is-early-and-late-binding)
   - [== vs equals()](http://javarevisited.blogspot.si/2012/12/difference-between-equals-method-and-equality-operator-java.html?m=1)
+  - [Aliasing](https://www.programcreek.com/2012/12/how-does-java-handle-aliasing/)
+  - [When should I use the this keyword](https://stackoverflow.com/questions/2411270/when-should-i-use-this-in-a-class) (forum question)
 
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
