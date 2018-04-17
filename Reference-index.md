@@ -20,12 +20,13 @@
   - [Collecting mouse input](https://tutorialedge.net/java/lwjgl3/lwjgl-3-mouse-current-position-tutorial/) by TutorialEdge
 
 # Math
+  - [The use of mathematics in games](https://nrich.maths.org/1374) A++
   - [OpenGL matrices](http://www.opengl-tutorial.org/beginners-tutorials/tutorial-3-matrices/) A++
   - [Matrix layout in OpenGL](http://www.mindcontrol.org/~hplus/graphics/matrix-layout.html)
   - [Rotation matrix](http://mathworld.wolfram.com/RotationMatrix.html) by WolframMath
   - [RotationMatrix](https://www.opengl.org/discussion_boards/showthread.php/171651-Rotation-Matrix) (forum question)
   - [Transformations in OpenGL](https://open.gl/transformations)
-
+  - [Right vs left handed CS](https://gamedev.stackexchange.com/questions/14572/left-hand-and-right-hand-coordinate-systems)
 
 # World generation
   - [Making maps with perlin noise](https://www.redblobgames.com/maps/terrain-from-noise/)
