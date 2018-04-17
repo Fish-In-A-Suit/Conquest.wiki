@@ -33,3 +33,52 @@ In my experience, it is better to hardcode everything whenever you can, unless t
 ## How to create HUDs?
 Well... A HUD is basically just a 2D overlay... If you look up opengl tutorials for displaying text... and for 2D placement then you should be able to figure it out. If you like you can draw on the near plane... but this can have an amusing side effect... messiah did this, but it didn't have a near plane clip... this meant that on occasion, if an object was heading for the camera when you brought up the in game menu, the object would appear to pass right through the menu. An obvious way around this is to disable depth testing for the HUD drawing.
 Hope you get it working,
+
+# General
+### What is the workflow for creating a simple game?
+Let's assume I'm a single coder who is the entire engineering team for GTA V, without support libraries, and let's assume I'm stuck in some kind of crazy time dilation field that makes this vaguely plausible because otherwise I'll be at it for decades or centuries. Also I'm immortal.
+
+Here's how I'd approach it:
+
+First, get the main window showing
+Next, render a hardcoded 3d triangle in the window
+Get a basic model exported from the 3d program
+Get that model imported into the game
+Render that model with a simple flat color
+Add texture support
+Add shader support
+At this point I have a realistic-looking human character standing in an endless black void, and maybe I can move the camera around him. No animations, though.
+
+Add animation loading
+Set up animation sequencing and mixing code
+Now I can "walk" around the endless void, at least in the sense that it looks plausible.
+
+Load terrain and world object formats (this should be easy if I wrote my texture and shader support well!)
+Now I've got a world to walk around in! And by "walk" I mean "swim, without colliding into anything ever", because I don't have collisions in yet.
+
+Load collision meshes
+Write entire physics engine (unless I can use Havok or Bullet3d or the like)
+Connect everything to the physics engine so that collisions now exist
+Connect physics engine output to animation system so the character reacts realistically
+I now have a static unchanging world with a character walking around in it.
+
+Set up a general dynamic entity system so I can introduce more objects
+Write a basic "pedestrian" AI that just walks in random directions
+Link that to the collision system
+Now I can walk into people, and they can walk into me!
+
+Vehicular physics
+Damage, entity states for "death"
+Respawning (for me, at least :V)
+Substantially more advanced AI that understands "fear" and "driving" and "aggression"
+Sure, let's toss some guns in here
+We've got the basic sandbox system rigged up, but it's a very boring sandbox.
+
+Scripting support for designers, including the ability to influence pretty much every part of the game
+And now we have, approximately, a game. (Without sound - add sound in there somewhere.)
+
+Keep in mind that, the further this goes, the more complicated the features are. "Main window showing" is less than a day's worth of work. "Scripting support" could easily be a year, and for a game the size of GTA, it's probably multiple years.
+
+The key to really big projects is to figure out a sensible small place to start, then just keep building on it.
+
+Also, note that I'm taking this assuming that I already know what game I want to make. If I'm just prototyping something I might put off "model loading" and "shaders" until well after AI is done - I'd have a prototype consisting of cubes and pyramids walking around a box-based world and driving rectangular cars.
