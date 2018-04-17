@@ -28,6 +28,7 @@
 
 # World generation
   - [Making maps with perlin noise](https://www.redblobgames.com/maps/terrain-from-noise/)
+  - [Improved perlin noise](http://developer.download.nvidia.com/books/HTML/gpugems/gpugems_ch05.html) by Nvidia
   - [Procedural terrain generation](http://pcg.wikidot.com/category-pcg-algorithms)
   - [Procedural terrain generation in C#](http://www.jgallant.com/procedurally-generating-wrapping-world-maps-in-unity-csharp-part-1/) ... very nice explanation
 
