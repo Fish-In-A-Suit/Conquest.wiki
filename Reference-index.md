@@ -42,11 +42,22 @@
 ## Peer to peer
   - [How to build a peer to peer multiplayer game](https://gamedevelopment.tutsplus.com/tutorials/building-a-peer-to-peer-multiplayer-networked-game--gamedev-10074) A++
 
+## Server - related
+  - [Writing a server for a multiplayer game](https://gamedev.stackexchange.com/questions/48342/writing-a-server-for-a-multiplayer-game) (forum question)
+
+# Optimization
+  - [What is optimization?](https://www.pcgamer.com/what-optimization-really-means-in-games/) by PCGamer
+
+# Java related
+  - [Early vs late binding](https://softwareengineering.stackexchange.com/questions/200115/what-is-early-and-late-binding)
+  - [== vs equals()](http://javarevisited.blogspot.si/2012/12/difference-between-equals-method-and-equality-operator-java.html?m=1)
+
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
   - [Generating realistic terrain](http://www.drdobbs.com/parallel/generating-realistic-terrain/184409269)
   - [Multithreaded game engine architecture](https://www.gamasutra.com/view/feature/1830/multithreaded_game_engine_.php) by Gamasut
   - [The game world](http://www.peachpit.com/articles/article.aspx?p=1398008) by Peachpit
+  - [Code organization in Java](http://insights.sigasi.com/tech/how-organize-source-code-learn-java.html) A++
 
 # Must read
   - [Procedurally generating a planet](https://experilous.com/1/blog/post/procedural-planet-generation)
