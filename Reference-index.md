@@ -3,6 +3,7 @@
   - [Main game loop](https://tutorialedge.net/java/lwjgl3/lwjgl-3-fps-main-game-loop/) by TutorialEdge
   - [Main game loop](https://gamedevelopment.tutsplus.com/articles/gamedev-glossary-what-is-the-game-loop--gamedev-2469) by tutsplus
   - [Main game loop](https://gamedev.stackexchange.com/questions/651/how-should-i-write-a-main-game-loop) (forum question)
+  - [Fixed timestep game loop](https://www.gamedev.net/forums/topic/638521-fixed-time-step-game-loop/) (forum question)
   - [Managing game states](https://tutorialedge.net/java/lwjgl3/managing-game-state-with-lwjgl3/) by TutorialEdge
 
 # Rendering
@@ -37,6 +38,8 @@
 # User Interface
   - [Scale UI for different screen resolutions](https://www.gamedev.net/forums/topic/687364-scaling-ui-graphics-for-different-screen-resolutions/)
 
+
+
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
   - [Generating realistic terrain](http://www.drdobbs.com/parallel/generating-realistic-terrain/184409269)
@@ -46,3 +49,4 @@
 # Must read
   - [Procedurally generating a planet](https://experilous.com/1/blog/post/procedural-planet-generation)
   - [UI theory by example](https://gamedevelopment.tutsplus.com/tutorials/game-ui-by-example-a-crash-course-in-the-good-and-the-bad--gamedev-3943) by tutsplus
+  - [3D rendering from bumper to bumper](https://www.google.si/amp/s/www.digitaltrends.com/computing/software-engineer-deus-ex-rendering/amp/)
