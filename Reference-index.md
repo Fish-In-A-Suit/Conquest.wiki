@@ -40,7 +40,8 @@
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
   - [Generating realistic terrain](http://www.drdobbs.com/parallel/generating-realistic-terrain/184409269)
-  - [Multithreaded game engine architecture](https://www.gamasutra.com/view/feature/1830/multithreaded_game_engine_.php) by Gamasutra
+  - [Multithreaded game engine architecture](https://www.gamasutra.com/view/feature/1830/multithreaded_game_engine_.php) by Gamasutr
+
 
 # Must read
   - [Procedurally generating a planet](https://experilous.com/1/blog/post/procedural-planet-generation)
