@@ -1,4 +1,4 @@
-#Perlin noise snippets
+# Perlin noise related
 ## snippet1
 As with most terrain generation, noise functions are your friend - Perlin and/or simplex noise in particular. I've implemented some planetary terrain generation algorithms and although they are in 2d, the resulting height / "texture" map could be projected to a sphere rather easily. I assume conversion to hex format is not an issue either.
 
@@ -9,3 +9,21 @@ As for the water percentage, you can just adjust the water level height as noise
 Another way to generate spherical terrain that came into mind (haven't tested) is to use 3d noise and sample it from a surface of a sphere, using the resulting value as the ground height at that point. You can then weight that according to amount of water on planet and the latitude coordinate.
 
 I'll end with a link to one practical implementation of 3d planetary terrain generation: http://libnoise.sourceforge.net/tutorials/tutorial8.html
+
+# Code organization related
+## How to organize code of a game engine?
+Framework: Math, Random, Utility, Asset, Network, Window, Graphics, Audio, ...
+Player: AbstractPlayer, Score, Input, Collision, Reaction, Skill, Inventory, ...
+Map: AbstractMap, Area, Town, NPC, ...
+Enemy: AbstractEnemy, Creep, Boss, BaseAI, FuzzyAI, ...
+State: IntroScreen, MainMenu, LoginScreen, Game, PauseMenu, ...
+Interface: Button, Text, InputBox, ...
+This is only for the client-side of the game. XML, Lua, Javascript or SQL databases are useful for defining many different things especially different classes of players, maps, NPCs, enemies, items, quests, skills, etc. I like XML though, because of its simplicity, and its data can be parsed by any other language.
+
+Game files are usually stored in a package file like ZIP or similar resource. I have a resource loader that looks for a file in the package, then if it can't be found, it locates the resource in a directory, or some other place. This allows me to develop quickly.
+
+3D games are no different, but they are more complex. They need model loaders, instancing, and must use vertex buffers. They consequently make heavy use of shaders to provide other effects like lightning, bump maps, environment maps, etc.
+
+Most 3D games have a game engine backend to do all this for them. For Java, try jMonkeyEngine. For C++, try Ogre3D. For Python, try Panda3D.
+
+In my experience, it is better to hardcode everything whenever you can, unless the feature is specifically required. This allows you to develop the game faster, and refactor later.
