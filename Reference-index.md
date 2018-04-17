@@ -28,6 +28,7 @@
 # World generation
   - [Making maps with perlin noise](https://www.redblobgames.com/maps/terrain-from-noise/)
   - [Procedural terrain generation](http://pcg.wikidot.com/category-pcg-algorithms)
+  - [Procedural terrain generation in C#](http://www.jgallant.com/procedurally-generating-wrapping-world-maps-in-unity-csharp-part-1/) ... very nice explanation
 
 # Game physics
 
@@ -43,3 +44,4 @@
 
 # Must read
   - [Procedurally generating a planet](https://experilous.com/1/blog/post/procedural-planet-generation)
+  - [UI theory by example](https://gamedevelopment.tutsplus.com/tutorials/game-ui-by-example-a-crash-course-in-the-good-and-the-bad--gamedev-3943) by tutsplus
