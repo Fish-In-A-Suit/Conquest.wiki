@@ -57,6 +57,12 @@
   - [== vs equals()](http://javarevisited.blogspot.si/2012/12/difference-between-equals-method-and-equality-operator-java.html?m=1)
   - [Aliasing](https://www.programcreek.com/2012/12/how-does-java-handle-aliasing/)
   - [When should I use the this keyword](https://stackoverflow.com/questions/2411270/when-should-i-use-this-in-a-class) (forum question)
+  - [Most common mistakes](https://www.toptal.com/java/top-10-most-common-java-development-mistakes)
+  - [Creating and starting threads](http://tutorials.jenkov.com/java-concurrency/creating-and-starting-threads.html#runnable-interface-implementation) by JenkovTutorials
+  - [Abstract classes](http://www.javacoffeebreak.com/faq/faq0084.html)
+  - [Order of initialization](https://stackoverflow.com/questions/23093470/java-order-of-initialization-and-instantiation) (forum question)
+  - [Order of initialization](https://www.google.si/amp/s/www.javaworld.com/article/3040564/learn-java/java-101-class-and-object-initialization-in-java.amp.html) by JavaWorld
+  - [Design principles](https://jelastic.com/blog/10-object-oriented-design-principles-java-programmer-should-know-guest-post/)
 
 # Other
   - [Differences between LWJGL2 vs LWJGL3](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.6-LWJGL3-migration)
@@ -64,6 +70,8 @@
   - [Multithreaded game engine architecture](https://www.gamasutra.com/view/feature/1830/multithreaded_game_engine_.php) by Gamasut
   - [The game world](http://www.peachpit.com/articles/article.aspx?p=1398008) by Peachpit
   - [Code organization in Java](http://insights.sigasi.com/tech/how-organize-source-code-learn-java.html) A++
+  - [Drawing a quad with glDrawArrays](http://wiki.lwjgl.org/wiki/The_Quad_with_DrawArrays.html)
+
 
 # Must read
   - [Procedurally generating a planet](https://experilous.com/1/blog/post/procedural-planet-generation)
