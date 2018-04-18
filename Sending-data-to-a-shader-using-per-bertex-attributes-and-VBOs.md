@@ -85,3 +85,25 @@ indicesVboID = glGenBuffers();
 glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indicesVboID);
 glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesBuffer, GL_STATIC_DRAW);
 ```
+6. Create and bind to a vertex array object, which stores the relationship between
+the buffers and the input attributes
+```java
+glBindVertexArray(vaoID);
+
+glEnableVertexAttribArray(0); //position
+glEnableVertexAttribArray(1); //colour
+
+glBindBuffer(GL_ARRAY_BUFFER, positionsVboID);
+glVertexAttribPointer(0, 3, GL_, false, 0, 0);
+
+glBindBuffer(GL_ARRAY_BUFFER, colourVboID);
+glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, 0);
+```
+7. In the render function, bind the vao and the indices vbo and call **glDrawElements**:
+```java
+glBindVertexArray(vaoID);
+glEnableVertexAttribArray(0);
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());
+
+glDrawElements(GL_TRIANGLES, positionData.length, GL_UNSIGNED_INT, 0);
+```
