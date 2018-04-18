@@ -63,7 +63,9 @@ mesh data (data of a 3D model) to the input attributes of the vertex shader. To 
   - **index**: the index of the attribute list of a vao to be bound
   - **name**: the vertex shader input variable (case sensitive) to which the ibdex will be bound
 
-**This method should be called prior to linking the program!**
+**This method should be called prior to linking the program!** To map the vertex shader example above, you'd call
+`glBindAttribLocation(programID, 0, VertexPosition)` and `glBindAttribLocation(programID, 1, VertexColour` (suppose you have the position data stored at index 0 and colour data at index 1)
+- see: workflow from start to finish
 
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
