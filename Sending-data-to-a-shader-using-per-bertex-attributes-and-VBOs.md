@@ -30,16 +30,16 @@ void main() {
 ```
 
 1. Define the mapping prior to linking the program
-```
+```java
 glBindAttribLocation(programID, 0, "VertexPosition")
 glBindAttribLocation(programID, 0, "VertexColour")
 ```
 2. Create the VAO
-```
+```java
 int vaoID = glGenVertexArrays();
 ```
 3. Create and populate vertex buffer objects for each attribute
-```
+```java
 float[] positionData = {
     -0.5f, 0.5f, 0f,
     -0.5f, -0.5f, 0f,
@@ -60,4 +60,20 @@ float[] colourData = {
     1.0f, 1.0f, 0.0f
 };
 ```
-4. Create and populate vertex buffer objects for each attributes
+4. Transform the array data to corresponding array type
+```java
+FloatBuffer positionBuffer = BufferUtils.createFloatBuffer(positionData.length);
+positionBuffer.put(positionData).flip();
+
+IntBuffer indicesBuffer = BufferUtils.createIntBuffer(indices.length);
+indicesBuffer.put(indices).flip();
+
+FloatBuffer colourBuffer = BufferUtils.createFloatBuffer(colourData.length);
+colourBuffer.put(colourData).flip();
+```
+5. Create and populate vertex buffer objects for each attribute
+```java
+posVboID = glGenBuffers();
+glBindBuffer(GL_ARRAY_BUFFER, posVboID);
+glBufferData(GL_ARRAY_BUFFER, positionBuffer, GL_STATIC_DRAW);
+```
