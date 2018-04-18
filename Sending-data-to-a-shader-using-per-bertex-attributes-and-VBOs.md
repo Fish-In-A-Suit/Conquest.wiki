@@ -76,4 +76,12 @@ colourBuffer.put(colourData).flip();
 posVboID = glGenBuffers();
 glBindBuffer(GL_ARRAY_BUFFER, posVboID);
 glBufferData(GL_ARRAY_BUFFER, positionBuffer, GL_STATIC_DRAW);
+
+colourVboID = glGenBuffers();
+glBindBuffer(GL_ARRAY_BUFFER, colourVboID);
+glBufferData(GL_ARRAY_BUFFER, colourBuffer, GL_STATIC_DRAW);
+
+indicesVboID = glGenBuffers();
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indicesVboID);
+glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesBuffer, GL_STATIC_DRAW);
 ```
