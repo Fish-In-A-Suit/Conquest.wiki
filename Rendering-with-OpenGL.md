@@ -5,6 +5,7 @@ Basics summed up:
   - store them in a VBO
   - create a VAO
   - store the VBO into one of the attribute lists of the VAO
+  - create and hook up the shaders
   - use id of the VAO to tell OpenGL to render it's contents.
 
 # OpenGL rendering pipeline
@@ -69,6 +70,12 @@ Most OpenGL objects must be bound to locations in the OpenGL context called **ta
 Different object types (buffers, textures) have differents sets of targets. Generally speaking, each target has a specific meaning: to bind one object to one target means that you want to use that object in whatever manner that target uses objects bound to it.
 
 Binding an object to one target doesn't affect whether the object is bound to another target (unless it's a texture object, which are treated a bit differently). There are functions (methods) that modify objects or query data from bound objects. They take a target to which the object they are modifying/querying has been bound.
+
+
+
+---
+
+MOVE THIS ELSEWHERE
 
 ### Rendering with VAOs, VBOs and glDrawArrays
 Rendering to the window consists of two parts: submitting vertices to memory (this operation is performed only once) and actually rendering those vertices on the window (this operation is performed inside the main loop).
