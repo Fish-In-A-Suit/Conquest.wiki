@@ -68,7 +68,10 @@ mesh data (data of a 3D model) to the input attributes of the vertex shader. To 
 - see: [How to configure input from start to finish](https://github.com/Fish-In-A-Suit/Conquest/wiki/Sending-data-to-a-shader-using-per-vertex-attributes-and-VBOs)
 
 ### Configuring fragment shader output location
-As with 
+As with the vertex shader input attributes, we should as well define where tge output of the fragment shader should be stored. The output fragment colour is typically stored in the backbuffer (in double-buffer systems) which is numbered as **0**. If none output locations are defined, OpenGL will store the outputs of the fragment shader to the back buffer by default. To explicitly specify that, call the method 
+```java
+glFragDataLocation(programID, 0, "FragColour)
+```
 
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
