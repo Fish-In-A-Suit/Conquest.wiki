@@ -85,6 +85,29 @@ https://www.khronos.org/opengl/wiki/Program_Introspection
 https://www.khronos.org/opengl/wiki/GLSL_Object
 
 # Shader objects
+## Vertex shader
+The vertex array object stores all of the OpenGL state related to the relationship between buffer objects and the generic vertex attributes, as well as the information about the format of the data in the buffer objects. This allows us to quickly return all of this state when rendering.
+
+The vertex shader executes one time for each vertex of the object that's being rendered. For this, object's model data is used which is stored in the VAO of that object as the input to the vertex shader. Vertex shader performs the following major operations on the input data:
+  - determine whether the vertex that is being processed should be rendered onto the window or not (by determining the position of that vertex)
+  - output per vertex values (can be any values, whatever you program them to be - 3 floats, 3floats and a 2d vector or any combination of floats, vectors and matrices)
+
+A vertex array object (VAO) is an OpenGL Object which stores one or more vertex buffer objects (VBOs) and is designed to store information for a complete rendered object. It is an object in which you can store data about a 3D model. It has a 16 slots (able to be accessible through numbers 0 to 15) in which you can store data and these slots are called AttributeLists. You store different sets of data into different attribute lists (in one attribute list, you might store all the vertex positions, in another all the colours of the vertices, texture coordinates, normal vector of each vertex, etc). The aforementioned data sets are stored in attribute lists of the VAO as vertex buffer objects - VBOs.
+
+How to access the data? Each VAO has a unique ID. Whenever a VAO is stored in memory, you can access it by using it's ID.
+
+Creation: int glGenVertexArrays(​); creates a vertex object array in the memory and returns it's name as an int
+
+Deletion: void glDeleteVertexArrays(GLuint array);
+
+arrays: specifies the address of a VAO to be deleted
+Binding: void glBindVertexArray(GLuint array​);
+
+array: specifies the name of the vertex array to bind, or 0 to unbind it. VAO cannot be used prior to being bound.
+
+##Fragment shader
+Fragment shader executes one time for each pixel that the object covers on the window. Each time it runs, it uses the output of the vertex shader to caclulate what the final colour of the final pixel should be. The output of the fragment shader is always a colour in rgba format - it represents the colour of the pixel that is being processed.
+
 ## Shader object compilation
 The first step is to create shader objects for each shader that you intend to use and compile them. To create a shader object, you call **int glCreateShader(int shaderType)**, which creates an empty shader object for the shader stage given by **shaderType** and provides a reference to it via an int value.
   - **shaderType** must be one of: **GL_VERTEX_SHADER**, **GL_TESS_CONTROL_SHADER**, **GL_TESS_EVALUATION_SHADER**, **GL_GEOMETRY_SHADER**, **GL_FRAGMENT_SHADER**, or **GL_COMPUTE_SHADER**
@@ -136,15 +159,6 @@ if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
 
 ```
 
-## Vertex shader
-The vertex shader executes one time for each vertex of the object that's being rendered. For this, object's model data is used which is stored in the VAO of that object as the input to the vertex shader. Vertex shader performs the following major operations on the input data:
-  - determine whether the vertex that is being processed should be rendered onto the window or not (by determining the position of that vertex)
-  - output per vertex values (can be any values, whatever you program them to be - 3 floats, 3floats and a 2d vector or any combination of floats, vectors and matrices)
-
-
-
-## Fragment shader
-Fragment shader executes one time for each pixel that the object covers on the window. Each time it runs, it uses the output of the vertex shader to caclulate what the final colour of the final pixel should be. The output of the fragment shader is always a colour in rgba format - it represents the colour of the pixel that is being processed.
 
 ---
 
