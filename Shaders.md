@@ -155,6 +155,17 @@ frst argument is the render mode (in this case we are drawing triangles), the se
 starting index in the enabled arrays, and the third argument is the number of indices to be
 rendered (3 vertexes for a single triangle).
 
+
+To summarize, rendering with vertex buffer objects (VBOs) involves the following steps:
+1. Before linking the shader program, defne the mappings between generic vertex
+attribute indexes and shader input variables by calling glBindAttribLocation.
+2. Create and populate the buffer objects for each attribute.
+3. Create and defne the vertex array object by calling glVertexAttribPointer
+while the appropriate buffer is bound.
+4. When rendering, bind to the vertex array object and call glDrawArrays, or other
+appropriate rendering function (for example, glDrawElements).
+
+            
 ---
 
 Say you've got two triangles, which form a quad and you want to draw it onto the screen. The vertex shader is executed once for each vertex of the quad (that is, 4times), while the fragment shader is executed for each pixel that is covedered by the surface of the quad (that is, it's executed like 10000+ times)
