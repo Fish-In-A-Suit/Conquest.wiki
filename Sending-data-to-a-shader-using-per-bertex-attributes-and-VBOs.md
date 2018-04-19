@@ -85,6 +85,8 @@ indicesVboID = glGenBuffers();
 glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indicesVboID);
 glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesBuffer, GL_STATIC_DRAW);
 ```
+The target **GL_ARRAY_BUFFER** is used whenever storing vertex attribute data.
+
 6. Create and bind to a vertex array object, which stores the relationship between
 the buffers and the input attributes
 ```java
