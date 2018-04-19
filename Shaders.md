@@ -146,7 +146,14 @@ if (glGetShaderi(shaderID, GL_COMPILE_STATUS) == 0) {
 
 ```
 
-
+## Rendering
+the render function, it is simply a matter of clearing the color buffer using glClear, binding
+to the vertex array object, and calling glDrawArrays to draw our triangle. The function
+glDrawArrays initiates rendering of primitives by stepping through the buffers for each
+enabled attribute array, and passing the data down the pipeline to the vertex shader. The
+frst argument is the render mode (in this case we are drawing triangles), the second is the
+starting index in the enabled arrays, and the third argument is the number of indices to be
+rendered (3 vertexes for a single triangle).
 ---
 
 Say you've got two triangles, which form a quad and you want to draw it onto the screen. The vertex shader is executed once for each vertex of the quad (that is, 4times), while the fragment shader is executed for each pixel that is covedered by the surface of the quad (that is, it's executed like 10000+ times)
