@@ -70,6 +70,7 @@ out vec4 FragColour;
 void main() {
     FragColour = vec4(Colour, 1);
 }
+```
 The main program needs to provide data for the input attributes (**VertexPosition**, **VertexColour**) by mapping
 mesh data (data of a 3D model) to the input attributes of the vertex shader. To define this method, use the **glBingAttribLocation(int program, int index, CharSequence name)** method:
   - **program:** the program object in which the mapping is to be made
