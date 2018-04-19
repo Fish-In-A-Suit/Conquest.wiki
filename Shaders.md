@@ -65,7 +65,10 @@ mesh data (data of a 3D model) to the input attributes of the vertex shader. To 
 
 **This method should be called prior to linking the program!** To map the vertex shader example above, you'd call
 `glBindAttribLocation(programID, 0, VertexPosition)` and `glBindAttribLocation(programID, 1, VertexColour` (suppose you have the position data stored at index 0 and colour data at index 1)
-- see: workflow from start to finish
+- see: [How to configure input from start to finish](https://github.com/Fish-In-A-Suit/Conquest/wiki/Sending-data-to-a-shader-using-per-vertex-attributes-and-VBOs)
+
+### Configuring fragment shader output location
+As with 
 
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
