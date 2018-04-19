@@ -30,6 +30,11 @@ Before using the vertices by OpenGL methods, they have to be wrapped in a bytebu
 Make sure to keep track of the vertex count, as this will be needed by the **glDrawArrays()** method.
 
 ### Vertex array object
+The vertex array object stores all of the OpenGL state related to the
+relationship between buffer objects and the generic vertex attributes, as well
+as the information about the format of the data in the buffer objects. This
+allows us to quickly return all of this state when rendering.
+
 A **vertex array object (VAO)** is an OpenGL Object which stores one or more **vertex buffer objects (VBOs)** and is designed to store information for a complete rendered object. It is an object in which you can store data about a 3D model. It has a 16 slots (able to be accessible through numbers 0 to 15) in which you can store data and these slots are called **AttributeLists**. You store different sets of data into different attribute lists (in one attribute list, you might store all the vertex positions, in another all the colours of the vertices, texture coordinates, normal vector of each vertex, etc). The aforementioned data sets are stored in attribute lists of the VAO as vertex buffer objects - VBOs.
 
 How to access the data? **Each VAO has a unique ID**. Whenever a VAO is stored in memory, you can access it by using it's ID.
