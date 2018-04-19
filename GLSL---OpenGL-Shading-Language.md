@@ -16,3 +16,7 @@ as well:
 ```
 layout (location = 0) out vec4 FragColor;
 ```
+This would tell the linker to bind the output variable FragColor to color number 0, avoiding
+the need to call glBindFragDataLocation within our OpenGL program.
+Using element arrays
+                 
