@@ -72,7 +72,7 @@ Different object types (buffers, textures) have differents sets of targets. Gene
 Binding an object to one target doesn't affect whether the object is bound to another target (unless it's a texture object, which are treated a bit differently). There are functions (methods) that modify objects or query data from bound objects. They take a target to which the object they are modifying/querying has been bound.
 
 ## Vertex shader
-
+- [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
 ---
 
 MOVE THIS ELSEWHERE
