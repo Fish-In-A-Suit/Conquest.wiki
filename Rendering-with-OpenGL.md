@@ -71,6 +71,9 @@ Different object types (buffers, textures) have differents sets of targets. Gene
 
 Binding an object to one target doesn't affect whether the object is bound to another target (unless it's a texture object, which are treated a bit differently). There are functions (methods) that modify objects or query data from bound objects. They take a target to which the object they are modifying/querying has been bound.
 
+### Using interleaved arrays
+Instead of having two or three separate arrays (vertexPositions, colours, indices), you could have all of this information specified inside one array, stored in one vbo and locate in only one index buffer of the vao.
+
 ## Vertex shader
 - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
 ---
