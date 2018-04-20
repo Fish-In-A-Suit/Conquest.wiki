@@ -87,6 +87,13 @@ As with the vertex shader input attributes, we should as well define where tge o
 glFragDataLocation(programID, 0, "FragColour");
 ```
 
+### Sending data to a shader using uniform variables [uniform]
+Uniform variables are intended to be used for data that may change
+relatively infrequently compared to per-vertex attributes. In fact, it is simply not possible to set
+per-vertex attributes with uniform variables. For example, uniform variables are well suited for
+the **matrices used for modeling, viewing, and projective transformations**.
+
+Within a shader, uniform variables are read only - their value can't be changed by a shader. Any shader (vertex, fragment, etc) can have uniform variables defined. They always act as input to the shader.
 
 **START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
 
