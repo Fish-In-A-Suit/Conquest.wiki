@@ -46,4 +46,5 @@ out FragColour;
 void main() {
     FragColour = vec4(vOutputColour, 1);
 }
-                 
+```
+Pay attention to the fact that the output of the vertex shader and the input of the fragment shader match. Case sensitive! The output of the fragment shader is then written to the back buffer ("the 0 buffer") and swapped with the front one with a call to `glSwapBuffers(windowHandle)`. That's why it's important to clear the buffers with glClear(). As the buffers are swapped, the front buffer becomes the back buffer, but it still has the previous image. Wasn't that buffer cleared, it's immage would be overwritten with a new image --> odd results. The output of this vertex shader is colour with 4 components, rgba.           
