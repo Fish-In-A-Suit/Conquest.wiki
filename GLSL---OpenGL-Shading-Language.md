@@ -41,7 +41,7 @@ This is the most simplest of vertex shaders. First it maps the inputs **VertexPo
 
 in vOutputColour;
 
-out FragColour;
+layout (location = 0) out FragColour;
 
 void main() {
     FragColour = vec4(vOutputColour, 1);
