@@ -21,8 +21,6 @@ the need to call glBindFragDataLocation within our OpenGL program.
 ## Built in variables
 https://www.khronos.org/opengl/wiki/Built-in_Variable_(GLSL)
 ### Vertex shader inputs
-
-### Vertex shader outputs
 Vertex shaders have the following built-in input variables.
 ```
 in int gl_VertexID;
@@ -42,6 +40,22 @@ _This value will always be a Dynamically Uniform Expression_
 - **gl_BaseVertex**: the value of the **baseVertex**​ parameter of the rendering command. If the rendering command did not include that parameter, the value of this input will be 0.
 
 - **gl_BaseInstance**: _the value of the **baseInstance**​ parameter of the [instanced rendering command](https://www.khronos.org/opengl/wiki/Vertex_Rendering#Instancing). If the rendering command did not include this parameter, the value of this input will be 0_
+
+### Vertex shader outputs
+Vertex shaders have the following predefined outputs:
+```
+out gl_PerVertex
+{
+  vec4 gl_Position;
+  float gl_PointSize;
+  float gl_ClipDistance[];
+};
+```
+**gl_PerVertex** defines an [interface block](https://www.khronos.org/opengl/wiki/Interface_Block_(GLSL)) for outputs. The block is defined without an instance name, so that prefixing the names is not required. These variables only take on the meanings below if this shader **is the last active Vertex Processing stage**.
+
+ - **gl_Position**: _the clip-space output position of the current vertex_
+- **gl_PointSize**: _the pixel width/height of the point being rasterized. It only has a meaning when rendering point primitives. It will be clamped to the GL_POINT_SIZE_RANGE_
+- **gl_ClipDistance**: _allows the shader to set the distance from the vertex to each user-defined clipping half-space. A non-negative distance means that the vertex is inside/behind the clip plane, and a negative distance means it is outside/in front of the clip plane. Each element in the array is one clip plane. In order to use this variable, the user must manually redeclare it with an explicit size_
 
 # Code explanation
 ### Simple pass-through vertex and fragment shader
