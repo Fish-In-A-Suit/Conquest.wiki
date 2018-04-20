@@ -20,7 +20,7 @@ This would tell the linker to bind the output variable FragColor to color number
 the need to call glBindFragDataLocation within our OpenGL program.
 
 # Code explanation
-### Simple pass-through vertex shader
+### Simple pass-through vertex and fragment shader
 ```
 #version 400
 
@@ -34,5 +34,16 @@ void main() {
     vOutputColour = VertexColour;
 }
 ```
-This is the most simplest of shaders. First it maps the inputs **VertexPosition** and **VertexColour** to corresponding attribute list indexes (0 for positions, 1 for colours; supposed the vao is already populated with vbos that store this data). It outputs the colour of the vertex - **vOutputColour**. It just extends the position of each vertex by 1 (making it homogenous coordinates). **vOutputColour** is just assigned the input colour without any changes - it's a pass-through shader.
+This is the most simplest of vertex shaders. First it maps the inputs **VertexPosition** and **VertexColour** to corresponding attribute list indexes (0 for positions, 1 for colours; supposed the vao is already populated with vbos that store this data). It outputs the colour of the vertex - **vOutputColour**. It just extends the position of each vertex by 1 (making it homogenous coordinates). **vOutputColour** is just assigned the input colour without any changes - it's a pass-through shader.
+
+```
+#version 400
+
+in vOutputColour;
+
+out FragColour;
+
+void main() {
+    FragColour = vec4(vOutputColour, 1);
+}
                  
