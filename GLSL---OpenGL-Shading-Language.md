@@ -54,7 +54,9 @@ out gl_PerVertex
 **gl_PerVertex** defines an [interface block](https://www.khronos.org/opengl/wiki/Interface_Block_(GLSL)) for outputs. The block is defined without an instance name, so that prefixing the names is not required. These variables only take on the meanings below if this shader **is the last active Vertex Processing stage**.
 
  - **gl_Position**: _the clip-space output position of the current vertex_
+
 - **gl_PointSize**: _the pixel width/height of the point being rasterized. It only has a meaning when rendering point primitives. It will be clamped to the GL_POINT_SIZE_RANGE_
+
 - **gl_ClipDistance**: _allows the shader to set the distance from the vertex to each user-defined clipping half-space. A non-negative distance means that the vertex is inside/behind the clip plane, and a negative distance means it is outside/in front of the clip plane. Each element in the array is one clip plane. In order to use this variable, the user must manually redeclare it with an explicit size_
 
 # Code explanation
