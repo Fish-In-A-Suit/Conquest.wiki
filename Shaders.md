@@ -98,19 +98,11 @@ A number of parameters can be set up that will affect the linking proces. These 
 
 These values can't be changed after linking; if you don't set them before linking, you can't set them at all.
 
-## Introspection
-https://www.khronos.org/opengl/wiki/Program_Introspection
-
-## Program usage
-https://www.khronos.org/opengl/wiki/GLSL_Object
-
 # Shader objects
 ## Vertex shader
 The vertex shader executes one time for each vertex of the object that's being rendered. For this, object's model data is used which is stored in the VAO of that object as the input to the vertex shader. Vertex shader performs the following major operations on the input data:
   - determine whether the vertex that is being processed should be rendered onto the window or not (by determining the position of that vertex)
   - output per vertex values (can be any values, whatever you program them to be - 3 floats, 3floats and a 2d vector or any combination of floats, vectors and matrices)
-
-
 
 ##Fragment shader
 Fragment shader executes one time for each pixel that the object covers on the window. Each time it runs, it uses the output of the vertex shader to caclulate what the final colour of the final pixel should be. The output of the fragment shader is always a colour in rgba format - it represents the colour of the pixel that is being processed.
@@ -177,7 +169,7 @@ rendered (3 vertexes for a single triangle).
 
 
 To summarize, rendering with vertex buffer objects (VBOs) involves the following steps:
-1. Before linking the shader program, defne the mappings between generic vertex
+1. Before linking the shader program, define the mappings between generic vertex
 attribute indexes and shader input variables by calling glBindAttribLocation.
 2. Create and populate the buffer objects for each attribute.
 3. Create and defne the vertex array object by calling glVertexAttribPointer
