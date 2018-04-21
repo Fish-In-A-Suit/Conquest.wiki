@@ -87,6 +87,12 @@ As with the vertex shader input attributes, we should as well define where tge o
 glFragDataLocation(programID, 0, "FragColour");
 ```
 
+Another way of configuring fragment shader ouput location is to specify it directly inside the shader code using the **layout** qualifier:
+```
+layout (location = 0) out vec4 finalColour;
+```
+The above line specifies the output location to be the back buffer (which is represented by 0).
+
 ### Sending data to a shader using uniform variables [uniform]
 Uniform variables are intended to be used for data that may change
 relatively infrequently compared to per-vertex attributes. In fact, it is simply not possible to set
@@ -111,7 +117,7 @@ The vertex shader executes one time for each vertex of the object that's being r
   - determine whether the vertex that is being processed should be rendered onto the window or not (by determining the position of that vertex)
   - output per vertex values (can be any values, whatever you program them to be - 3 floats, 3floats and a 2d vector or any combination of floats, vectors and matrices)
 
-##Fragment shader
+## Fragment shader
 Fragment shader executes one time for each pixel that the object covers on the window. Each time it runs, it uses the output of the vertex shader to caclulate what the final colour of the final pixel should be. The output of the fragment shader is always a colour in rgba format - it represents the colour of the pixel that is being processed.
 
 ## Shader object compilation
