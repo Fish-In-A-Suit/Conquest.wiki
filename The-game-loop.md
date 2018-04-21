@@ -9,9 +9,9 @@ while (true) {
   render();
 }
 ```
-- processInput() handles any user input that has happened since the last call
-- update() advances the game simulation by one stop
-- render() draws the game so the player can see what happened 
+- `processInput()` handles any user input that has happened since the last call
+- `update()` advances the game simulation by one stop
+- `render()` draws the game so the player can see what happened 
 
 Each loop advances the state of the game by some amount. If we measure how quickly the game loop cycles in terms of real time, we get the game's frames per second - FPS.
 
