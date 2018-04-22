@@ -36,9 +36,14 @@ Here is an example of a method which writes text (**text** parameter) to a speci
 	}
 ```
 ### Using FileReader to read the contents of a file
+The _**[FileReader](https://docs.oracle.com/javase/7/docs/api/java/io/FileReader.html)**_ class (java.io.FileReader) makes it possible to read the contents of a file as a stream of characters. It works much like the _**[FileInputStream](https://docs.oracle.com/javase/7/docs/api/java/io/FileInputStream.html)**_ except the _**FileInputStream**_ reads bytes, whereas the _**FileReader**_ reads characters. The _**FileReader**_ is intended to read text, in other words. One character may correspond to one or more bytes depending on the character encoding scheme.
+
+Creation:
+  - FileInputStream(File file), _which creates a **FileInputStream** by opening a connection to an actual file, the file named by the **File** object **file** in the file system_
+  - FileInputStream(String name), _which created a **FileInputStream** by opening a connection to an actual file, the file named by the path name (**name**) in the file system_
 
 ### Using a BufferedReader to read from a file
-The Java _**BufferedReader**_ class (java.io.BufferedReader) provides buffering to your _**Reader**_ instances. Buffering can speed up IO quite a bit. Rather than read one character at a time from the network or disk, the _**BufferedReader**_ reads a larger block at a time. This is typically much faster, especially for disk access and larger data amounts.
+The _**BufferedReader**_ class (java.io.BufferedReader) provides buffering to your _**Reader**_ instances. Buffering can speed up IO quite a bit. Rather than read one character at a time from the network or disk, the _**BufferedReader**_ reads a larger block at a time. This is typically much faster, especially for disk access and larger data amounts.
 
 To add buffering to a _**Reader**_ instance, simply wrap it in a _**BufferedReader**_:
 ```java
