@@ -41,3 +41,11 @@ Here is an example of a method which writes text (**text** parameter) to a speci
 		outStream.close();
 	}
 ```
+
+### Using a BufferedReader to read from a file
+The Java BufferedReader class (java.io.BufferedReader) provides buffering to your Reader instances. Buffering can speed up IO quite a bit. Rather than read one character at a time from the network or disk, the BufferedReader reads a larger block at a time. This is typically much faster, especially for disk access and larger data amounts.
+
+To add buffering to a Reader instance, simply wrap it in a BufferedReader:
+```java
+BufferedReader bufferedReader = new BufferedReader(new FileReader("c:\\data\\input-file.txt"));
+```
