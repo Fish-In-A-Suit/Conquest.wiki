@@ -39,8 +39,31 @@ Here is an example of a method which writes text (**text** parameter) to a speci
 The _**[FileReader](https://docs.oracle.com/javase/7/docs/api/java/io/FileReader.html)**_ class (java.io.FileReader) makes it possible to read the contents of a file as a stream of characters. It works much like the _**[FileInputStream](https://docs.oracle.com/javase/7/docs/api/java/io/FileInputStream.html)**_ except the _**FileInputStream**_ reads bytes, whereas the _**FileReader**_ reads characters. The _**FileReader**_ is intended to read text, in other words. One character may correspond to one or more bytes depending on the character encoding scheme.
 
 Creation:
-  - FileInputStream(File file), _which creates a **FileInputStream** by opening a connection to an actual file, the file named by the **File** object **file** in the file system_
-  - FileInputStream(String name), _which created a **FileInputStream** by opening a connection to an actual file, the file named by the path name (**name**) in the file system_
+  - **FileReader(File file)**, _which creates a new **FileReader**, given the **File** to read from_
+  - **FileReader(String fileName)**, _which creates a new **FileReader**, given the name of the file to read from_
+
+This is an example of a method, which reads a file using FileReader given a file path (filePath). It also displays the time it took to read the contents of the file:
+```java
+	public static void readFileFilereader(String filePath) throws IOException {
+		double start = System.nanoTime();
+		FileReader fileReader = new FileReader(filePath);
+		
+		int data = fileReader.read();
+		while(data != -1) {
+			System.out.println("[FileUtilities]: (char)data = " + (char)data + ", data = " + data);
+			data = fileReader.read();
+		}
+		fileReader.close();
+		double finish = System.nanoTime();
+		double operationTime = (finish - start) / 1000_000;
+		System.out.println("It took " + operationTime + " milliseconds for the file playerData.txt to be read by using FileReader");
+	}
+```
+First, a new _**FileReader**_ instance is created by using a specified **filePath**. First, a while loop is introduced. `int data` contains the **int **values of characters which are read by the `read()` method. When the `read()` method reaches the end of the file, it returns the value -1. Check **data** against that -1 value inside the while loop: "While **data** doesn't equal -1 (when the end of the file is not reached), read from a file. If the end of the file is reached (**data** takes the value -1), then exit the while loop and close the reader.
+
+To read a single character at a time, the method **public int read() throws IOException** is used. Each character (a, 5, #, etc) is represented by a specific **int** value. To convert that int value back to a human-readable character, cast that int value to **char**: `System.out.println("[FileUtilities]: (char)data = " + (char)data + ", data = " + data);`.
+
+To close the reader call it's **close()** method.: `fileReader.close()`
 
 ### Using a BufferedReader to read from a file
 The _**BufferedReader**_ class (java.io.BufferedReader) provides buffering to your _**Reader**_ instances. Buffering can speed up IO quite a bit. Rather than read one character at a time from the network or disk, the _**BufferedReader**_ reads a larger block at a time. This is typically much faster, especially for disk access and larger data amounts.
