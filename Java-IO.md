@@ -116,7 +116,28 @@ It took 0.19315 milliseconds for the file playerData.txt to be read by using Fil
 Now we can see that using the read() method of BufferedReader compared to FileReader is not the same. In the case of BufferedReader, the operational time is 0.19315 milliseconds, while in the case of a FileReader is 0.207968 milliseconds. Therefore, on this example, using the read() method of BufferedReader is for 0.016607 milliseconds faster. Given that it has already accumulated such an advantage by only reading one word, we can see that BufferedReader is the go-to for reading from files!
 
 This is an example of using the readLine() method of BufferedReader:
-
+```java
+	public static void readFileBRReadLine(String filePath) throws IOException {
+		double start = System.nanoTime();
+		BufferedReader bufferedReader = new BufferedReader(new FileReader(filePath));
+		
+		String line = bufferedReader.readLine();
+		while (line != null) {
+			System.out.println("[FileUtilities]: line = " + line);
+			line = bufferedReader.readLine();
+		}
+		bufferedReader.close();
+		double finish = System.nanoTime();
+		double operationTime = (finish - start) / 1000_000;
+		System.out.println("It took " + operationTime + " milliseconds for the file playerData.txt to be read by using FileReader");
+	}
+```
+Again, I've fed the same file to the method and the result was:
+```
+[FileUtilities]: line = Adrian
+It took 0.115737 milliseconds for the file playerData.txt to be read by using FileReader
+```
+In comparison to the above methods (which used FileReader's and Bufferedreader's read() method), the readLine() is the fastest.
 
 # References
   - [Jenkov Tutorials: FileIO](http://tutorials.jenkov.com/java-io/)
