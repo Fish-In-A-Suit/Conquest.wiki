@@ -65,6 +65,17 @@ To read a single character at a time, the method **public int read() throws IOEx
 
 To close the reader call it's **close()** method.: `fileReader.close()`
 
+I've created a .txt file, the content of which is _Adrian_. Then, I've specified the file path to the above method which uses FileReader. The result is the following:
+```
+[FileUtilities]: (char)data = A, data = 65
+[FileUtilities]: (char)data = d, data = 100
+[FileUtilities]: (char)data = r, data = 114
+[FileUtilities]: (char)data = i, data = 105
+[FileUtilities]: (char)data = a, data = 97
+[FileUtilities]: (char)data = n, data = 110
+It took 0.207968 milliseconds for the file playerData.txt to be read by using FileReader
+```
+
 ### Using a BufferedReader to read from a file
 The _**BufferedReader**_ class (java.io.BufferedReader) provides buffering to your _**Reader**_ instances. Buffering can speed up IO quite a bit. Rather than read one character at a time from the network or disk, the _**BufferedReader**_ reads a larger block at a time. This is typically much faster, especially for disk access and larger data amounts.
 
@@ -72,6 +83,40 @@ To add buffering to a _**Reader**_ instance, simply wrap it in a _**BufferedRead
 ```java
 BufferedReader bufferedReader = new BufferedReader(new FileReader("c:\\data\\input-file.txt"));
 ```
+Then, you can either use a read() or readLine() method to read from a file.
+
+Using BufferedReader with read() method:
+```
+	public static void readFileBufferedReader(String filePath) throws IOException {
+		double start = System.nanoTime();
+		BufferedReader bufferedReader = new BufferedReader(new FileReader(filePath));
+		//String line = bufferedReader.readLine();
+		int data = bufferedReader.read();
+		while(data != -1) {
+			System.out.println("[FileUtilities]: (char)data = " + (char)data + ", data = " + data);
+			data = bufferedReader.read();
+		}
+		bufferedReader.close();
+		double finish = System.nanoTime();
+		double operationTime = (finish - start) / 1000_000;
+		System.out.println("It took " + operationTime + " milliseconds for the file playerData.txt to be read by using FileReader");
+		
+	}
+```
+As above, I've "fed" this method the same file which has _Adrian_ written in it. The output was the following:
+```
+[FileUtilities]: (char)data = A, data = 65
+[FileUtilities]: (char)data = d, data = 100
+[FileUtilities]: (char)data = r, data = 114
+[FileUtilities]: (char)data = i, data = 105
+[FileUtilities]: (char)data = a, data = 97
+[FileUtilities]: (char)data = n, data = 110
+It took 0.19315 milliseconds for the file playerData.txt to be read by using FileReader
+```
+Now we can see that using the read() method of BufferedReader compared to FileReader is not the same. In the case of BufferedReader, the operational time is 0.19315 milliseconds, while in the case of a FileReader is 0.207968 milliseconds. Therefore, on this example, using the read() method of BufferedReader is for 0.016607 milliseconds faster. Given that it has already accumulated such an advantage by only reading one word, we can see that BufferedReader is the go-to for reading from files!
+
+This is an example of using the readLine() method of BufferedReader:
+
 
 # References
   - [Jenkov Tutorials: FileIO](http://tutorials.jenkov.com/java-io/)
