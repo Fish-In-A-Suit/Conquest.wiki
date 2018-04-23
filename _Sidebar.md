@@ -11,6 +11,8 @@
 - [Reference index](https://github.com/Fish-In-A-Suit/Conquest/wiki/Reference-index)
   - [Text snippets](https://github.com/Fish-In-A-Suit/Conquest/wiki/Text-snippets)
 
+## Math related
+  - [Math for rendering](https://github.com/Fish-In-A-Suit/Conquest/wiki/Math-for-rendering)
 ## Game related
   - [General information](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-game-general-info)
   - [Kingdoms](https://github.com/Fish-In-A-Suit/Conquest/wiki/Kingdoms)
