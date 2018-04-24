@@ -46,3 +46,5 @@ The scaling matrix affects both position and direction.
 This is an example which would scale a vector (position or direction) by 2 in all directions:
 
 ![ex](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/scalingExample.png)
+
+Note: identity matrix is just a speacial case of a scaling matrix, where x, y and z are all 1.
