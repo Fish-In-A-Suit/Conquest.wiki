@@ -31,3 +31,10 @@ The X, Y and Z are values that you want to add to the current vector. For exampl
 ![trnsmat1](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/translationExamplePosition1.png)
 
 The result is a homogenous vector (20, 10, 10, 1). The transformation didn't change the fact that the vector represents a position, which is good. In the context of the example, the updated player position is (20, 10, 10, 1).
+
+### The identity matrix
+It doesn't do anything. It's just like multiplying ever vector component by 1:
+
+![identitymat](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/identityExample.png)
+
+### The scaling matrix
