@@ -48,3 +48,8 @@ This is an example which would scale a vector (position or direction) by 2 in al
 ![ex](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/scalingExample.png)
 
 Note: identity matrix is just a speacial case of a scaling matrix, where x, y and z are all 1.
+
+### The rotation matrix
+[Rotation tutorials](http://www.opengl-tutorial.org/intermediate-tutorials/tutorial-17-quaternions/)
+
+Euler angles are useful for UI stuff, but are slow. If you want to write an efficient fast renderer, you have to implement quaternions.
