@@ -12,3 +12,16 @@ Matrices are just arrays witg predefined number of rows and columns. In computer
 
 Note that matrices have to be in **column-major** order for OpenGL to function correctly. The following picture depicts row-major matrix format (above) and a column-major format (below):
 ![colrow](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Row_and_column_major_order.svg/340px-Row_and_column_major_order.svg.png)
+
+In GLSL, the above would be achieved as: 
+```
+mat4 myMatrix;
+vec4 myVector;
+// fill myMatrix and myVector somehow
+vec4 transformedVector = myMatrix * myVector;
+```
+### Translation matrices
+They are used to move (translate) a vector (vertex/the whole model/the whole world). A translation matrix looks like this:
+![translation matrix](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/translationMatrix.png)
+The X, Y and Z are values that you want to add to the current vector. For example, if the player presses w, you might want to move him 10 units in the x direction, so fill in 10 for X, 0 for Y and 0 for Z. Then, multiply the vector (in this case; it would be the model of the player) for 10 units.
+![trnsmat1](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/translationExamplePosition1.png)
