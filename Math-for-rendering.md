@@ -29,3 +29,5 @@ They are used to move (translate) a vector (vertex/the whole model/the whole wor
 The X, Y and Z are values that you want to add to the current vector. For example, if the player (who is standing at (10, 10, 10, 1)) presses w, you might want to move him 10 units in the x direction, so fill in 10 for X, 0 for Y and 0 for Z. Then, multiply the vector (in this case; it would be the model of the player) with the translation matrix.
 
 ![trnsmat1](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/translationExamplePosition1.png)
+
+The result is a homogenous vector (20, 10, 10, 1). The transformation didn't change the fact that the vector represents a position, which is good. In the context of the example, the updated player position is (20, 10, 10, 1).
