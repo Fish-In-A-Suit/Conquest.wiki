@@ -11,4 +11,4 @@ Mattices are just arrays witg predefined number of rows and columns. In computer
 ![mtvtmul](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/MatrixXVect.gif)
 
 Note that matrices have to be in **column-major** order for OpenGL to function correctly. The following picture depicts row-major matrix format (above) and a column-major format (below):
-![clmmajororder](https://en.m.wikipedia.org/wiki/File:Row_and_column_major_order.svg)
+![clmmajororder](https://en.m.wikipedia.org/wiki/File:Row_and_column_major_order.svg.png)
