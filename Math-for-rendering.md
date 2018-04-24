@@ -38,3 +38,4 @@ It doesn't do anything. It's just like multiplying ever vector component by 1:
 ![identitymat](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/identityExample.png)
 
 ### The scaling matrix
+![scalingmat](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/scalingMatrix.png)
