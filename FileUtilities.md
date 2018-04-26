@@ -51,21 +51,61 @@ The above example just changes the content of the final String through every cyc
 ```java
 //Let this class be called FileUtilitites
 
-public static void readFile() {
+public static String readFile(String filePath) {
+    String line = null;
+    StringBuilder stringBuilder = new StringBuilder();
+    String lineSeparator = System.getProperty("line.separator");
+
+    InputStream filePathStream = loadPathAsInputStream(filePath);
+    
+    BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(filePathStream));
+
+    while((line = bufferedReader.readLine()) != null) {
+        stringBuilder.append(line);
+
+        while((line = bufferedReader.readLine()) != null) {
+            stringBuilder.append(lineSeparator);
+            stringBuilder.append(line);
+        }
+    }
+    bufferedReader.close();
+    return stringBuilder.toString();
 }
 
-private void loadPathAsInputStream(String path) {
+private InputStream loadPathAsInputStream(String inPath) {
     InputStream result = null;
  
     try {
-        result = Class.forName(FileUtilities.class.getName()).getResourceAsStream(file);
+        result = Class.forName(FileUtilities.class.getName()).getResourceAsStream(inPath);
     } catch (ClassNotFoundException e) {
         System.out.println("Couldn't convert file path of file " + path + " to InputStream..." + "\n" + e.printStackTrace());
     }
 
     return result;
 }
-        
+```
+The method **public static void readFile(String filePath)** takes in a path of a file, reads it, stores it's contents inside a String, which it then returns. First, the method-local variables are declared and initialized. Take note of the **lineSeaparator**, which is used to insert line breaks after reading each line of a file. Each operating system has it's own specific character to represent a line separator, so it's best to use `System.getProperty("line.separator")` to acquire the system-specific line separator.
+
+Then, the private **filePath** parameter is sent to the **InputStream loadPathAsInputStream(String inPath)** method, which creates an _**InputStream**_ connection to the file with that address. Then, this _**InputStream**_ is used by the first method to create a new _**BufferedReader**_ instance (which in turn uses InputStreamReader to read the bytes from the file which is represented by InputStream).
+
+Now all there is to do is to read the file! This is done with a nested while loop. The condition we are checking is if **_BufferedReader_** ever reads the end of the file (a line which **bufferedReader** object reads is represented as _**String**_ variable **line**). In this case, it returns null --> check when that occurs as the condition for the while loop: `while ((line = bufferedReader.readLine()) != null)`.
+
+In the first section of the while loop, the first line of the file is read. Then, it makes sense that the line has to be broken, so the new call to readLine() starts in a new line and not in the same as the previous call. This would look like so:
+```java
+while ((line = bufferedReader.readLine()) != null) {
+    stringBuilder.append(line);
+    stringBuilder.append(lineSeparator);
 }
 ```
-
+This is not satisfactory. When the end of the file is reached, no more line breaks should be appended, as this might cause bugs. The above code, however, does just that. When the final line of code is read, it is followed by an appended line separator. To get rid of this issue, create a nested while loop with the same condition as the "parent" while loop, just make it so that the call to separate the lines is made first and the call to append a new line second:
+```java
+while ((line = bufferedReader.readLine()) != null) {
+    stringBuilder.append(line); //this appends the first line
+			
+    while((line = bufferedReader.readLine()) != null) {
+	    stringBuilder.append(lineSeparator);
+	    stringBuilder.append(line);
+    }			
+}
+```
+When the final line is reached, no more line breaks are added, which is AWESOME.
