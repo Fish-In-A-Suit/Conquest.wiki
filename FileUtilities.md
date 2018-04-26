@@ -23,9 +23,9 @@ InputStream filePathInputStream = loadPathAsInputStream("/shaders/vertexShader.v
 
 BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(filePathInputStream));
 
-String line = bufferedReader.readLine();
-while(line != null) {
-    line = bufferedReader.readLine;
+String code = bufferedReader.readLine();
+while(code != null) {
+    code = bufferedReader.readLine;
 }
 bufferedReader.close();
 
@@ -41,4 +41,7 @@ private loadPathAsInputStream() {
     return result;
 }
 ```
+First, this creates an InputStream from the path of the file, which is then used by BufferedReader to read line by line. However, with every loop of the while loop, the code variable, which was supposed to hold all of the code of the file which we want to read when BufferedReader reaches the end of the file, is assigned a new value with every new cycle through the loop. At the end, when BufferedReader reaches the end of the file to be read, variable code is assigned null, which is absolutely what no one wants.
+
+Trying to change the code from `code = bufferedReader.readLine;` to `code += bufferedReader.readLine;` doesn't work either.
 
