@@ -35,6 +35,25 @@ Here is an example of a method which writes text (**text** parameter) to a speci
 		outStream.close();
 	}
 ```
+
+### Using InputStream
+The _**InputStream**_ class is the base class (superclass) of all input streams in the Java IO API. _**InputStream**_ subclasses include the _**FileInputStream**_, _**BufferedInputStream**_ and the _**PushbackInputStream**_ among others. It's used for reading byte based data (one byte at a time).
+
+Example:
+```java
+InputStream inputstream = new FileInputStream("c:\\data\\input-text.txt");
+
+int data = inputstream.read();
+while(data != -1) {
+  //do something with data...
+  doSomethingWithData(data);
+
+  data = inputstream.read();
+}
+inputstream.close();
+```
+
+
 ### Using FileReader to read the contents of a file
 The _**[FileReader](https://docs.oracle.com/javase/7/docs/api/java/io/FileReader.html)**_ class (java.io.FileReader) makes it possible to read the contents of a file as a stream of characters. It works much like the _**[FileInputStream](https://docs.oracle.com/javase/7/docs/api/java/io/FileInputStream.html)**_ except the _**FileInputStream**_ reads bytes, whereas the _**FileReader**_ reads characters. The _**FileReader**_ is intended to read text, in other words. One character may correspond to one or more bytes depending on the character encoding scheme.
 
