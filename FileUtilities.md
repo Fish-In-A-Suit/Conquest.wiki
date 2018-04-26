@@ -45,3 +45,6 @@ First, this creates an InputStream from the path of the file, which is then used
 
 Trying to change the code from `code = bufferedReader.readLine;` to `code += bufferedReader.readLine;` doesn't work either.
 
+### Using StringBuilder to append lines to a String through every loop.
+The above example just changes the content of the final String through every cycle of the loop. Each cycle, it's previous value is deleted and a new value is inserted. This is not what one wants when reading from files. The desired goal is to accumulate (append) new lines to an existing String without deleting it's previous value(s). This can be achieved with _**StringBuilder**_.
+
