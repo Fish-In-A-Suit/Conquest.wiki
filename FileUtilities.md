@@ -60,7 +60,11 @@ private void loadPathAsInputStream(String path) {
     try {
         result = Class.forName(FileUtilities.class.getName()).getResourceAsStream(file);
     } catch (ClassNotFoundException e) {
-        System.out.println("Couldn't convert file path of file " + file + " to InputStream..." + "\n" + e.printStackTrace());
+        System.out.println("Couldn't convert file path of file " + path + " to InputStream..." + "\n" + e.printStackTrace());
+    }
+
+    return result;
+}
         
 }
 ```
