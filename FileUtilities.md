@@ -48,3 +48,20 @@ Trying to change the code from `code = bufferedReader.readLine;` to `code += buf
 ### Using StringBuilder to append lines to a String through every loop.
 The above example just changes the content of the final String through every cycle of the loop. Each cycle, it's previous value is deleted and a new value is inserted. This is not what one wants when reading from files. The desired goal is to accumulate (append) new lines to an existing String without deleting it's previous value(s). This can be achieved with _**StringBuilder**_.
 
+```java
+//Let this class be called FileUtilitites
+
+public static void readFile() {
+}
+
+private void loadPathAsInputStream(String path) {
+    InputStream result = null;
+ 
+    try {
+        result = Class.forName(FileUtilities.class.getName()).getResourceAsStream(file);
+    } catch (ClassNotFoundException e) {
+        System.out.println("Couldn't convert file path of file " + file + " to InputStream..." + "\n" + e.printStackTrace());
+        
+}
+```
+
