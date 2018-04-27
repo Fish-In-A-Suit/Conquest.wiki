@@ -39,3 +39,6 @@ Then, inside the "main" try block, a nested while loop is in place to read throu
   - read next line
   - // make sure not to insert line break at the end
 
+The condition against which both while loops are checked is whether the end of the file is reached. This value is stored in the variable **line** (which is also used to store the contents of the lines that have already been read). If the _**BufferedReader**_ reaches the end of a file, no further _**Strings**_ are generated, so the value of line will take the value **null**. 
+
+In the non-nested while loop, the first line of the document is appended to the already existing _**String**_ using a **StringBuilder** instance: `stringBuilder.append(line);`. Then, the nested while loop is started. Through every cycle of the loop, it first inserts a line separator (`stringBuilder.append(lineSeparator);`) and then a new line is added using `append()`. Note that when the end of the line is read, the last "thing" appended to the String inside which all of the contents of the read file are stored is a valid line with text - no line separators at the end! 
