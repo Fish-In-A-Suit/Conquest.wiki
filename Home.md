@@ -28,3 +28,5 @@ These are just some of my favourite pictures in low-poly style. The end result o
 
 ![desert](https://i.pinimg.com/564x/d6/26/c0/d626c000b429fdc5cea100f2bdfe4164.jpg)
 
+![Cemetery](https://pre00.deviantart.net/06d9/th/pre/f/2014/246/8/2/cemetery_by_prusakov-d7xs3e1.jpg)
+
