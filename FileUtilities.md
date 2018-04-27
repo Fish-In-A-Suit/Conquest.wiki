@@ -10,7 +10,7 @@ First, all of the method-local variables are initialized and declared. I've also
         StringBuilder stringBuilder = new StringBuilder();
         String lineSeparator = System.getProperty("line.separator");
 ```
-A StringBuilder instance (stringBuilder)
+A _**StringBuilder**_ instance (**stringBuilder**) is used to add (append) a _**String**_ read by some sort of _**Reader**_ to an existing _**String**_, while not deleting it's previous contents. It's a way of concetanating different _**Strings**_.
 
 Then, to create a connection to and read the while, a try-with-resources statement is used (basically a try statement which declares one or more resources inside parentheses). It ensures that each object specified as resource is closed at the end of the statement by itself, regardless of whether the try statement completes normally or abruptly:
 ```java
