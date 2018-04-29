@@ -101,15 +101,7 @@ the **matrices used for modeling, viewing, and projective transformations**.
 
 Within a shader, uniform variables are read only - their value can't be changed by a shader. Any shader (vertex, fragment, etc) can have uniform variables defined. They always act as input to the shader.
 
-**START HERE ONCE THE GLSL INTRODUCTION IS COMPLETED!**
-
-A number of parameters can be set up that will affect the linking proces. These include:
-  - [vertex shader input attribute locations](https://www.khronos.org/opengl/wiki/Vertex_Shader#Inputs)
-  - [fragment shader output colour numbers](https://www.khronos.org/opengl/wiki/Fragment_Shader#Output_buffers)
-  - [transform feedback output capturing](https://www.khronos.org/opengl/wiki/Transform_Feedback#Shader_setup)
-  - [program separation](https://www.khronos.org/opengl/wiki/Shader_Compilation#Separate_programs)
-
-These values can't be changed after linking; if you don't set them before linking, you can't set them at all.
+https://ahbejarano.gitbook.io/lwjglgamedev/transformations
 
 # Shader objects
 ## Vertex shader
