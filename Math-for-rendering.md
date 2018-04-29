@@ -11,7 +11,7 @@ Matrices are just arrays witg predefined number of rows and columns. In computer
 
 ![mtvtmul](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/MatrixXVect.gif)
 
-Note that matrices have to be in **column-major** order for OpenGL to function correctly. The following picture depicts row-major matrix format (above) and a column-major format (below):
+Note that matrices have to be in **column-major** order for OpenGL to function correctly. Matrix - vector mulutplication works by multiplying each row of a matrix by the column of a vector. The following picture depicts row-major matrix format (above) and a column-major format (below):
 
 ![colrow](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Row_and_column_major_order.svg/340px-Row_and_column_major_order.svg.png)
 
