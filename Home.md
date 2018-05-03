@@ -30,3 +30,5 @@ These are just some of my favourite pictures in low-poly style. The end result o
 
 ![Cemetery](https://pre00.deviantart.net/06d9/th/pre/f/2014/246/8/2/cemetery_by_prusakov-d7xs3e1.jpg)
 
+![Pirate shipwreck](https://d2ujflorbtfzji.cloudfront.net/package-screenshot/81d5b0e8-6876-470f-a232-bbb50580a339_scaled.jpg)
+
