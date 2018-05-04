@@ -17,3 +17,13 @@ Todo
 **Tuna**
 
 **Red stripe rockfish**
+
+**Cod**
+
+**Herring**
+
+**Haddock**
+
+## Types of shellfish
+Lobster
+
