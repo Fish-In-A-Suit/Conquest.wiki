@@ -1,4 +1,4 @@
-# Spawning of fish specirs
+# Spawning of fish species
 Todo
 
 # Types of fish
