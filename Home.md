@@ -34,3 +34,5 @@ These are just some of my favourite pictures in low-poly style. The end result o
 
 ![despair horse](https://cdna.artstation.com/p/assets/images/images/007/249/554/large/fabian-orrego-captura4.jpg?1504765697)
 
+![weapons](https://cdna.artstation.com/p/assets/images/images/008/312/348/large/fabian-orrego-war04.jpg?1511934221)
+
