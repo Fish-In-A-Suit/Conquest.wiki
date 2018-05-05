@@ -4,6 +4,7 @@ Include the following stuff:
   - whaling
   - merchanting
   - looting (treasures, npc ships/settlements)
+  - climbing trees --> take a look at AC black flag
 
 Pay attention to:
   - properly setting up controls for the implemented gameplay elements
