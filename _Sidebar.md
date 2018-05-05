@@ -14,6 +14,7 @@
 ## Math related
   - [Math for rendering](https://github.com/Fish-In-A-Suit/Conquest/wiki/Math-for-rendering)
 ## Game related
+  - [Gameplay mindstorming](https://github.com/Fish-In-A-Suit/Conquest/wiki/Gameplay-mindstorming)
   - [General information](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-game-general-info)
   - [Kingdoms](https://github.com/Fish-In-A-Suit/Conquest/wiki/Kingdoms)
 
