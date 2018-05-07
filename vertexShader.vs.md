@@ -1,3 +1,25 @@
+new code:
+```java
+#version 330
+
+layout (location = 0) in vec3 inVertexPosition;
+layout (location = 1) in vec3 inVertexColour;
+
+out vec3 outVertexColour;
+
+uniform mat4 translationMatrix;
+uniform mat4 projectionMatrix;
+
+void main()
+{
+	gl_Position = vec4(inVertexPosition, 1.0) * translationMatrix * projectionMatrix;
+
+    outVertexColour = inVertexColour;
+}
+```
+
+
+
 Specified version of GLSL to be used is 3.3.
 
 The input locations to the vertex shader are specified via the **layout** keyword:
