@@ -62,7 +62,9 @@ This is how a float array representing a matrix is creates. Matrix elements are 
 public class Matrix4f {
     private float matArray = {
         m00, m01, m02, m03,
-        m10, m11, m12, m13
+        m10, m11, m12, m13,
+        m20, m21, m22, m23,
+        m30, m31, m32, m33
     }
 }
 ```
@@ -71,5 +73,14 @@ Say, for example, that you want to implement a translation matrix. A translation
 
 ![translation matrix](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/translationMatrix.png)
 
-X, Y and Z represent the values for which we want to translate something (vector/whole model) in the x, y and z axis respectively. For row-major ordering, the implementation would be ...
+X, Y and Z represent the values for which we want to translate something (vector/whole model) in the x, y and z axis respectively. For row-major-ordering, you would set the diagonal of the matrix to 1 (m00, m11, m22, m33), and the upper-left three elements to x, y and z: (m03 = x, m13 = y, m23 = z). All other elements are to be set to 0. If we take a look at the elements in the array mat for row-major-order translation matrix: `{1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z, 0, 0, 0, 1}`. The translations in the x, y and z axis must be set to 4th (index 3), 8th (index 7) and 12th (index 11) elements in the array.
+
+Now, comes the confusion. Many sources of the internet show the above image and say it is the column-major matrix for translation. This had me confused as well. When starting out with matrix math, I would just compare my float array representing the matrix and then copy the corresponding values from the image say of a translation directly into my **mat** array. This led me to implememt the column-major-order matrix the same as the above. However, you need to pay attention to the ordering (look above). All OpenGL cares about is actually just at which index of an array representing a matrix is a specific matrix element. In the case of a translation matrix, the x, y and z translations need to be stored at the 12th, 13th and 14th index:
+```
+1 0 0 0
+0 1 0 0
+0 0 1 0
+X Y Z 1
+```
+So, to implememt a column-order translation matrix, you must set m30 = x, m31 = y and m32 = z.
 
