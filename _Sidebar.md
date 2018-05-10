@@ -31,6 +31,8 @@
     - [fragmentShader](https://github.com/Fish-In-A-Suit/Conquest/wiki/fragmentShader.fs)
   - package: models
     - [GameEntity](https://github.com/Fish-In-A-Suit/Conquest/wiki/GameEntity)
+  - package: math
+    - [Matrix4f](https://github.com/Fish-In-A-Suit/Conquest/wiki/Matrix4f)
   - package: utils
     - [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
     - [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
