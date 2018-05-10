@@ -12,7 +12,7 @@ This class uses the functionality of underlying math classes (Matrix4f, Vector3f
 
 ## Constructors
   - default
-    - translationMatrix = new Mateix4f()
+    - translationMatrix = new Matrix4f()
     - projectionMatrix = new Matrix4f()
 
 ## Public methods
