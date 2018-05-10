@@ -24,7 +24,6 @@
     - [Game](https://github.com/Fish-In-A-Suit/Conquest/wiki/Game)
   - package: renderEngine
     - [Window](https://github.com/Fish-In-A-Suit/Conquest/wiki/Window-class)
-    - [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh)
     - [Renderer](https://github.com/Fish-In-A-Suit/Conquest/wiki/Renderer-class)
   - package: shaders
     - [ShaderProgram](https://github.com/Fish-In-A-Suit/Conquest/wiki/ShaderProgram)
@@ -32,6 +31,7 @@
     - [fragmentShader](https://github.com/Fish-In-A-Suit/Conquest/wiki/fragmentShader.fs)
   - package: models
     - [GameEntity](https://github.com/Fish-In-A-Suit/Conquest/wiki/GameEntity)
+    - [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh)
   - package: math
     - [Transformations](https://github.com/Fish-In-A-Suit/Conquest/wiki/Transformations)
     - [Matrix4f](https://github.com/Fish-In-A-Suit/Conquest/wiki/Matrix4f)
