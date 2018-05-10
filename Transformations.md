@@ -21,6 +21,8 @@ This class uses the functionality of underlying math classes (Matrix4f, Vector3f
   - Matrix4f getProjectionMatrix(float fovy, int width, int height, float zNear, float zFar)
 
 # Explanation
+This class currently holds two fields: Matrix4f **translationMatrix** and Matrix4f **projectionMatrix** which are used to create translation and perspective projection matrices respectively.
+
 **getTranslationMatrix(float x, float y, float z)** creates a translation matrix out of x, y and z parameters, stores them inside **translationMatrix** and returns it.
 
 **getTranslationMatrix(Vector3f vec)** calls **translate(Vector3f vec)** of _**Matrix4f**_ class on **translationMatrix**. It returns the modified **translationMatrix**.
