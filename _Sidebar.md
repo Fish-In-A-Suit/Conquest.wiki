@@ -32,7 +32,10 @@
   - package: models
     - [GameEntity](https://github.com/Fish-In-A-Suit/Conquest/wiki/GameEntity)
   - package: math
+    - [Transformations](https://github.com/Fish-In-A-Suit/Conquest/wiki/Transformations)
     - [Matrix4f](https://github.com/Fish-In-A-Suit/Conquest/wiki/Matrix4f)
+    - [Vector3f](https://github.com/Fish-In-A-Suit/Conquest/wiki/Vector3f)
+    - [Vector4f](https://github.com/Fish-In-A-Suit/Conquest/wiki/Vector4f)
   - package: utils
     - [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
     - [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
