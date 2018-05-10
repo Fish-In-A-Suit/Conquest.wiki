@@ -21,6 +21,7 @@
 ## Game-engine related
   - package: main
     - [Main](https://github.com/Fish-In-A-Suit/Conquest/wiki/Main-class)
+    - [Game](https://github.com/Fish-In-A-Suit/Conquest/wiki/Game)
   - package: renderEngine
     - [Window](https://github.com/Fish-In-A-Suit/Conquest/wiki/Window-class)
     - [Mesh](https://github.com/Fish-In-A-Suit/Conquest/wiki/Mesh)
