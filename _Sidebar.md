@@ -29,7 +29,8 @@
     - [ShaderProgram](https://github.com/Fish-In-A-Suit/Conquest/wiki/ShaderProgram)
     - [vertexShader](https://github.com/Fish-In-A-Suit/Conquest/wiki/vertexShader.vs)
     - [fragmentShader](https://github.com/Fish-In-A-Suit/Conquest/wiki/fragmentShader.fs)
-  - package: input
+  - package: models
+    - [GameEntity](https://github.com/Fish-In-A-Suit/Conquest/wiki/GameEntity)
   - package: utils
     - [BufferUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/BufferUtilities)
     - [FileUtilities](https://github.com/Fish-In-A-Suit/Conquest/wiki/FileUtilities)
