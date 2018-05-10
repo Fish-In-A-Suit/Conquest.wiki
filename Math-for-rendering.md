@@ -57,5 +57,18 @@ Euler angles are useful for UI stuff, but are slow. If you want to write an effi
 ### How to implement matrices in OpenGL
 A matrix is represented by 16 floating point numbers (floats), therefore you should create an array of 16 float variables. You can implement functional matrix math in one of two ways: either use row-major-order and perform post-vector multiplication (vector × matrix) or use column-major-order and use pre-vector multiplication (matrix × vector). This is a very important concept so keep this in mind, otherwise GLSL's matrix-vector multiplicarion won't work and you'll end up with odd results.
 
+This is how a float array representing a matrix is creates. Matrix elements are represented by letter **m** and the following number to specify the row and column number where that element is. **m01** means matrix element at row 0 and column 1.
+```java
+public class Matrix4f {
+    private float matArray = {
+        m00
+    }
+}
+```
+
 Say, for example, that you want to implement a translation matrix. A translation matrix looks like this:
+
+![translation matrix](http://www.opengl-tutorial.org/assets/images/tuto-3-matrix/translationMatrix.png)
+
+X, Y and Z represent the values for which we want to translate something (vector/whole model) in the x, y and z axis respectively. For row-major ordering, the implementation would be ...
 
