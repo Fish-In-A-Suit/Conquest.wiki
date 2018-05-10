@@ -23,5 +23,7 @@ This class uses the functionality of underlying math classes (Matrix4f, Vector3f
 # Explanation
 **getTranslationMatrix(float x, float y, float z)** creates a translation matrix out of x, y and z parameters, stores them inside **translationMatrix** and returns it.
 
-**getTranslationMatrix(Vecotr3f vec) calls **translate(Vector3f vec)** of _**Matrix4f**_ class on **translationMatrix**. It returns the modified **translationMatrix**.
+**getTranslationMatrix(Vector3f vec)** calls **translate(Vector3f vec)** of _**Matrix4f**_ class on **translationMatrix**. It returns the modified **translationMatrix**.
+
+**getProjectionMatrix(float fovy, int width, int height, float zNear, float zFar)** first calculates the aspect ratio using **width** and **height** parameters which refer to the width and height of the window. Then, it modifies the **projectionMatrix** variable to be a persoective projection matrix using the ... continue here
 
