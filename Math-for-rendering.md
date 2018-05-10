@@ -61,7 +61,8 @@ This is how a float array representing a matrix is creates. Matrix elements are 
 ```java
 public class Matrix4f {
     private float matArray = {
-        m00
+        m00, m01, m02, m03,
+        m10, m11, m12, m13
     }
 }
 ```
