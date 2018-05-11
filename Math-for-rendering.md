@@ -65,7 +65,7 @@ When do Euler angles fail?
 
 Here are the images for using Euler angles to construct a rotation matrix:
   - rotation around the x axis:
-![xrot](https://imgur.com/a/zk8Atq2)
+![xrot](https://i.imgur.com/9173owh.png)
 
 **Using quaternions:**
 A quaternion is a set of 4 numbers, [x y z w], which represents rotations the following way:
