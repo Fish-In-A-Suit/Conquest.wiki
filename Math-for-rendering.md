@@ -115,4 +115,5 @@ So, to implememt a column-order translation matrix, you must set m30 = x, m31 = 
 
 ## References
   - http://www.julapy.com/blog/2008/12/22/quaternion-rotation/
+  - https://introcs.cs.princeton.edu/java/32class/Quaternion.java.html
 
