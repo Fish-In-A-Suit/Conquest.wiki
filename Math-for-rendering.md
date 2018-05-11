@@ -63,6 +63,10 @@ When do Euler angles fail?
   - Gimbal Lock - an occurence when the roation axis is "lost", therefore blocking rotations --> model is flipped upside down
   - different angles make the same rotation (-180 and 180 for instance)
 
+Here are the images for using Euler angles to construct a rotation matrix:
+  - rotation around the x axis:
+![rotx](https://plus.google.com/photos/photo/103064339174703370398/6554454658401752994?authkey=CLGap9vYxMiPGA)
+
 **Using quaternions:**
 A quaternion is a set of 4 numbers, [x y z w], which represents rotations the following way:
 ```java
