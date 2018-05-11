@@ -113,3 +113,6 @@ X Y Z 1
 ```
 So, to implememt a column-order translation matrix, you must set m30 = x, m31 = y and m32 = z.
 
+## References
+  - http://www.julapy.com/blog/2008/12/22/quaternion-rotation/
+
