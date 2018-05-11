@@ -67,6 +67,12 @@ Here are the images for using Euler angles to construct a rotation matrix:
   - rotation around the x axis:
 ![xrot](https://i.imgur.com/9173owh.png)
 
+  - rotation around the y axis:
+![roty](https://image.ibb.co/ckRoyy/roty.png)
+
+  - rotation around the z axis:
+![rotz](https://image.ibb.co/bQfRkd/rotz.png)
+
 **Using quaternions:**
 A quaternion is a set of 4 numbers, [x y z w], which represents rotations the following way:
 ```java
