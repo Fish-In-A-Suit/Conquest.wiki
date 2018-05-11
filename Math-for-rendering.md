@@ -52,7 +52,29 @@ Note: identity matrix is just a speacial case of a scaling matrix, where x, y an
 ### The rotation matrix
 [Rotation tutorials](http://www.opengl-tutorial.org/intermediate-tutorials/tutorial-17-quaternions/)
 
-Euler angles are useful for UI stuff, but are slow. If you want to write an efficient fast renderer, you have to implement quaternions.
+**Using Euler angles**
+Euler angles are the easiest way to think of an orientation. You basically store three rotations around the X, Y and Z axes. It’s a very simple concept to grasp. You can use a vec3 to store it: `vec3 eulerAngles(rotx, roty, rotz);`. These 3 rotations are then applied successively, usually in this order: first Y, then Z, then X (but not necessarily). Using a different order yields different results.
+
+One simple use of Euler angles is setting a character’s orientation. Usually game characters do not rotate on X and Z, only on the vertical axis. Therefore, it’s easier to write, understand and maintain “float direction;” than 3 different orientations. Another good use of Euler angles is an FPS camera: you have one angle for the heading (Y) and one for up/down (X).
+
+When do Euler angles fail?
+  - smooth interpolation between 2 orientations
+  - applying several rotations is complicated and unprecise: you have toc ompute the final rotation matrix and guess the Euler angles from this matrix
+  - Gimbal Lock - an occurence when the roation axis is "lost", therefore blocking rotations --> model is flipped upside down
+  - different angles make the same rotation (-180 and 180 for instance)
+
+**Using quaternions:**
+A quaternion is a set of 4 numbers, [x y z w], which represents rotations the following way:
+```java
+// RotationAngle is in radians
+x = RotationAxis.x * sin(RotationAngle / 2)
+y = RotationAxis.y * sin(RotationAngle / 2)
+z = RotationAxis.z * sin(RotationAngle / 2)
+w = cos(RotationAngle / 2)
+```
+
+
+
 
 ### How to implement matrices in OpenGL
 A matrix is represented by 16 floating point numbers (floats), therefore you should create an array of 16 float variables. You can implement functional matrix math in one of two ways: either use row-major-order and perform post-vector multiplication (vector × matrix) or use column-major-order and use pre-vector multiplication (matrix × vector). This is a very important concept so keep this in mind, otherwise GLSL's matrix-vector multiplicarion won't work and you'll end up with odd results.
