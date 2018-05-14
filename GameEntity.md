@@ -65,4 +65,4 @@ else if (window.keys[GLFW_KEY_X]) {
 	entities[0].increaseRotation(0.08f, 0.08f, 0.08f);
 }
 ```
-
+The **getMesh()** method is used to get a reference to the mesh instance of the specified GameEntity instance. This method is used inside Renderer.render() to get a reference to the Mesh instance of the GameEntity instance and call it's render method: `entity.getMesh().render();`
