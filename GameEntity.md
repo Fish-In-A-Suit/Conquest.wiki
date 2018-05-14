@@ -50,3 +50,5 @@ public void updateLogic(Window window) {
 	    entities[0].increaseRotation(0.2f, 0f, 0f);
 }
 ```
+
+The **getRotation()** method returns Vector3f rotation, which is used by
