@@ -27,4 +27,6 @@ This class represents a renderable model (mesh) along with it's rotation, positi
   - Mesh getMesh()
 
 # Explanation
-The constructor GameEntity(float[] vPositions, int[] indices, float[] colours) first creates a new Mesh instance out of the given data (which is then stored inside the vao). Then, it sets the default position, rotation and scale. Default position is considered to be (0, 0, 0), scale = 1 and rotation (0, 0, 0).
+The constructor **GameEntity(float[] vPositions, int[] indices, float[] colours)** first creates a new Mesh instance out of the given data (which is then stored inside the vao). Then, it sets the default position, rotation and scale. Default position is considered to be (0, 0, 0), scale = 1 and rotation (0, 0, 0).
+
+**getPosition()** returns Vector3f position of the GameEntity instance.
