@@ -51,4 +51,7 @@ public void updateLogic(Window window) {
 }
 ```
 
-The **getRotation()** method returns Vector3f rotation, which is used by
+The **getRotation()** method returns Vector3f rotation, which is used by Renderer.render() to construct a rotation matrix and later send it to the vertex shader: `Matrix4f rotationMat = transformation.getRotationMatrix(entity.getRotation().x, entity.getRotation().y, entity.getRotation().z)`.
+
+The **increaseRotation()** method is used to add to the current value of **rotation** denoted as Vector3f when key X, Y and Z is pressed:
+
