@@ -142,11 +142,24 @@ public void bind() {
     glUseProgram(programID);
 }
 ```
-Then, the projection matrix is created out of FOVY, width of the windos, height of the window, zFar and zNear values:
+Then, the projection matrix is created out of FOVY, width of the window, height of the window, zFar and zNear values:
 ```java
 Matrix4f projectionMatrix = transformation.getProjectionMatrix(FOVY, window.getWidth(), window.getHeight(), zNear, zFar);
 ```
 Then, **projectionMatrix** is sent to the vertex uniform projection matrix using the setUniform method for type ShaderProgram: `shaderProgram.setUniformMatrix("projectionMatrix", projectionMatrix); `
+
+Why is the perspective projection matrix updated each rendering call you say? a) because window dimensions change if it is resized and b) because one might want to switch between different perspectives ie. third person and first person.
+
+Then, every GameEntity instance in the **entities** array is rendered. This is achieved through the for loop. First, the transation and rotation matrices are set based on the entities **position** and **rotation** and are sent to the vertex shader. Then, the entity is rendered:
+```
+for(GameEntity entity : entities) {
+	Matrix4f translationMat = transformation.getTranslationMatrix(entity.getPosition());
+	shaderProgram.setUniformMatrix("translationMatrix", translationMat);
+	Matrix4f rotationMat = transformation.getRotationMatrix(entity.getRotation().x, entity.getRotation().y, entity.getRotation().z);
+	shaderProgram.setUniformMatrix("rotationMatrix", rotationMat);
+	entity.getMesh().render();
+}
+```
 
 Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter to this method), is bound to the context (enabled) by `glBindVertexArray`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`.
 ```java
