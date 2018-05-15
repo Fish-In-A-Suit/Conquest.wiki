@@ -108,7 +108,14 @@ So, in the end we end up with a shader program (programID) with attached vertex 
 
 Then, the `link()` method of the **shaderProgram** instance is called: `shaderProgram.link()`. The attached vertex shader (**GL_VERTEX_SHADER**) and fragment shader (**GL_FRAGMENT_SHADER**) are used to create an executable that will run on the programmable vertex/fragment processor (this is performed by `glLinkProgram(programID)` method inside the _**ShaderProgram**_ class). Then, the executables contained in programID, which had been created by `glLinkProgram(programID)` are checked whether they can execute given the current OpenGL state by `glValidateProgram(programID)`.
 
-After that, uniform locarions are defined ("pathways from Java code to the shader uniform variables arecreated"). This is achieved by the method void **defineUniformLocations()**. It calls the create
+After that, uniform locarions are defined ("pathways from Java code to the shader uniform variables arecreated"). This is achieved by the method void **defineUniformLocations()**. It calls the createUniform(String uniform) method of type ShaderProgram for each uniform variable to be used:
+```java
+private void defineUniformLocations() {
+    shaderProgram.createUniform("translationMatrix");
+    shaderProgram.createUniform("rotationMatrix");
+    shaderProgram.createUniform("projectionMatrix");
+}
+```
 
 
 ### void clear()
