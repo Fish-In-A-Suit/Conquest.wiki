@@ -2,12 +2,24 @@
 
 # Class layout
 ## Imports 
-  - static org.lwjgl.opengl.GL20.*;
+  - import static org.lwjgl.opengl.GL20.*;
+  - import static org.lwjgl.opengl.GL11.*;
+  - import static org.lwjgl.opengl.GL15.*;
+  - import static org.lwjgl.opengl.GL30.*;
+  - import static org.lwjgl.opengl.GL40.*;
+
+  - import java.nio.FloatBuffer;
+  - import java.util.HashMap;
+  - import java.util.Map;
+
+  - import math.Matrix4f;
+  - import utils.BufferUtilities;
 
 ## Private instance fields
   - final int programID
   - vertexShaderID
   - fragmentShaderID
+  - final Map<String, Integer> uniforms
 
 ## Public instance fields
 /
@@ -194,3 +206,29 @@ public void cleanup() {
 	}
 }	
 ```
+
+### createUnifrom(String unfiromName)
+This method creates a new uniform location for a desired uniform variable the path (name) of which is specified as a parameter to this method. Note that the **uniformName** must exactly match with the name of the corresponding uniform variable specified in the shader.
+```java
+public void createUniform(String uniformName) throws Exception {
+	int uniformLocation = glGetUniformLocation(programID, uniformName);
+		
+	if (uniformLocation < 0) {
+		throw new Exception("[ShaderProgram.createUniform]: Couldn't find uniform: " + uniformName);
+	}
+	uniforms.put(uniformName, uniformLocation);
+}
+```
+**uniformLocation** holds an integer which represents the location of a specific uniform variable withing the program object. It is assigned the value using **void glGetUniformLocation(int program, String name)** method, where
+  - **program** represents an active program object
+  - **name** represents a null-terminated String with no spaces in between
+
+Then the success of the above operation is checked. If OpenGL can't find a match (uniform variable) to the String specified as **name**, it returns -1.
+
+Then, if the operation was successful, the name of the uniform variable along with the corresponding integer (which represents its location) are stored inside the **uniforms** Map.
+
+### void setUniformMatrix(String uniformName, Matrix4f inMatrix) {
+        FloatBuffer matrixBuffer = BufferUtilities.storeDataInFloatBuffer(inMatrix.mat4fToArray());
+	glUniformMatrix4fv(uniforms.get(uniformName), false, matrixBuffer);
+}
+The matrix is first stored inside a FloatBuffer and then "pushed" to the CONTINUE HERE
