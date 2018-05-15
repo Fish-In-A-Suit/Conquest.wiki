@@ -142,6 +142,11 @@ public void bind() {
     glUseProgram(programID);
 }
 ```
+Then, the projection matrix is created out of FOVY, width of the windos, height of the window, zFar and zNear values:
+```java
+Matrix4f projectionMatrix = transformation.getProjectionMatrix(FOVY, window.getWidth(), window.getHeight(), zNear, zFar);
+```
+Then, **projectionMatrix** is sent to the vertex uniform projection matrix using the setUniform method for type ShaderProgram: `shaderProgram.setUniformMatrix("projectionMatrix", projectionMatrix); `
 
 Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter to this method), is bound to the context (enabled) by `glBindVertexArray`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`.
 ```java
