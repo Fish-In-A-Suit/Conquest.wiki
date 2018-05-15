@@ -15,6 +15,11 @@
 
 ## Private instance fields
   - ShaderProgram shaderProgram;
+  - Transformations transformation
+  - double angleOfView
+  - float FOVY
+  - float zNear
+  - float zFar
 
 ## Public instance fields
 /
@@ -34,6 +39,9 @@
 
 # Explanation
 The Renderer class provides the functionality to draw onto the window.
+
+### public Renderer()
+This constructor initializes the transformation field by creating a new instance of _**Transformations**_.
 
 ### void init()
 This method is responsible for setting up the shaders. As the rest of the rendering process is determined upon successfully created shaders, it should be called prior to the main game loop (more specifically, it is called from the `init()` method of the window.
@@ -99,6 +107,8 @@ The same is repeated to create a fragment shader, using the fragmentShader.fs fi
 So, in the end we end up with a shader program (programID) with attached vertex and fragment shader.
 
 Then, the `link()` method of the **shaderProgram** instance is called: `shaderProgram.link()`. The attached vertex shader (**GL_VERTEX_SHADER**) and fragment shader (**GL_FRAGMENT_SHADER**) are used to create an executable that will run on the programmable vertex/fragment processor (this is performed by `glLinkProgram(programID)` method inside the _**ShaderProgram**_ class). Then, the executables contained in programID, which had been created by `glLinkProgram(programID)` are checked whether they can execute given the current OpenGL state by `glValidateProgram(programID)`.
+
+After that, uniform locarions are defined ("pathways from Java code to the shader uniform variables arecreated").
 
 ### void clear()
 This method clears the background colour of the window. It is called from the start of the render
