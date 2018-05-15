@@ -161,13 +161,13 @@ for(GameEntity entity : entities) {
 }
 ```
 
-When the render method is called (`entity.getMesh().render()`), the vao of the instance of type _**Mesh**_ is bound to the context (enabled) by `glBindVertexArray`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`.
+When the render method is called (`entity.getMesh().render()`), the vao of the instance of type _**Mesh**_ is bound to the context (enabled) by `glBindVertexArray`: `glBindVertexArray(getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`.
 ```java
-glBindVertexArray(mesh.getVaoID());
+glBindVertexArray(getVaoID());
 glEnableVertexAttribArray(0);
 glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());
 ```
-With all of the components for rendering in place, a call is made to **glDrawElements** method to draw the image to the back-screen buffer: `glDrawElements(GL_TRIANGLES, mesh.getVertexCount(), GL_UNSIGNED_INT, 0);`. When **glDrawElements** is called, it uses "`mesh.getVertexCount()`" (which equals the length of the indices array) sequential elements from an enabled array object, starting at 0 (the last parameter - 0 means the first element in the array) to construct a sequence of geometric primitives specified by the first parameter. **If more than one array is enabled, each of them is used.**
+With all of the components for rendering in place, a call is made to **glDrawElements** method to draw the image to the back-screen buffer: `glDrawElements(GL_TRIANGLES, getVertexCount(), GL_UNSIGNED_INT, 0);`. When **glDrawElements** is called, it uses "`getVertexCount()`" (which equals the length of the indices array) sequential elements from an enabled array object, starting at 0 (the last parameter - 0 means the first element in the array) to construct a sequence of geometric primitives specified by the first parameter. **If more than one array is enabled, each of them is used.**
 ```java
 `glDrawElements(GL_TRIANGLES, mesh.getVertexCount(), GL_UNSIGNED_INT, 0);`
 ```
