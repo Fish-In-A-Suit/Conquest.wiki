@@ -28,7 +28,7 @@
 ## Public methods
   - void init()
   - void clear()
-  - void render(Window window, Mesh mesh)
+  - void render(Window window, GameEntity[] entities)
   - void cleanup()
   - void runAssertions()
 
@@ -107,8 +107,8 @@ This method clears the background colour of the window. It is called from the st
 
 `glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)` sets the background color of the window to the values specified in the **GL_COLOR_BUFFER_BIT**. Ignore the **GL_DEPTH_BUFFER_BIT** for now.
 
-### void render(Window window, Mesh mesh)
-This method handles window resize events and draws the specified Mesh instance onto the window. 
+### void render(Window window, GameEntity[] entities)
+This method handles window resize events and draws the specified GameEntity instance onto the window (using it's mesh and position/rotation/scale). 
 
 First, the background colour is cleared: `clear();`.
 
@@ -133,7 +133,7 @@ public void bind() {
 }
 ```
 
-Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter to this method), is bound to the context (enabled) by `glBindVertexArray(mesh.getVaoID());`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`.
+Then, the vao of the instance of type _**Mesh**_ (which is input as a parameter to this method), is bound to the context (enabled) by `glBindVertexArray`: `glBindVertexArray(mesh.getVaoID());`. Then, the `glEnableVertexAttribArray(0);` enables the use of the vertex attribute list of the active vao (which had been defined by `mesh.getVaoID()`). Then, the indices buffer referenced as **indicesVboID** is bound to the ELEMENT_ARRAY_BUFFER target in the context: `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getIndicesVboID());`.
 ```java
 glBindVertexArray(mesh.getVaoID());
 glEnableVertexAttribArray(0);
