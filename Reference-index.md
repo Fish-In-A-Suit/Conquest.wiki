@@ -13,6 +13,7 @@
   - [Ray tracing with OpenGL compute shaders pt II](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.2.-Ray-tracing-with-OpenGL-Compute-Shaders-%28Part-II%29)
   - [Orthographic camera](https://tutorialedge.net/java/lwjgl3/lwjgl-3-orthographic-camera-tutorial/) by TutorialEdge
   - [How to design a rendering engine?](https://www.gamedev.net/forums/topic/476852-engine-design-renderer---scene-manager-interaction/) (forum question)
+  - [Drawing a cube with indexed arrays](http://in2gpu.com/2015/07/09/drawing-cube-with-indices/)
 
 # Input
   - [Input handling with GLFW](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.3-Input-handling-with-GLFW) by Heiko Brumme aka SilverTiger
