@@ -8,12 +8,11 @@
  - renderEngine.Window;
 
 ## Private instance fields
-
-## Public instance fields
-
+  - private Quad quad = new Quad();
+  - private GameEntity[] entities;
+  - private Mesh mesh;
 ## Constructors
-
-## Private methods
+  - GameEntity(float[] vPositions, int[] indices, float[] colours)
 
 ## Public methods
 
