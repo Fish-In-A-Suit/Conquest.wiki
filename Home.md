@@ -7,8 +7,13 @@ All of the explanation about this repository and the game can be found here:
 3. [Code explanation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Code-explanation)
 
 # Specifications
+### Game engine
   - rendering method used: flat shading
   - rendering API: LWJGL (OpenGL)
+### Game
+  - theme: fantasy
+  - genre; MMO
+  - world size: huge
 
 # Gameplay
 todo
