@@ -3,3 +3,4 @@ A textzre is an image which is used to draw the colour of the pixels of a certai
 
 ### Texture coordinates
 Texture is a 2D image, so the coordinates only have two components, x and y. The origin of the texture coordinate space is set in the top left corner of the image and the maximum value for both x and y is 1. Texture coordinates are basically a set of x and y components, where x and y are anywhere between 0 and 1.
+![texcoords](http://www.real3dtutorials.com/images/img00018.png)
