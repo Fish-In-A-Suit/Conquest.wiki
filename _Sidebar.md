@@ -45,6 +45,7 @@
 ## "Other" and "code" theory
   - [How to](https://github.com/Fish-In-A-Suit/Conquest/wiki/How-to)
   - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
+  - [Theory of LWJGL textures](https://github.com/Fish-In-A-Suit/Conquest/wiki/Theory-of-LWJGL-textures)
   - [GLSL](https://github.com/Fish-In-A-Suit/Conquest/wiki/GLSL---OpenGL-Shading-Language)
   - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
   - [Rendering with index buffers](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
