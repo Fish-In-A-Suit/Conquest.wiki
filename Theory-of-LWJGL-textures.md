@@ -104,6 +104,7 @@ glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 ```
 **Texture filtering**: The minification/magnification filters define how the image is handled upon scaling. For "pixel-art" style games, generally GL_NEAREST is suitable as it leads to hard-edge scaling without blurring. Specifying GL_LINEAR will use bilinear scaling for smoother results, which is generally effective for 3D games (e.g. a 1024x1024 rock or grass texture) but not so for a 2D game:
+
 ![texture filtering](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/vAVHc.png)
 
 **Wrap modes:** To render, say a quad with a texture, we need to give OpenGL four vertices --> 2D quad. Each vertex has a number of attributes, including **position** (x, y) and **texture coordinates** (s, t). Texture coordinates are defined in **tangent space**, between 0.0 and 1.0. These (texture coords) tell OpenGL where to sample from the texture data. The following image shows attributes of each vertex of a quad:
@@ -114,6 +115,7 @@ Note: This depends on our coordinate system having an origin in the upper-left (
 Sometimes programmers and modelers use UV and ST interchangeably -- "UV Mapping" is another way to describe how textures are applied to a 3D mesh.
 
 So what happens if we use texture coordinate values less than 0.0, or greater than 1.0? This is where the wrap mode comes into play. We tell OpenGL how to handle values outside of the texture coordinates. The two most common modes are **GL_CLAMP_TO_EDGE**, which simply samples the edge color, and **GL_REPEAT**, which will lead to a repeating pattern. For example, using 2.0 and GL_REPEAT will lead to the image being repeated twice within the width and height we specified. Here is an image to demonstrate the differences between clamping and repeat wrap modes:
+
 ![texture modes](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/lflHc.png)
 
 ### upload the bytebuffer to OpenGL
@@ -121,6 +123,7 @@ So what happens if we use texture coordinate values less than 0.0, or greater th
 
 ### Texture atlases/sprite sheets
 Since we are only binding one texture at a time, this can be costly if we plan to draw many sprites or tiles per frame. Instead, it's almost always a better idea to place all of your tiles and sprites into a single image, so that you are only binding minimal textures per frame:
+
 ![texture atlas](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/0uz31.png)
 
 As you might have noticed from the Texture Wrap section, we can tell OpenGL what part of our texture to render by specifying different texture coordinates:
