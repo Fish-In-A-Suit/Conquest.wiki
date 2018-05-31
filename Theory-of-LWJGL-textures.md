@@ -131,4 +131,10 @@ As you might have noticed from the Texture Wrap section, we can tell OpenGL what
 ![texsheet1](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/nwXUM.png)
 
 
+## Useful references:
+  - http://www.opengl-tutorial.org/beginners-tutorials/tutorial-5-a-textured-cube/
+  - https://ahbejarano.gitbook.io/lwjglgamedev/textures
+  - https://github.com/mattdesl/lwjgl-basics/wiki/textures#filtering
+
+
 
