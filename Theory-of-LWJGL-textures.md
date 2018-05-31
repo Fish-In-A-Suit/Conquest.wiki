@@ -64,7 +64,7 @@ in order to change the parameters of a texture, or in order to send the RGBA byt
   - enable texturing
   - generate a texture hande or unique ID for that texture
   - bind the texture
-  - tell OpenGL how to inpack the specified RGBA bytes
+  - tell OpenGL how to unpack the specified RGBA bytes
   - set up texture parameters
   - upload the ByteBuffer to OpenGL 
 
@@ -112,7 +112,18 @@ Note: This depends on our coordinate system having an origin in the upper-left (
 
 Sometimes programmers and modelers use UV and ST interchangeably -- "UV Mapping" is another way to describe how textures are applied to a 3D mesh.
 
-So what happens if we use texture coordinate values less than 0.0, or greater than 1.0? This is where the wrap mode comes into play. We tell OpenGL how to handle values outside of the texture coordinates. The two most common modes are GL_CLAMP_TO_EDGE, which simply samples the edge color, and GL_REPEAT, which will lead to a repeating pattern. For example, using 2.0 and GL_REPEAT will lead to the image being repeated twice within the width and height we specified. Here is an image to demonstrate the differences between clamping and repeat wrap modes:
+So what happens if we use texture coordinate values less than 0.0, or greater than 1.0? This is where the wrap mode comes into play. We tell OpenGL how to handle values outside of the texture coordinates. The two most common modes are **GL_CLAMP_TO_EDGE**, which simply samples the edge color, and **GL_REPEAT**, which will lead to a repeating pattern. For example, using 2.0 and GL_REPEAT will lead to the image being repeated twice within the width and height we specified. Here is an image to demonstrate the differences between clamping and repeat wrap modes:
 ![texture modes](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/lflHc.png)
+
+### upload the bytebuffer to OpenGL
+//todo!
+
+### Texture atlases/sprite sheets
+Since we are only binding one texture at a time, this can be costly if we plan to draw many sprites or tiles per frame. Instead, it's almost always a better idea to place all of your tiles and sprites into a single image, so that you are only binding minimal textures per frame:
+![texture atlas](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/0uz31.png)
+
+As you might have noticed from the Texture Wrap section, we can tell OpenGL what part of our texture to render by specifying different texture coordinates:
+![texsheet1](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/nwXUM.png)
+
 
 
