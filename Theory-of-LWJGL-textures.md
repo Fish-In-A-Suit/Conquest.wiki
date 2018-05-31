@@ -123,6 +123,7 @@ Since we are only binding one texture at a time, this can be costly if we plan t
 ![texture atlas](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/0uz31.png)
 
 As you might have noticed from the Texture Wrap section, we can tell OpenGL what part of our texture to render by specifying different texture coordinates:
+
 ![texsheet1](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/nwXUM.png)
 
 
