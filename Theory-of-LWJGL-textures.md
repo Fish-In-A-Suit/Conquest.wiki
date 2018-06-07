@@ -21,6 +21,8 @@ As you can see, a single pixel is made up of four bytes. Keep in mind it's just 
 
 Since an array of bytes can get very large, we generally use compression like PNG or JPEG in order to decrease the final file-size and distribute the image for web/email/etc.
 
+**TODO: RESEARCH IMMUTABLE AND MUTABLE TEXTURE STORAGE**
+
 ### Texture coordinates
 Texture is a 2D image, so the coordinates only have two components, x and y. The origin of the texture coordinate space is set in the top left corner of the image and the maximum value for both x and y is 1. Texture coordinates are basically a set of x and y components, where x and y are anywhere between 0 and 1.
 
