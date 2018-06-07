@@ -150,6 +150,7 @@ A texture object can't (properly) be used until the following conditions are met
   - mipmap completeness
   - cubemap completeness
   - image format completeness
+  - sampler object completeness
 
 ### Mipmap completeness
 Todo: https://www.khronos.org/opengl/wiki/Texture
@@ -158,7 +159,12 @@ Todo: https://www.khronos.org/opengl/wiki/Texture
 Todo
 
 ### Image format completness
+Todo
 
+### Sampler object completenesa
+When using a texture with a Sampler Object, the completeness of that texture will be based on the sampler object's sampling parameters.
+
+For example, if a texture object only has the base mipmap, and the mipmap range parameters permit accessing beyond the base level, that texture object will be incomplete if the GL_TEXTURE_MIN_FILTER parameters require access to mipmaps other than the base level. However, if you pair this object with a sampler who's min filter is GL_LINEAR or GL_NEAREST, then that texture image unit will be mipmap complete.
 
 ## Useful references:
   - http://www.opengl-tutorial.org/beginners-tutorials/tutorial-5-a-textured-cube/
