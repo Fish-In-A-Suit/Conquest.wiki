@@ -141,8 +141,15 @@ Texture objects are OpenGL objects and therefore follow the same creation patter
 
 As with any other kind of OpenGL object, it is legal to bind multiple objects to different targets. So you can have a GL_TEXTURE_1D bound while a GL_TEXTURE_2D_ARRAY is bound to the OpenGL context.
 
+//Textures are bound to the OpenGL context via texture units, which are represented as binding points named **GLTEXTURE0** through _GLTEXTUREi_, where i is less than the number of texture units supported by the implementation (system on which the application runs). Once a texture has been bound to the context, it may be accessed using sampler variables of the matching dimension in a shader.//
 
-Textures are bound to the OpenGL context via texture units, which are represented as binding points named **GLTEXTURE0** through _GLTEXTUREi_, where i is less than the number of texture units supported by the implementation (system on which the application runs). Once a texture has been bound to the context, it may be accessed using sampler variables of the matching dimension in a shader.
+## Texture completeness
+A texture object can't (properly) be used until the following conditions are met:
+  - mipmap completeness
+  - cubemap completeness
+  - image format completeness
+
+
 
 
 ## Useful references:
