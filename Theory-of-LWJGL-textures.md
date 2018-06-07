@@ -137,7 +137,7 @@ As you might have noticed from the Texture Wrap section, we can tell OpenGL what
 ![texsheet1](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/nwXUM.png)
 
 ### Rendering the texture
-Textures are bound to the OpenGL context via texture units ...
+Textures are bound to the OpenGL context via texture units, which are represented as binding points named **GLTEXTURE0** through _GLTEXTUREi_, where i is less than the number of texture units supported by the implementation (system on which the application runs).
 
 
 ## Useful references:
