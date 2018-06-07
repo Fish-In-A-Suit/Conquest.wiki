@@ -29,10 +29,14 @@ Texture is a 2D image, so the coordinates only have two components, x and y. The
 ## Creating a texture from an image in OpenGL
 The basic steps of getting an image into a texture are as follows:
   - decode into RGBA bytes (store image data in a bytebuffer)
+<1: create a new texture object>
   - get a new texture ID
   - bind that texture
   - set up any texture parameters
-  - upload the RGBA bytes to the GPU
+</1>
+  - "connect" texture coordinates with vertex coordinates of a model
+  - assofiate a texture sampler for every texture map that you intend to use in the shader
+  - retrieve texel values through the texture sampler from your shader
 
 ### Decoding PNG to RGBA bytes
 //use a third party api to decode an image into a ByteBuffer. The old version, using Matthias Mann's PNGDecoder looked like this:
