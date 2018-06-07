@@ -149,6 +149,13 @@ A texture object can't (properly) be used until the following conditions are met
   - cubemap completeness
   - image format completeness
 
+### Mipmap completeness
+Todo
+
+### Cubemap completeness
+Todo
+
+### Image format completness
 
 
 
