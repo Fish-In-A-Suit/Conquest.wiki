@@ -8,7 +8,7 @@ There are three defining characteristics of a texture:
 
 There are a number of different texture types:
 | texture type | explanation |
-|--------------|-------------|
+| ------------- | ------------- |
 | GL_TEXTURE_1D | images in this texture are all one dimensional (only width, no height and depth) |
 
 ### How are images (textures) stored?
