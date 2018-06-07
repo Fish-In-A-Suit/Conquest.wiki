@@ -152,13 +152,12 @@ A texture object can't (properly) be used until the following conditions are met
   - image format completeness
 
 ### Mipmap completeness
-Todo
+Todo: https://www.khronos.org/opengl/wiki/Texture
 
 ### Cubemap completeness
 Todo
 
 ### Image format completness
-
 
 
 ## Useful references:
