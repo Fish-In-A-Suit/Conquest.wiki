@@ -15,6 +15,9 @@
   - [How to design a rendering engine?](https://www.gamedev.net/forums/topic/476852-engine-design-renderer---scene-manager-interaction/) (forum question)
   - [Drawing a cube with indexed arrays](http://in2gpu.com/2015/07/09/drawing-cube-with-indices/)
 
+## Textures
+  - [Basic texture mapping](http://ogldev.atspace.co.uk/www/tutorial16/tutorial16.html)
+
 # Input
   - [Input handling with GLFW](https://github.com/LWJGL/lwjgl3-wiki/wiki/2.6.3-Input-handling-with-GLFW) by Heiko Brumme aka SilverTiger
   - [Collecting keyboard input](https://tutorialedge.net/java/lwjgl3/lwjgl-3-keyboard-input-handler-tutorial/) by TutorialEdge
