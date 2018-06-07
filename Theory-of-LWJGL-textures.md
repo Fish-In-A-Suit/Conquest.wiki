@@ -37,7 +37,7 @@ The basic steps of getting an image into a texture are as follows:
 
 </1>
   - "connect" texture coordinates with vertex coordinates of a model
-  - assofiate a texture sampler for every texture map that you intend to use in the shader
+  - assofiate a texture sampler for every texture map that you intend to use in the shader (dimensionalities of the texture and the texture sampler must match)
   - retrieve texel values through the texture sampler from your shader
 
 ### Decoding PNG to RGBA bytes
