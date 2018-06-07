@@ -28,10 +28,33 @@ Texture is a 2D image, so the coordinates only have two components, x and y. The
 
 ![texcoords](http://www.real3dtutorials.com/images/img00018.png)
 
-### Texture filtering
+### Texture atlases/sprite sheets
+Since we are only binding one texture at a time, this can be costly if we plan to draw many sprites or tiles per frame. Instead, it's almost always a better idea to place all of your tiles and sprites into a single image, so that you are only binding minimal textures per frame:
+
+![texture atlas](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/0uz31.png)
+
+As you might have noticed from the Texture Wrap section, we can tell OpenGL what part of our texture to render by specifying different texture coordinates:
+
+![texsheet1](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/nwXUM.png)
+
+### Texture mipmaps
+
+## Texture filtering
 Filtering is the process of accessing a particular sample from a texture. There are two cases for filtering: **minification** and **magnification**. Magnification means that the area of the fragment in texture space is smaller than a texel, and minification means that the area of the fragment in texture space is larger than a texel.
 
 The magnification filter is controlled by the **GL_TEXTURE_MAG_FILTER** texture parameter. This value can be **GL_LINEAR** or **GL_NEAREST**. If **GL_NEAREST** is used, then the implementation will select the texel nearest the texture coordinate; this is commonly called "point sampling". If **GL_LINEAR** is used, the implementation will perform a weighted linear blend between the nearest adjacent samples.
+
+When doing minification, you can choose to use mipmapping or not. Using mipmapping means selecting between multiple mipmaps based on the angle and size of the texture relatie to the screen. Whether you use mipampping or not, you can still select between linear blending of the particular layer or nearest. And if you do use mipmapping, you can choose to either select a single mipmap to sample from, or you can sample two adjacent mipmaps and linearly blend the resulting values to get the final result.
+
+**A note on terminology: ** Setting **GL_TEXTURE_MAG_FILTER** and **MIN_FILTERs** to **GL_LINEAR** will create monolinear filtering in a 1D texture (sampling in one axis), billinear filtering in a 2D texture (sampling in two axes), and trillinear for a 3D texture (samping in three axes).
+
+### Anisotropic filtering
+This feature only became core In OpenGL 4.6 it is widely available through the EXT_texture_filter_anisotropic extension.
+
+todo
+
+### LOD range
+todo
 
 ## Creating a texture from an image in OpenGL
 The basic steps of getting an image into a texture are as follows:
@@ -133,15 +156,6 @@ So what happens if we use texture coordinate values less than 0.0, or greater th
 
 ### upload the bytebuffer to OpenGL
 //todo!
-
-### Texture atlases/sprite sheets
-Since we are only binding one texture at a time, this can be costly if we plan to draw many sprites or tiles per frame. Instead, it's almost always a better idea to place all of your tiles and sprites into a single image, so that you are only binding minimal textures per frame:
-
-![texture atlas](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/0uz31.png)
-
-As you might have noticed from the Texture Wrap section, we can tell OpenGL what part of our texture to render by specifying different texture coordinates:
-
-![texsheet1](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/nwXUM.png)
 
 ## Texture objects
 Texture objects are OpenGL objects and therefore follow the same creation pattern (**glGenTextures**, etc). The parameter to **glBindTexture** corresponds with the texture type (GL_TEXTURE_1D, GL_TEXTURE_3D, etc). 
