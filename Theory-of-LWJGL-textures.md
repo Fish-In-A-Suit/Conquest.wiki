@@ -136,7 +136,12 @@ As you might have noticed from the Texture Wrap section, we can tell OpenGL what
 
 ![texsheet1](https://raw.githubusercontent.com/wiki/mattdesl/lwjgl-basics/images/nwXUM.png)
 
-### Rendering the texture
+## Texture objects
+Texture objects are OpenGL objects and therefore follow the same creation pattern (**glGenTextures**, etc). The parameter to **glBindTexture** corresponds with the texture type (GL_TEXTURE_1D, GL_TEXTURE_3D, etc). 
+
+As with any other kind of OpenGL object, it is legal to bind multiple objects to different targets. So you can have a GL_TEXTURE_1D bound while a GL_TEXTURE_2D_ARRAY is bound to the OpenGL context.
+
+
 Textures are bound to the OpenGL context via texture units, which are represented as binding points named **GLTEXTURE0** through _GLTEXTUREi_, where i is less than the number of texture units supported by the implementation (system on which the application runs). Once a texture has been bound to the context, it may be accessed using sampler variables of the matching dimension in a shader.
 
 
