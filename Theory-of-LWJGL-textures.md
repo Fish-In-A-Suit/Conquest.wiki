@@ -10,8 +10,9 @@ There are a number of different texture types:
 
 | texture type | explanation |
 | --- | --- |
-| GL_TEXTURE_1D | images in this texture are all one dimensional (only width, no height and depth) |
-| aaa | aaa |
+| **GL_TEXTURE_1D** | images in this texture are all one dimensional (only width, no height and depth) |
+| **GL_TEXTURE_2D** | images in this texture are all two dimensional (width and height, no depth) |
+| **GL_TEXTURE_3D** | images in this texture are all three dimensions |
 
 ### How are images (textures) stored?
 There are a number of ways an image like a texture can be stored on a computer, most commonly RGBA with 8 bits per channel. RGB refers to red, green and blue channels, A refers to the alpha (transparency) channel. Below are different ways of storing the colour red:
