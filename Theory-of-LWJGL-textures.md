@@ -31,7 +31,7 @@ Texture is a 2D image, so the coordinates only have two components, x and y. The
 ### Texture filtering
 Filtering is the process of accessing a particular sample from a texture. There are two cases for filtering: **minification** and **magnification**. Magnification means that the area of the fragment in texture space is smaller than a texel, and minification means that the area of the fragment in texture space is larger than a texel.
 
-The magnification filter is controlled by the GL_TEXTURE_MAG_FILTER texture parameter. This value can be GL_LINEAR or GL_NEAREST. If GL_NEAREST is used, then the implementation will select the texel nearest the texture coordinate; this is commonly called "point sampling". If GL_LINEAR is used, the implementation will perform a weighted linear blend between the nearest adjacent samples.
+The magnification filter is controlled by the **GL_TEXTURE_MAG_FILTER** texture parameter. This value can be **GL_LINEAR** or **GL_NEAREST**. If **GL_NEAREST** is used, then the implementation will select the texel nearest the texture coordinate; this is commonly called "point sampling". If **GL_LINEAR** is used, the implementation will perform a weighted linear blend between the nearest adjacent samples.
 
 ## Creating a texture from an image in OpenGL
 The basic steps of getting an image into a texture are as follows:
