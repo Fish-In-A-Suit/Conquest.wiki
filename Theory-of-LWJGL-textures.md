@@ -1,5 +1,15 @@
-A texture is an image which is used to draw the colour of the pixels of a certain model. You can think of a texture as a skin that is wrapped around a 3D model. To apply a texture to a model, you have to assign points in the image texture to the vertices of the model. With that information OpenGL is able to calculate the colour to apply to the other pixels based on the texture image. Textures in OpenGL are simply float arrays stored on the GPU, which are further useful for things like shadow mapping and other advanced techniques. The texture doesn't have to be the same size as the model. It can be larger or smaller.
+A texture is an OpenGL object that contains one or more images that all have the same image format (RGBA, BGRA, etc). You can think of a texture as a skin that is wrapped around a 3D model. To apply a texture to a model, you have to assign points in the image texture to the vertices of the model. With that information OpenGL is able to calculate the colour to apply to the other pixels based on the texture image. Textures in OpenGL are simply float arrays stored on the GPU, which are further useful for things like shadow mapping and other advanced techniques. The texture doesn't have to be the same size as the model. It can be larger or smaller.
 ![texture mapping](http://www.real3dtutorials.com/images/img00017.png)
+
+There are three defining characteristics of a texture:
+  - **texture type** (determines the arangement of images within a texture)
+  - **texture size** (defines the size of the images in the texture)
+  - **image format** used for images in the texture
+
+There are a number of different texture types:
+| texture type | explanation |
+|--------------|-------------|
+| GL_TEXTURE_1D | images in this texture are all one dimensional (only width, no height and depth) |
 
 ### How are images (textures) stored?
 There are a number of ways an image like a texture can be stored on a computer, most commonly RGBA with 8 bits per channel. RGB refers to red, green and blue channels, A refers to the alpha (transparency) channel. Below are different ways of storing the colour red:
