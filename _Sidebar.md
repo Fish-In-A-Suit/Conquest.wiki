@@ -44,6 +44,7 @@
 
 ## "Other" and "code" theory
   - [How to](https://github.com/Fish-In-A-Suit/Conquest/wiki/How-to)
+  - [Parsing an OBJ wavefron file](https://github.com/Fish-In-A-Suit/Conquest/wiki/Parsing-an-OBJ-wavefront-file)
   - [Theory of shaders](https://github.com/Fish-In-A-Suit/Conquest/wiki/Shaders)
   - [Theory of LWJGL textures](https://github.com/Fish-In-A-Suit/Conquest/wiki/Theory-of-LWJGL-textures)
   - [GLSL](https://github.com/Fish-In-A-Suit/Conquest/wiki/GLSL---OpenGL-Shading-Language)
