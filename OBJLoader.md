@@ -54,7 +54,7 @@ while((line = br.readLine()) != null) {
         	System.out.println("OBJLoader.loadObjModel]: Normal " + normal + " has been added to normals from " + fileName);
         	break;
 	    }
-      }
+       }
 }
 
 ```
