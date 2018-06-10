@@ -83,3 +83,70 @@ This is a description of **processVertex(String[] vertexData, List<Integer> indi
   - `List<Vector3f>` normals represents the **normals** _**ArrayList**_ and is used to retrieve a **Vector3f**, representing a specific normal vector which is determined by the third String of the polygonal face element  (and that third polygonal face element String is accessed through vertexData)
   - **float[] textureArray** represents the final and ordered array of texture coordinates, into which texture coordinates from **textures** _**ArrayList**_ are stored. These texture coordinates are stored at index specified by the first polygonal face element String (representing a vertex index), so that the vertices and textures are sorted inside their corresponding arrays is the correct order
   - **float[] normalsArray** represents the final and ordered array of vertex normal components, into which normal vector components from **normals** _**ArrayList**_ are stored. These normal vector components are stored at index specified by the first polygonal face element String (representing a vertex index), so that the vertices and normal vectors are sorted inside their corresponding arrays in correct order
+
+For the sake of explanation, the cube.obj file is included:
+```
+# Blender v2.78 (sub 0) OBJ File: 'cube.blend'
+# www.blender.org
+o Cube
+v 1.000000 -1.000000 -1.000000
+v 1.000000 -1.000000 1.000000
+v -1.000000 -1.000000 1.000000
+v -1.000000 -1.000000 -1.000000
+v 1.000000 1.000000 -0.999999
+v 0.999999 1.000000 1.000001
+v -1.000000 1.000000 1.000000
+v -1.000000 1.000000 -1.000000
+vt 0.2766 0.2633
+vt 0.5000 0.4867
+vt 0.2766 0.4867
+vt 0.7234 0.4867
+vt 0.9467 0.2633
+vt 0.9467 0.4867
+vt 0.0533 0.4867
+vt 0.0533 0.2633
+vt 0.2766 0.0400
+vt 0.5000 0.2633
+vt 0.0533 0.7100
+vt 0.7234 0.2633
+vt 0.0533 0.0400
+vt 0.2766 0.7100
+vn 0.0000 -1.0000 0.0000
+vn 0.0000 1.0000 0.0000
+vn 1.0000 -0.0000 0.0000
+vn 0.0000 -0.0000 1.0000
+vn -1.0000 -0.0000 -0.0000
+vn 0.0000 0.0000 -1.0000
+s off
+f 2/1/1 4/2/1 1/3/1
+f 8/4/2 6/5/2 5/6/2
+f 5/7/3 2/1/3 1/3/3
+f 6/8/4 3/9/4 2/1/4
+f 3/10/5 8/4/5 4/2/5
+f 1/3/6 8/11/6 5/7/6
+f 2/1/1 3/10/1 4/2/1
+f 8/4/2 7/12/2 6/5/2
+f 5/7/3 6/8/3 2/1/3
+f 6/8/4 7/13/4 3/9/4
+f 3/10/5 7/12/5 8/4/5
+f 1/3/6 4/14/6 8/11/6
+```
+Now, let's take the `8/4/2` PFE (polygonal face element) as example. It refers to the 8th position vertex from the top (`v -1.000000 1.000000 -1.000000`). This vertex position should be coupled with the 4th texture coordinate set (`vt 0.7234 0.4867`) and the second normal vector (`vn 0.0000 1.0000 0.0000`).
+
+Note: indices in .obj begin with number 1, whereas in Java the array indices begin with 0. Therefore, when specifying indices, we need to substract 1 from the ".obj index" to get the correct "java index".
+
+**//elaborate explanation here**
+The full data for a model is represented using three arrays: the **vertex positions** array, the textures array (**texturesArray**) and the normal vectors array (**normalsArray**). The vertex positions array is already read out of the file and won't need to be rearranged. The texture coordinates and normal vectors have been read out of the file, but aren't yet arranged. Why arrange though? When rendering, glDrawElements uses indices stored in the element array buffer to render the model. If mode GL_TRIANGLES is selected, it pulls three indices at a time. For example, let's say that it uses the 4th, 5th and 6th index to draw the triangle. Now let's focus on the 4th index. This index refers to the 4th vertex in the vertices array (vertex array buffer (vbo) to be precise) and the 4th texture coordinate set in the texture vbo. If the texture coordinates aren't ordered correctly in their array (they have to be ordered with regards to how the vertices are ordered), then the texture buffer object will have wrong texture coordinates at wrong indices and the rendering won't be performed correctly.
+
+When a set of vertex data is sent to **processVertex** method, it first converts the first element of the PFE to an integer and then substracts 1 (to convert it to "java index"). It basically reads the ".obj" index of the vertex position out of PFE and converts it to "java index". Then, it adds this new index to the **indices** _**ArrayList**_:
+```java
+int currentVertexPointer = Integer.parseInt(vertexData[0]) - 1;
+indices.add(currentVertexPointer);
+```
+If we take the above example (`8/4/2`), this piece of code converts "8" to integer (8) and then substracts 1 to get 7 and sends this to the indices array.
+
+Then, it assigns a _**Vector2f**_ representing a texture coordinate set to a variable of type _**Vector2f**_ named **currentTex** (representing the texture coordinate set of the current PFE used), which can be accessed by substracting 1 from the second PFE String and using this value as index to the textures ArrayList:
+```java
+Vector2f currentTex = textures.get(Integer.parseInt(vertexData[1]) - 1);
+```
+If we take the example `8/4/2`: "4" is converted to integer (4) and this is substracted 1 to get 3. This value (3) is the index which tells which texture coordinate set from the **textures** _**ArrayList**_ belongs to the 8th vertex position. The _**Vector2f**_ at index 3 of the **_ArrayList_** **textures** is assigned to **currentTex** variable. 
