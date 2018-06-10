@@ -150,3 +150,11 @@ Then, it assigns a _**Vector2f**_ representing a texture coordinate set to a var
 Vector2f currentTex = textures.get(Integer.parseInt(vertexData[1]) - 1);
 ```
 If we take the example `8/4/2`: "4" is converted to integer (4) and this is substracted 1 to get 3. This value (3) is the index which tells which texture coordinate set from the **textures** _**ArrayList**_ belongs to the 8th vertex position. The _**Vector2f**_ at index 3 of the **_ArrayList_** **textures** is assigned to **currentTex** variable. 
+
+Then, the first texture coordinate is added to the index in the textureArray that is twice the index of a position vector index (aka the first index in the PFE), because each vertex has two associated texture coordinates. The second texture coordinate is twice the index of the position vector index + 1. For our example 8/4/2, the position vector index is 7, the first texture coordinate index is 7*2 = 14, the second texture coordinate index is 7*2+1 = 13:
+```java
+textureArray[currentVertexPointer*2] = currentTex.x;
+textureArray[currentVertexPointer*2 + 1] = 1 - currentTex.y;
+```
+
+todo the above explanation similarly for vertex normals
