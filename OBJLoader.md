@@ -69,4 +69,11 @@ while((line = br.readLine()) != null) {
 Now that vertex coordinates (positions), texture coordinates and normal vectors for each vertex are extracted from the file:
   - The number of vertices comprising the model can be determined: `int numVertices = vertices.size();`. Note that the **vertices** _**ArrayList**_ stores vertices represented as Vector3f models. If it stored individual components of each vertex, then the size of the vertices array would have to be divided by three, as each vertex is represented by three float components.
   - The size of the textures array can be determined: `texturesArray = new float[numVertices*2];`. Note that the range of _**texturesArray**_ has to be twice as big as the number of vertices, since each vertex has two associated vertex coordinates.
-  - The size of the normals array can be determined: `normalsArray = new float[numVertices*3];`. Note that the range of normalsArray has to be three times as big as the number of vertices, since each vertex has three associated normal vectors.
+
+Then, another while loop is introduced, the task of which is to read and process the lines starting with `f`: `while((line = br.readLine()) != null && line.startsWith("f"))`. This is the process which is repeated for each iteration.
+  - Split the line into an array of Strings where there are spacebar characters: `String[] splitLine = line.split(" ");`
+  - Split each of the polygonal face elements (i.e `8/4/2`) based on the slash characters to extract three additional Strings: `String[] v1 = splitLine[1].split("/");`, `String[] v2 = splitLine[2].split("/");`, `String[] v3 = splitLine[3].split("/");`. Each of this polygonal face elements describes the **vertex which is to be used**, **the corresponding texture coordinate** and the **corresponding normal**. For example 8/4/2 means: use the 8th vertex, accompany it by the 4th (and 5th) texture coordinate and 2nd normal vector.
+  - Process each individual polygonal face element using `processVertex(String[] vertexData, List<Integer> indices, List<Vector2f> textures, List<Vector3f> normals, float[] textureArray, float[] normalsArray)`.
+  - Read another line
+
+This is a description of **processVertex(String[] vertexData, List<Integer> indices, List<Vector2f> textures, List<Vector3f> normals, float[] textureArray, float[] normalsArray)** method.
