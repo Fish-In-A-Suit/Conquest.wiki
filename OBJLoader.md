@@ -76,6 +76,8 @@ Then, another while loop is introduced, the task of which is to read and process
   - Process each individual polygonal face element using `processVertex(String[] vertexData, List<Integer> indices, List<Vector2f> textures, List<Vector3f> normals, float[] textureArray, float[] normalsArray)`.
   - Read another line
 
+---
+
 This is a description of **processVertex(String[] vertexData, List<Integer> indices, List<Vector2f> textures, List<Vector3f> normals, float[] textureArray, float[] normalsArray)** method.
   - **String[] vertexData** refers to the polygonal face element data which is extracted from a line beginning with an `f`. This is a line in a .obj file starting with `f`: `f 8/4/2 6/5/2 5/6/2 `. vertexData refers to either `8/4/2`, `6/5/2` or `5/6/2`.
   - `List<Integer> indices` refers to **indices** _**ArrayList**_, which will be used to store the position vertex indices (which tells OpenGL how vertices with corresponding texture coordinates should be bound together)
@@ -151,10 +153,37 @@ Vector2f currentTex = textures.get(Integer.parseInt(vertexData[1]) - 1);
 ```
 If we take the example `8/4/2`: "4" is converted to integer (4) and this is substracted 1 to get 3. This value (3) is the index which tells which texture coordinate set from the **textures** _**ArrayList**_ belongs to the 8th vertex position. The _**Vector2f**_ at index 3 of the **_ArrayList_** **textures** is assigned to **currentTex** variable. 
 
-Then, the first texture coordinate is added to the index in the textureArray that is twice the index of a position vector index (aka the first index in the PFE), because each vertex has two associated texture coordinates. The second texture coordinate is twice the index of the position vector index + 1. For our example 8/4/2, the position vector index is 7, the first texture coordinate index is 7*2 = 14, the second texture coordinate index is 7*2+1 = 13:
+Then, the first texture coordinate is added to the index in the textureArray that is twice the index of a position vector index (aka the first index in the PFE), because each vertex has two associated texture coordinates. The second texture coordinate is twice the index of the position vector index + 1. For our example 8/4/2, the position vector index is 7, the first texture coordinate index is `7*2 = 14`, the second texture coordinate index is `7*2+1 = 13`:
 ```java
 textureArray[currentVertexPointer*2] = currentTex.x;
 textureArray[currentVertexPointer*2 + 1] = 1 - currentTex.y;
 ```
 
 todo the above explanation similarly for vertex normals
+
+---
+
+Then, after the end of the line is reached, the while loop which is responsible for reading PFEs is terminated and the reader is closed, any exceptions are dealt with in the catch clause.
+
+After that, the vertex positions array is constructed (**vertexPosArray**), which is three times the size of **vertices** _**ArrayList**_, since the _**Mesh**_ constructor requires vertex coordinates be passed as floats rather than Vector3f's (and each Vector3f inside vertices ArrayList represents three floats): `vertexPosArray = new float[vertices.size()*3];`
+
+Then, **indicesArray** is constructed based on the size of the **indices** _**ArrayList**_: `indicesArray = new int[indices.size()];`
+
+After that, the **vertexPosArray** is populated with data from **vertices** _**ArrayList**_:
+```java
+        int i = 0;
+        for(Vector3f vertex : vertices) {
+        	vertexPosArray[i++] = vertex.x;
+        	vertexPosArray[i++] = vertex.y;
+        	vertexPosArray[i++] = vertex.z;
+        }
+```
+
+Then, indicesArray is populated with cdata from indices ArrayList:
+```java
+       for(int j = 0; j<indices.size(); j++) {
+        	indicesArray[i] = indices.get(i);
+        }
+```
+
+Then, vertex position data (**vertexPosArray**), index data (**indicesArray**), texture coordinates data (**texturesArray**) and **texturePath** are sent to the constructor for _**GameEntity**_.
