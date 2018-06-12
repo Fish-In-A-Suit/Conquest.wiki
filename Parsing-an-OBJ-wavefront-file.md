@@ -1,3 +1,5 @@
+This tutorial is taken from [here](https://ahbejarano.gitbook.io/lwjglgamedev/loading-more-complex-models).
+
 OBJ (or .OBJ) is a geometry definition open file format developed by Wavefront Technologies which has been widely adopted. An OBJ file defines the vertices, texture coordinates and polygons that compose a 3D model. It’s a relative easy format to parse since is text based and each line defines an element (a vertex, a texture coordinate, etc.).
 
 Each line in .obj file starts with a token that identifies the type of element it holds:
@@ -97,4 +99,61 @@ protected static class Face {
     }
 }
 ```
+
+### Reordering information
+The GameEntity class expects four arrays, one for position coordinates, other for texture coordinates, other for vector normals and naother one for the indices. The first three arrays shall have the same number of elements since the indices array is unique (**note that the same number of elements does not imply the same length**. Position elements (vertex coordinates) are 3D and are composed by three floats. Texture elements, texture coordinates, are 2D and thus are composed by two floats). OpenGL does not allow us to define different indices arrays per type of element (if so, we would not need to repeat vertices while applying textures).
+
+When you open an OBJ line you will first probably see that the list that holds the vertices positions has a higher number of elements than the lists that hold the texture coordinates and the number of vertices. That’s something that we need to solve. Let’s use a simple example which defines a quad with a texture with a pixel height:
+```
+v 0 0 0
+v 1 0 0
+v 1 1 0
+v 0 1 0
+​
+vt 0 1
+vt 1 1
+​
+vn 0 0 1
+​
+f 1/2/1 2/1/1 3/2/1
+f 1/2/1 3/2/1 4/1/1
+```
+When we have finished parsing the file we have the following lists (the number of each element is its position in the file upon order of appearance):
+
+![order1](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB5RWh_Dz3FDRY6zF%2Fordering_i.png?generation=1523995172962064&alt=media)
+
+Now we will use the face definitions to construct the final arrays including the indices. A thing to take into consideration is that the order in which textures coordinates and vector normals are defined does not correspond to the orders in which vertices are defined. If the size of the lists would be the same and they were ordered, face definition lines would only just need to include a number per vertex.
+
+So we need to order the data and setup accordingly to our needs. The first thing that we must do is create three arrays and one list, one for the vertices, other for the texture coordinates, other for the normals and the list for the indices.  The vertices array will have a copy of the list of vertices.
+
+![order2](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB5XxYr3RYqwIJIH9%2Fordering_ii.png?generation=1523995186641947&alt=media)
+
+Now we start processing the faces. The first index group of the first face is `1/2/1`. We use the first index in the index group, the one that defines the geometric vertex position, to construct the index list. Let’s name it as **posIndex**.
+Our face is specifiying that the we should add the index of the element that occupies the first position into our indices list. So we put the value of **posIndex** minus one into the **indicesList** (**we must substract 1 since arrays start at 0 but OBJ file format assumes that they start at 1**).
+
+![order3](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB5f4rPIES2ormw2C%2Fordering_iii.png?generation=1523995162254395&alt=media)
+
+Then we use the rest of the indices of the index group to set up the **texturesArray** and **normalsArray**. The second index in the index group is 2. What we must do is put the second texture coordinate in the same position as the one that occupies the vertex designated **posIndex** (V1).
+
+![order4](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB5mz8B4mpT9QMd7X%2Fordering_iv.png?generation=1523995163124111&alt=media)
+
+Then we pick the third index, which is 1, so what we must do is put the first vector normal coordinate in the same position as the one that occupies the vertex designated **posIndex** (V1).
+
+![order5](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB5uq8biSg1XSPiYY%2Fordering_v.png?generation=1523995183598671&alt=media)
+
+After we have processed the first face the arrays and lists will be like this:
+
+![order6](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB5ycxrWuKkduisb0%2Fordering_vi.png?generation=1523995200437113&alt=media)
+
+After we have processed the second face the arrays and lists will be like this:
+
+![order7](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB61FjKEnkewJGZjj%2Fordering_vii.png?generation=1523995174723550&alt=media)
+
+The second face defines vertices which already have been assigned, but they contain the same values, so there’s no problem in reprocessing this. I hope the process has been clarified enough, it can be some tricky until you get it. The methods that reorder the data are set below. Keep in mind that what we have are float arrays so we must transform those arrays of vertices, textures and normals into arrays of floats. So the length of these arrays will be the length of the vertices list multiplied by the number three in the case of vertices and normals or multiplied by two in the case of texture coordinates.
+
+
+
+
+
+
 
