@@ -12,6 +12,8 @@ Each line in .obj file starts with a token that identifies the type of element i
 
 The token `f` defines a face. With information contained in these lines, the indices array can be constructed. Note that this .obj parser **only handles faces as triangles** (when exporting .obj models, one must select the checkbox "Triangulate faces").
 
+---
+
 ### How it works
 (1) Read all of the lines of a file
 
@@ -28,6 +30,8 @@ The token `f` defines a face. With information contained in these lines, the ind
   - case "f": create a new _**Face**_ out of three PFE tokens (v/vt/vn eg. `8/4/2`) and add it to **faces**
 
 (4) reorder vertices, textures, normals and faces
+
+---
 
 _**Face**_ represents a definition of a face. It is composed by a list of indices groups (since we are dealing with triangles, we will have three indices groups):
 
