@@ -29,3 +29,68 @@ The token `f` defines a face. With information contained in these lines, the ind
 
 (4) reorder vertices, textures, normals and faces
 
+_**Face**_ represents a definition of a face. It is composed by a list of indices groups (since we are dealing with triangles, we will have three indices groups):
+
+![index groups of a face](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LAK9UyzFQ1YYLFNUZNX%2F-LAKB-DQUH1vdJpebr5H%2F-LAKB4oWMV41e-eh7lOQ%2Fface_definition.png?generation=1523995180863369&alt=media)
+
+Class _**IndexGroup**_ holds the information for a specific group of indices of a face:
+```java
+protected static class IdxGroup {
+​
+    public static final int NO_VALUE = -1;
+​
+    public int idxPos;
+​
+    public int idxTextCoord;
+​
+    public int idxVecNormal;
+​
+    public IdxGroup() {
+        idxPos = NO_VALUE;
+        idxTextCoord = NO_VALUE;
+        idxVecNormal = NO_VALUE;
+        }
+}
+```
+
+And this is the _**Face**_ class:
+```java
+protected static class Face {
+​
+    /**
+     * List of idxGroup groups for a face triangle (3 vertices per face).
+    */
+    private IdxGroup[] idxGroups = new IdxGroup[3];
+​
+    public Face(String v1, String v2, String v3) {
+        idxGroups = new IdxGroup[3];
+        // Parse the lines
+        idxGroups[0] = parseLine(v1);
+        idxGroups[1] = parseLine(v2);
+        idxGroups[2] = parseLine(v3);
+    }
+​
+    private IdxGroup parseLine(String line) {
+        IdxGroup idxGroup = new IdxGroup();
+​
+        String[] lineTokens = line.split("/");
+        int length = lineTokens.length;
+        idxGroup.idxPos = Integer.parseInt(lineTokens[0]) - 1;
+        if (length > 1) {
+            // It can be empty if the obj does not define text coords
+            String textCoord = lineTokens[1];
+            idxGroup.idxTextCoord = textCoord.length() > 0 ? Integer.parseInt(textCoord) - 1 : IdxGroup.NO_VALUE;
+            if (length > 2) {
+                idxGroup.idxVecNormal = Integer.parseInt(lineTokens[2]) - 1;
+            }
+        }
+​
+        return idxGroup;
+    }
+​
+    public IdxGroup[] getFaceVertexIndices() {
+        return idxGroups;
+    }
+}
+```
+
