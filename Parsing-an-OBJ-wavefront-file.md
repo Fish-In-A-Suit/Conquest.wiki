@@ -12,3 +12,20 @@ Each line in .obj file starts with a token that identifies the type of element i
 
 The token `f` defines a face. With information contained in these lines, the indices array can be constructed. Note that this .obj parser **only handles faces as triangles** (when exporting .obj models, one must select the checkbox "Triangulate faces").
 
+### How it works
+(1) Read all of the lines of a file
+
+(2) Initialize the following storage containers into which parsed values from lines are stored
+  - List<Vector3f> **vertices** = new ArrayList<>();
+  - List<Vector2f> **textures** = new ArrayList<>();
+  - List<Vector3f> **normals** = new ArrayList<>();
+  - List<Face> **faces** = new ArrayList<>();
+
+(3) Parse the lines based on the starting token
+  - case "v": create a new _**Vector3f**_ out of line data and add it to **vertices**
+  - case "vt": create a new _**Vector2f**_ out of line data and add it to **textures**
+  - case "vn": create a new _**Vector3f**_ out of line data and add it to **normals**
+  - case "f": create a new _**Face**_ out of three PFE tokens (v/vt/vn eg. `8/4/2`) and add it to **faces**
+
+(4) reorder vertices, textures, normals and faces
+
