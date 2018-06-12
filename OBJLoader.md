@@ -73,7 +73,7 @@ Now that vertex coordinates (positions), texture coordinates and normal vectors 
 Then, another while loop is introduced, the task of which is to read and process the lines starting with `f`: `while((line = br.readLine()) != null)`. This is the process which is repeated for each iteration.
   - Check if the line starts with an f. If so, continue execution.
   - Split the line into an array of Strings where there are spacebar characters: `String[] splitLine = line.split(" ");`
-  - Split each of the polygonal face elements (i.e `8/4/2`) based on the slash characters to extract three additional Strings: `String[] v1 = splitLine[1].split("/");`, `String[] v2 = splitLine[2].split("/");`, `String[] v3 = splitLine[3].split("/");`. Each of this polygonal face elements describes the **vertex which is to be used**, **the corresponding texture coordinate** and the **corresponding normal**. For example 8/4/2 means: use the 8th vertex, accompany it by the 4th (and 5th) texture coordinate and 2nd normal vector.
+  - Split each of the polygonal face elements (i.e `8/4/2`) based on the slash characters to extract three additional Strings: `String[] v1 = splitLine[1].split("/");`, `String[] v2 = splitLine[2].split("/");`, `String[] v3 = splitLine[3].split("/");`. Each of this polygonal face elements describes the **vertex which is to be used**, **the corresponding texture coordinate** and the **corresponding normal**. For example `8/4/2` means: use the 8th vertex, accompany it by the 4th texture coordinate and 2nd normal vector.
   - Process each individual polygonal face element using `processVertex(String[] vertexData, List<Integer> indices, List<Vector2f> textures, List<Vector3f> normals, float[] textureArray, float[] normalsArray)`.
   - Read another line
 
