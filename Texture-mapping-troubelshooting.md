@@ -126,7 +126,15 @@ textureArray[currentVertexPointer*2] = currentTex.x;
 textureArray[currentVertexPointer*2 + 1] = 1.0f - currentTex.y;
 ```
 
+> Note that the second texture coordinate has to be substracted from one, due to how textures are stored/read (idk really) by OpenGL vs Blender (something to do with which corner of the image they are defined)
 
+---
+
+After going through all of the lines starting with `f`, I've found out that the texture is mapped incorrectly on 4 of the 6 faces of the cube. After doing some research I've found out what causes the problem. All vertices are shared by several different faces, and each different face may have different texture coordinates. When data was being written to texturesArray, elements at several indexes have been overwritten with different texture coordinates several times. The solution is to check if vertex coordinates of a vertex in question match with the vertex coordinates that had been previously assigned to the same element in the **texturesArray** (note: if the indexes of the array are not yet even populated, then just add them there). If they don't match, then you need to create a new vertex and assign the vertex coordinates in question to this newly created vertex. This of course means that a new positional vector has to be created (which is just a duplicate of the positional vector of the vertex given by the index, ie first number in **vertexData**) and stored at the end of **vertices** ArrayList.
+
+This brings about many new complications. Since the number (amount) of vertices is unknown prior to processing all of the face elements, due to the need to duplicate vertices in case of mismatching vertex coordinates, the sizes of **texturesArray** and **normalsArray** can't be defined prior to calling **processVertex** method, rendering them unavailable since arrays can't be used prior to having their size defined. This means that ArrayLists have to be used instead, where texture coordinates and normal vectors are stored in correct order. Then, after all of the face elements are processed, vertices properly duplicated, texture coordinates and normal vectors properly stored, all of these ArrayLists are transformed into arrays and these arrays are then sent off.
+
+However, since indices cannot be used in the case of ArrayLists, you are basically screwed. Not totally. You can only add to an ArrayList. Therefore, you have to compare the current index for the vector with other indices so you can properly store data in these lists.
 
 
 
