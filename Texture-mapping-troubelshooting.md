@@ -136,5 +136,6 @@ This brings about many new complications. Since the number (amount) of vertices 
 
 However, since indices cannot be used in the case of ArrayLists, you are basically screwed. Not totally. You can only add to an ArrayList. Therefore, you have to compare the current index for the vector with other indices so you can properly store data in these lists. Add a Map?
 
+https://stackoverflow.com/questions/7384908/add-object-to-arraylist-at-specified-index
 
 
