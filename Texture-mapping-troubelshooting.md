@@ -95,9 +95,36 @@ normalsArray = new float[numVertices*3];
 
 Lines starting with `f` define so-called **face elements**. These are defined using vertex positional vector (**VPV**), texture and normal indices. In the case for this parser, all, a VPV, texture coordinate and normal vector are used to define a face element:  `f v1/vt1/vn1 v2/vt2/vn2 v3/vt3/vn3`. Based on this lines, data for VPVs, texture coordinates and normals is sorted from ArrayLists to corresponding arrays of corresponding type (float or int) and then passed to the constructor (for **GameEntity**) to create a new renderable model.
 
-When the lines starting with f are read, each line is first split into a String array based on spacebar elements. For example, if line `f 8/4/2 6/5/2 5/6/2` is split based on spacebar elements, the String array would comprise of the following strings: `f`, `8/4/2`, `6/5/2`, `5/6/2`. 
+When the lines starting with f are read, each line is first split into a String array based on spacebar elements. For example, if line `f 8/4/2 6/5/2 5/6/2` is split based on spacebar elements, the String array would comprise of the following strings: `f`, `8/4/2`, `6/5/2`, `5/6/2`.
+
+Then, each of the String-defined number-clusters (which defines attributes for one vertex of a face), is split into a separate String array based on slash elements. For example if String `8/4/2` is split based on slashes, then the resulting String array comprises of the following Strings: `8`, `4`, `2`. Then, this last String array which only contains numbers (actually indices, which point to which VPV, texture coordinate and normal vector should be used for the corresponding vertex of the corresponding face) is sent to the **processVertex** method.
 
 >The first part of the explanation of the following method is incomplete and wrong, since vertices aren't duplicated. Therefore, the same vertex is assigned different texture coordinates which results in the model texture being rendered  wrongly.
+
+**processVertexprocessVertex(String[] vertexData, List<Integer> indices, List<Vector2f> textures, List<Vector3f> normals, float[] textureArray, float[] normalsArray)**
+  - **vertexData**: A String array specifying attributes for one vertex of a face
+  - **indices**: An ArrayList of indices, ie numbers that tell OpenGL how vertices should be connected with one another
+  - **textures**: An ArrayList of texture coordinates, which are not yet in correct order
+  - **normals**: An ArrayList of normal vectors, which are not yet in correct order
+  - **textureArray**: An empty float array which is to be populated with texture coordinates in correct order
+  - **normalsArray**: An empty float array which is to be populated with normal vector components in correct order
+
+This method first defines which VPV is used for that vertex of the face out of the first String of **vertexData** (which in fact refers to the vertex positional vector of that face). Since OpenGL connects vertices by defining their position (and only after that their texture coordinate and normal vectors), this first number of **vertexData** is considered and index and should therefore be added to **indices** ArrayList:
+
+```java
+int currentVertexPointer = Integer.parseInt(vertexData[0]) - 1;
+indices.add(currentVertexPointer);
+```
+
+>Note that 1 is substracted from the indices defining VPVs, texture coordinates and normal vectors, since indexing in wavefront file format starts with 1, whereas indexing in Java starts at 0.
+
+Corresponding texture coordinates for the face are then "extracted" from the **textures** ArrayList (where all texture coordinates are stored as _**Vector2f**_-s) based on the second number of **vertexData**. This data has to be stored in **textureArray** (which is a float array, since this is what OpenGL uses to perform texture mapping). The index of **textureArray** where texture coordinates for a specific vertex should be stored are determined by the index of that vertex (which had been resolved from the first number of **vertexData**). However, since each vertex has two associated vertex coordinates, the index of the vertex has to be multiplied by two:
+
+```java
+Vector2f currentTex = textures.get(Integer.parseInt(vertexData[1]) - 1);
+textureArray[currentVertexPointer*2] = currentTex.x;
+textureArray[currentVertexPointer*2 + 1] = 1.0f - currentTex.y;
+```
 
 
 
