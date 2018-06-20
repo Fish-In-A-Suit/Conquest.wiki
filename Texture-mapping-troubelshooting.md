@@ -136,6 +136,13 @@ This brings about many new complications. Since the number (amount) of vertices 
 
 However, since indices cannot be used in the case of ArrayLists, you are basically screwed. Not totally. You can only add to an ArrayList. Therefore, you have to compare the current index for the vector with other indices so you can properly store data in these lists. Use a HashMap with position (index of the arraylist) as key and object as value
 
-https://stackoverflow.com/questions/7384908/add-object-to-arraylist-at-specified-index
+Following how indexes in **texturesArray** are populated:
 
-
+| index | value1 | value2 | value3 | value4 | value5 | value6 |
+| ---   | ---    | ---    | ---    | ---    | ---    | ---    |
+| 0  | 0.2766    | 0.2766 (third f-call)    | 0.2766 (sixth f-call)   | 0.2766 (14th f-call)    | ---    | ---    |
+| 1   | ---    | ---    | ---    | ---    | ---    | ---    |
+| ---   | ---    | ---    | ---    | ---    | ---    | ---    |
+| ---   | ---    | ---    | ---    | ---    | ---    | ---    |
+| ---   | ---    | ---    | ---    | ---    | ---    | ---    |
+| ---   | ---    | ---    | ---    | ---    | ---    | ---    |
