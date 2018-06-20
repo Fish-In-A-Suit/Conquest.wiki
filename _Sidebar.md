@@ -52,6 +52,7 @@
   - [Rendering with index buffers](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
 
   - [Setting up Eclipse for LWJGL development](https://github.com/Fish-In-A-Suit/Conquest/wiki/Setting-up-Eclipse-for-LWJGL-development)
+  - [HashMap](https://github.com/Fish-In-A-Suit/Conquest/wiki/HashMaps)
   - [Lamba expressions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Anonymous-inner-classes-and-lambdas)
   - [Data structures and opaque types](https://github.com/Fish-In-A-Suit/Conquest/wiki/Data-structures-and-opaque-types)
   - [The game loop](https://github.com/Fish-In-A-Suit/Conquest/wiki/The-game-loop)
