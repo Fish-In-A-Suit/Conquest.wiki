@@ -106,6 +106,10 @@ f 6/8/4 7/13/4 3/9/4
 f 3/10/5 7/12/5 8/4/5
 f 1/3/6 4/14/6 8/11/6
 ```
-Now, let's take the `8/4/2` PFE (polygonal face element) as example. It refers to the 8th position vertex from the top (`v -1.000000 1.000000 -1.000000`). This vertex position should be coupled with the 4th texture coordinate set (`vt 0.7234 0.4867`) and the second normal vector (`vn 0.0000 1.0000 0.0000`).
+Now, let's take the `8/4/2` PFE (polygonal face element) as example. It refers to the 8th position vertex from the top (`v -1.000000 1.000000 -1.000000`). This vertex position should be coupled with the 4th texture coordinate set (`vt 0.7234 0.4867`) and the second normal vector (`vn 0.0000 1.0000 0.0000`). When applying textures in Blender, however, texture seams are used. Vertices which are part of a seam are assigned different texture coordinates and should therefore be duplicated.
+
+Lines that begin with `f` are split further by slash character `/` (they are already split by spacebar at the beginning), so each of the polygonal face elements is split into a String array. If `v/vt/vn` paradigm is used, then each String array will have three elements. The first String in the array refers to the index which refers to the vertex position, the second String refers to the index which refers to the corresponding vertex coordinate and the third String refers to the index which in turn refers to the normal vector of that vertex. For example, `8/4/2` is broken into `8`, `4` and `2`; this vertex is comprised of the 8th positional vector, 4th texture coordinate (represented as Vector2f) and second normal vector.
+
+Each String array, which holds individual elements of a face (ie. a String that holds 8, 4 and 2), is then sent to the processVertex(String[] vertexData, List<Vertex> vertices, List<Integer> indices) method
 
 **Note**: indices in .obj begin with number 1, whereas in Java the array indices begin with 0. Therefore, when specifying indices, we need to substract 1 from the ".obj index" to get the correct "java index".
