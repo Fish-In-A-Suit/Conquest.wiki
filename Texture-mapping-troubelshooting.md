@@ -227,14 +227,14 @@ Since mode GL_TRIANGLES is used for rendering, OpenGL takes in indices in pairs 
 | cycle | indices | success |
 | --- | --- | --- |
 |1 | `1 3 0`| INCORRECT |
-|2 | `7 5 4`| INCORRECT |
-|3 | `4 1 0`| INCORRECT |
+|2 | `7 5 4`| **CORRECT** |
+|3 | `4 1 0`| **CORRECT** |
 |4 | `5 2 1`| INCORRECT |
 |5 | `2 7 3`| INCORRECT |
 |6| `0 7 4`| INCORRECT |
 |7| `1 2 3`| INCORRECT |
-|8 | `7 6 5`| INCORRECT |
-|9 | `4 5 1`| INCORRECT |
+|8 | `7 6 5`| **CORRECT** |
+|9 | `4 5 1`| **CORRECT** |
 |10| `5 6 2`| INCORRECT |
 |11| `2 6 7`| INCORRECT |
 |12| `0 3 7`| INCORRECT |
