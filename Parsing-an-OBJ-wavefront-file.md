@@ -160,4 +160,27 @@ public class Vertex {
         }
     }
 ```
-If a Vertex instance already has associated index which refers to texture coordinates and index which refers to the normal vector, then **dealWithAlreadyProcessedVertex(Vertex previousVertex, int newTextureIndex, int newNormalIndex, List<Integer> indices, List<Vertex> vertices)** is called. Note that the **currentVertex** now already has an associated texture coordinates and normal vector. **currentVertex** is in the context of this method dubbed **processedVertex**, since it has been already processed and assigned **textureIndex** and **normalIndex**. First, it is checked if the texture coordinates index and normal index matches with the.
+If a Vertex instance already has associated index which refers to texture coordinates and index which refers to the normal vector, then **dealWithAlreadyProcessedVertex(Vertex previousVertex, int newTextureIndex, int newNormalIndex, List<Integer> indices, List<Vertex> vertices)** is called. Note that the **currentVertex** now already has an associated texture coordinates and normal vector. **currentVertex** is in the context of this method dubbed **processedVertex**, since it has been already processed and assigned **textureIndex** and **normalIndex**. 
+
+First, it is checked if the "new" texture coordinate and normal vector match with the texture coordinate and normal vector of the vertex which had already been processed (ie. assigned texture coordinates and normal indexes) - **processedVertex**. If yes, then it is no point creating a cloned vertex, since the texture coord and normal indexes of the vertex which had already been processed match completely with the "new" texture coordinate and normal indexes --> and index of the **processedVertex** is added to indices:
+```java
+if (processedVertex.hasSameTextureAndNormal(newTextureIndex, newNormalIndex)) {
+            indices.add(processedVertex.getIndex());
+        } else {
+            Vertex anotherVertex = processedVertex.getDuplicateVertex();
+            if (anotherVertex != null) {
+                dealWithAlreadyProcessedVertex(anotherVertex, newTextureIndex, newNormalIndex,
+                        indices, vertices);
+            } else {
+                Vertex duplicateVertex = new Vertex(vertices.size(), processedVertex.getPosition());
+                duplicateVertex.setTextureIndex(newTextureIndex);
+                duplicateVertex.setNormalIndex(newNormalIndex);
+                processedVertex.setDuplicateVertex(duplicateVertex);
+                vertices.add(duplicateVertex);
+                indices.add(duplicateVertex.getIndex());
+            }
+ 
+        }
+```
+
+EXPLAIN WHAT HAPPENS IF TEXTURE AND NORMAL INDEXES DIFFER FROM THE ALREADY PROCESSED VERTEX --> explain recursive method call, where the static method calls itself !?
