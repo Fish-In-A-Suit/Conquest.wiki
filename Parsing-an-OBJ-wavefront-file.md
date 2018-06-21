@@ -110,6 +110,54 @@ Now, let's take the `8/4/2` PFE (polygonal face element) as example. It refers t
 
 Lines that begin with `f` are split further by slash character `/` (they are already split by spacebar at the beginning), so each of the polygonal face elements is split into a String array. If `v/vt/vn` paradigm is used, then each String array will have three elements. The first String in the array refers to the index which refers to the vertex position, the second String refers to the index which refers to the corresponding vertex coordinate and the third String refers to the index which in turn refers to the normal vector of that vertex. For example, `8/4/2` is broken into `8`, `4` and `2`; this vertex is comprised of the 8th positional vector, 4th texture coordinate (represented as Vector2f) and second normal vector.
 
-Each String array, which holds individual elements of a face (ie. a String that holds 8, 4 and 2), is then sent to the processVertex(String[] vertexData, List<Vertex> vertices, List<Integer> indices) method
+Each String array, which holds individual elements of a face (ie. a String that holds 8, 4 and 2), is then sent to the **processVertex(String[] vertexData, List<Vertex> vertices, List<Integer> indices)** method:
+  - vertexData: one polygonal face element (PFE) represented as a String array (must be split at slashes!)
+  - vertices: a List of Vertex instances (not yet duplicated)
+  - indices: an empty List at this point, into which indices are stored
+
+Since the first String in vertexData refers to the position of a vertex and OpenGL works by first taking indexes which refer to positions (and only then are texture coordinates and normal vectors for that position processed), the index which refers to this position could be dubbed as the index which refers to the vector as itself. This value is stored in variable **index**: `int index = Integer.parseInt(vertexData[0]) - 1;`
 
 **Note**: indices in .obj begin with number 1, whereas in Java the array indices begin with 0. Therefore, when specifying indices, we need to substract 1 from the ".obj index" to get the correct "java index".
+
+Then, the _**Vertex**_ instance (**currentVertex**) is retrieved from vertices list by using **index**. After that, texture and normal indexes are parsed from the elements at indexes 1 and 2 of the current PFE:
+```java
+int textureIndex = Integer.parseInt(vertexData[1]) - 1;
+int normalIndex = Integer.parseInt(vertexData[2]) - 1;
+```
+Then the program checks whether the current _**Vertex**_ instance already has an associated texture index and normal index. If they aren't set yet, the **textureIndex** and **normalIndex** are simply "set to the instance of the current **Vertex**" and index is added to indices:
+```java
+//Vertex.java - the part that checks if two fields are set
+public class Vertex {
+    private static final int NO_INDEX = -1;
+    private Vector3f position;
+    private int textureIndex = NO_INDEX;
+    private int normalIndex = NO_INDEX;
+    private Vertex duplicateVertex = null;
+    private int index;
+    private float length;
+
+    ...
+
+    public boolean isSet() {
+	return textureIndex != NO_INDEX && normalIndex != NO_INDEX;
+    }
+```
+
+```java
+//OBJLoader.processVertex
+    private static void processVertex(String[] vertexData, List<Vertex> vertices, List<Integer> indices) {
+        int index = Integer.parseInt(vertexData[0]) - 1;
+        Vertex currentVertex = vertices.get(index);
+        int textureIndex = Integer.parseInt(vertexData[1]) - 1;
+        int normalIndex = Integer.parseInt(vertexData[2]) - 1;
+        if (!currentVertex.isSet()) {
+            currentVertex.setTextureIndex(textureIndex);
+            currentVertex.setNormalIndex(normalIndex);
+            indices.add(index);
+        } else {
+            dealWithAlreadyProcessedVertex(currentVertex, textureIndex, normalIndex, indices,
+                    vertices);
+        }
+    }
+```
+If a Vertex instance already has associated index which refers to texture coordinates and index which refers to the normal vector, then **dealWithAlreadyProcessedVertex(Vertex previousVertex, int newTextureIndex, int newNormalIndex, List<Integer> indices, List<Vertex> vertices)** is called. Note that the currentVertex now already has an
