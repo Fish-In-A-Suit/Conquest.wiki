@@ -225,7 +225,7 @@ Currently, the final arrays look like the following:
 Since mode GL_TRIANGLES is used for rendering, OpenGL takes in indices in pairs of three for each "render cycle":
 
 | cycle | indices | success |
-| --- | --- | | --- |
+| --- | --- | --- |
 |1 | `1 3 0`| INCORRECT |
 |2 | `7 5 4`| INCORRECT |
 |3 | `4 1 0`| INCORRECT |
