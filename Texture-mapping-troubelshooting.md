@@ -239,4 +239,4 @@ Since mode GL_TRIANGLES is used for rendering, OpenGL takes in indices in pairs 
 |11| `2 6 7`| INCORRECT |
 |12| `0 3 7`| INCORRECT |
 
-For each index, it accesses the vertex positional vector (VPV) that is defined by that index. Furthermore, it also takes associated texture coordinates (index*2 and index*2+1)
+For each index, it accesses the vertex positional vector (VPV) that is defined by that index. Furthermore, it also takes associated texture coordinates (index*2 and index*2+1). For the two faces that get rendered correctly, index pairs `7 5 4`, `4 1 0`, `7 6 5` and `4 5 1` are used to form triangles (4 triangles, two cube faces). However, if you look above, you might notice that indices 4, 5, 6 and 7 are assigned various different texture coordinates when loading the obj model --> whether various same texture coordinates or different ones are assigned is not important ???
