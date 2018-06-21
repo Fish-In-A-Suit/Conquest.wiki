@@ -224,17 +224,19 @@ Currently, the final arrays look like the following:
 
 Since mode GL_TRIANGLES is used for rendering, OpenGL takes in indices in pairs of three for each "render cycle":
 
-| cycle | indices |
-| --- | --- |
-|1 | `1 3 0`|
-|2 | `7 5 4`|
-|3 | `4 1 0`|
-|4 | `5 2 1`|
-|5 | `2 7 3`|
-|6| `0 7 4`|
-|7| `1 2 3`|
-|8 | `7 6 5`|
-|9 | `4 5 1`|
-|10| `5 6 2`|
-| | ``|
-| | ``|
+| cycle | indices | success |
+| --- | --- | | --- |
+|1 | `1 3 0`| INCORRECT |
+|2 | `7 5 4`| INCORRECT |
+|3 | `4 1 0`| INCORRECT |
+|4 | `5 2 1`| INCORRECT |
+|5 | `2 7 3`| INCORRECT |
+|6| `0 7 4`| INCORRECT |
+|7| `1 2 3`| INCORRECT |
+|8 | `7 6 5`| INCORRECT |
+|9 | `4 5 1`| INCORRECT |
+|10| `5 6 2`| INCORRECT |
+|11| `2 6 7`| INCORRECT |
+|12| `0 3 7`| INCORRECT |
+
+For each index, it accesses the vertex positional vector (VPV) that is defined by that index. Furthermore, it also takes associated texture coordinates (index*2 and index*2+1)
