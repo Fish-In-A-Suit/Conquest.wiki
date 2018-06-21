@@ -56,7 +56,56 @@ Then, a try-catch clause is introduced, which reads the file and stores the cont
     - If a line begins with `vt`, a _**Vector2f**_ called **texture** is created out of data of that line. This _**Vector2f**_ (which holds two texture coordinates), is then added to **textures** List.
     - If a line begins with `vn`, a _**Vector3f**_ called **normal** is created out of the data of that line. This _**Vector3f**_ is then added to **normals** List.
 
-Reading lines that begin with `f` is more complicated. Lines beginning with f represent (triangular) faces by specifying groups of indices. Since the current OBJLoader has support only for triangulated faces, there will be three index groups of three (if the model is textured and contains normal vectors).
+Reading lines that begin with `f` is more complicated. Lines beginning with f represent (triangular) faces by specifying groups of indices, which refer which vector position, texture coordinate(s) and normal vector to use in order to construct a vertex (three vertices needed for a face). Since the current OBJLoader has support only for triangulated faces, there will be three index groups of three (if the model is textured and contains normal vectors).
 > When exporting a .obj model from Blender, make sure to have checkboxes "**Include normals**", "**Include UVs**", "**Triangulate Faces**" and "**Objects as OBJ Objects**" checked. Also, make sure that **"-Z Forward"** and **"Y Up"** are selected.
 
+This is an example of a .obj file:
+```
+# Blender v2.78 (sub 0) OBJ File: 'cube.blend'
+# www.blender.org
+o Cube
+v 1.000000 -1.000000 -1.000000
+v 1.000000 -1.000000 1.000000
+v -1.000000 -1.000000 1.000000
+v -1.000000 -1.000000 -1.000000
+v 1.000000 1.000000 -0.999999
+v 0.999999 1.000000 1.000001
+v -1.000000 1.000000 1.000000
+v -1.000000 1.000000 -1.000000
+vt 0.2766 0.2633
+vt 0.5000 0.4867
+vt 0.2766 0.4867
+vt 0.7234 0.4867
+vt 0.9467 0.2633
+vt 0.9467 0.4867
+vt 0.0533 0.4867
+vt 0.0533 0.2633
+vt 0.2766 0.0400
+vt 0.5000 0.2633
+vt 0.0533 0.7100
+vt 0.7234 0.2633
+vt 0.0533 0.0400
+vt 0.2766 0.7100
+vn 0.0000 -1.0000 0.0000
+vn 0.0000 1.0000 0.0000
+vn 1.0000 -0.0000 0.0000
+vn 0.0000 -0.0000 1.0000
+vn -1.0000 -0.0000 -0.0000
+vn 0.0000 0.0000 -1.0000
+s off
+f 2/1/1 4/2/1 1/3/1
+f 8/4/2 6/5/2 5/6/2
+f 5/7/3 2/1/3 1/3/3
+f 6/8/4 3/9/4 2/1/4
+f 3/10/5 8/4/5 4/2/5
+f 1/3/6 8/11/6 5/7/6
+f 2/1/1 3/10/1 4/2/1
+f 8/4/2 7/12/2 6/5/2
+f 5/7/3 6/8/3 2/1/3
+f 6/8/4 7/13/4 3/9/4
+f 3/10/5 7/12/5 8/4/5
+f 1/3/6 4/14/6 8/11/6
+```
+Now, let's take the `8/4/2` PFE (polygonal face element) as example. It refers to the 8th position vertex from the top (`v -1.000000 1.000000 -1.000000`). This vertex position should be coupled with the 4th texture coordinate set (`vt 0.7234 0.4867`) and the second normal vector (`vn 0.0000 1.0000 0.0000`).
 
+**Note**: indices in .obj begin with number 1, whereas in Java the array indices begin with 0. Therefore, when specifying indices, we need to substract 1 from the ".obj index" to get the correct "java index".
