@@ -160,4 +160,4 @@ public class Vertex {
         }
     }
 ```
-If a Vertex instance already has associated index which refers to texture coordinates and index which refers to the normal vector, then **dealWithAlreadyProcessedVertex(Vertex previousVertex, int newTextureIndex, int newNormalIndex, List<Integer> indices, List<Vertex> vertices)** is called. Note that the currentVertex now already has an
+If a Vertex instance already has associated index which refers to texture coordinates and index which refers to the normal vector, then **dealWithAlreadyProcessedVertex(Vertex previousVertex, int newTextureIndex, int newNormalIndex, List<Integer> indices, List<Vertex> vertices)** is called. Note that the **currentVertex** now already has an associated texture coordinates and normal vector. **currentVertex** is in the context of this method dubbed **processedVertex**, since it has been already processed and assigned **textureIndex** and **normalIndex**. First, it is checked if the texture coordinates index and normal index matches with the.
