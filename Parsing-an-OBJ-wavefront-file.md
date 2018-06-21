@@ -30,3 +30,27 @@ The token `f` defines a face. With information contained in these lines, the ind
 
 **Important notice**: When creating a model inside a DCC (digital content creation) app, such as Blender, and when texturing that model, one has to mark ie. seams - edges which define where the mesh is "cut apart", so texture can be properly mapped. Vertices at these edges are assigned different texture coordinates, which has to be handled accordingly by the parser.
 
+Three classes will be needed for parsing a .obj file:
+  - _**OBJLoader**_, which uses the functionality of other two, provides the method to open a .obj file given by a String of text, read its content and rearrange it in such a way that it can be rendered
+  - _**Vertex**_, which represents one vertex of a Mesh. This includes its position, texture coordinates and corresponding normal vector
+  - _**ModelData**_, which is a class used to store ordered arrays which hold vertex positions, texture coordinates and normal vectors
+
+OBJLoader contains the loadObjModel(String fileName, String textureName) method:¸
+  - fileName: the name of the obj file in resources/models/ without the .obj extension
+  - textureName: the name of the texture (.png) file in resources/textures/ without the .png extension
+
+> The rest of this explanation is going to deal with explaining how this method works, as it encompasses all of the above classes
+
+First, all storage containers are intiialized:
+  - List<Vertex> **vertices**: a List which holds unordered Vertex elements.
+  - List<Vector2f> **textures**: a List which holds unordered texture coordinates as _**Vector2f**_s
+  - List<Vector3f> **normals**: a List which holds unordered normal vectors as _**Vector3f**_s
+  - List<Integer> **indices**: a List which holds ordered indices. It is later just converted to an int array
+  - float[] **vertexPosArray**: a float array which holds ordered vertex positions in component form (each vertex position is represented as a Vector3f which has three components)
+  - float[] **texturesArray**: a float array which holds ordered texture coordinates in component form
+  - float[] **normalsArray**: a float array which holds ordered normal vectors in component form
+  - int[] **indicesArray**: an int array which holds indices
+
+Then, a try-catch clause is introduced, which reads the file and stores the contents inside corresponding containers. First, a new BufferedReader instance is creates from the file path, which is responsible for reading a file line by line. Each such line is split into a String array based on spacebar characters. The file reading process could be split into two parts:
+  - In the first part, lines which begin with `v`, `vt` or `vn` are processed. If a line begins with a `v`, then a new _**Vector3f**_ called **vertex** is created out of the data of the String array created from the String representation of the current line: `Vector3f vertex = new Vector3f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]), Float.parseFloat(splitLine[3]));`. Then a new Vertex instance (called newVertex) is created based on the size of vertices List (which actually acts as an index of that Vertex instance inside vertices List) and the 
+
