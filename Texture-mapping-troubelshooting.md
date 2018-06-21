@@ -138,21 +138,23 @@ However, since indices cannot be used in the case of ArrayLists, you are basical
 
 Following how indexes in **texturesArray** are populated:
 
-| index | value1 | value2 | value3 | value4 | value5 | value6 |
-| ---   | ---    | ---    | ---    | ---    | ---    | ---    |
-| 0  | 0.2766    | 0.2766 (third f-call)    | 0.2766 (sixth f-call)   | 0.2766 (14th f-call)    | ---    | ---    |
-| 1   | 0.5133 | 0.5133 (third f-call)   | 0.5133 (sixth f-call)    | 0.5133 (14th f-call)    | ---    | ---    | 
-| 2  | 0.2766    | 0.2766 (third f-call)    | 0.2766 (fourth f-call)    | 0.2766 (seventh f-call)    | 0.2766 (ninth f-call)    | ---    |
-| 3  | 0.7367    | 0.7367 (third f-call)    | 0.7367 (fourth f-call)   | 0.7367 (seventh f-call)    | 0.7367 (ninth f-call)   | ---    |
-| 4   | 0.2766  | 0.5 (fifth f-call)  | 0.5 (seventh f-call)   | 0.2766 (twelveth f-call)   | 0.5 (13th f-call)   | ---    |
-| 5   |0.96|0.7367 (fifth f-call) | 0.7367 (seventh f-call) | 0.96 (twelveth f-call) | 0.7367 (13th f-call) | ---    |
-| 6   | 0.5 | 0.5 (fifth f-call) | 0.5 (seventh f-call)  | 0.2766 (14th f-call) | ---    | ---    |
-| 7   | 0.5133 | 0.5133 (fifth f-call) |0.5133 (seventh f-call) | 0.29000002 (14th f-call) | ---    | ---    |
-| 8   | 0.9467 |0.0533 (third f-call)| 0.0533 (sixth f-call) |0.0533 (ninth f-call)| ---    | ---    |
-| 9   | 0.5133 |0.5133 (third f-call)| 0.5133 (sixth f-call)| 0.5133 (ninth f-call)| ---    | ---    |
-| 10  |0.9467| 0.0533 (fourth f-call) | ---    | ---    | ---    | ---    |
-| 11   | ---    | ---    | ---    | ---    | ---    | ---    |
-| 12   | ---    | ---    | ---    | ---    | ---    | ---    |
-| 13  | ---    | ---    | ---    | ---    | ---    | ---    |
-| 14   | ---    | ---    | ---    | ---    | ---    | ---    |
-| 15  | ---    | ---    | ---    | ---    | ---    | ---    |
+| index | value1 | value2 | value3 | value4 | value5 | value6 |change?|
+| ---   | ---    | ---    | ---    | ---    | ---    | ---    |---    |
+| 0  | 0.2766    | 0.2766 (third f-call)    | 0.2766 (sixth f-call)   | 0.2766 (14th f-call)    | ---    | ---    |**NO**  |
+| 1   | 0.5133 | 0.5133 (third f-call)   | 0.5133 (sixth f-call)    | 0.5133 (14th f-call)    | ---    | ---    | **NO** |
+| 2  | 0.2766    | 0.2766 (third f-call)    | 0.2766 (fourth f-call)    | 0.2766 (seventh f-call)    | 0.2766 (ninth f-call)    | ---    |**NO**|
+| 3  | 0.7367    | 0.7367 (third f-call)    | 0.7367 (fourth f-call)   | 0.7367 (seventh f-call)    | 0.7367 (ninth f-call)   | ---    |**NO**|
+| 4   | 0.2766  | 0.5 (fifth f-call)  | 0.5 (seventh f-call)   | 0.2766 (twelveth f-call)   | 0.5 (13th f-call)   | ---    |YES|
+| 5   |0.96|0.7367 (fifth f-call) | 0.7367 (seventh f-call) | 0.96 (twelveth f-call) | 0.7367 (13th f-call) | ---    |YES  |
+| 6   | 0.5 | 0.5 (fifth f-call) | 0.5 (seventh f-call)  | 0.2766 (14th f-call) | ---    | ---    |YES|
+| 7   | 0.5133 | 0.5133 (fifth f-call) |0.5133 (seventh f-call) | 0.29000002 (14th f-call) | ---    | ---    |YES|
+| 8   | 0.9467 |0.0533 (third f-call)| 0.0533 (sixth f-call) |0.0533 (ninth f-call)| ---    | ---    |YES|
+| 9   | 0.5133 |0.5133 (third f-call)| 0.5133 (sixth f-call)| 0.5133 (ninth f-call)| ---    | ---    |**NO**|
+| 10  |0.9467| 0.0533 (fourth f-call) | 0.9467 (eighth f-call)  | 0.0533 (ninth f-call) | 0.0533 (twelveth f-call)  | ---    |YES|
+| 11   | 0.7367 | 0.7367 (fourth f-call) | 0.7367 (eighth f-call) |0.7367 (ninth f-call)| 0.7367 (twelveth f-call)| ---    |**NO**|
+| 12   |0.7234| 0.0533 (twelveth f-call)| 0.7234 (13th f-call)| ---    | ---    | ---    |YES|
+| 13  | 0.7367 | 0.96 (twelveth f-call)| 0.7367 (13th f-call)| ---    | ---    | ---    |YES|
+| 14   |0.7234| 0.7234 (fifth f-call)| 0.0533 (sixth f-call)| 0.7234 (eighth f-call)| 0.7234 (13th f-call) |0.0533 (14th f-call)|ESY|
+| 15  |0.5133 |0.5133 (fifth f-call)|0.29000002 (sixth f-call)|0.5133 (eighth f-call)|0.5133 (13th f-call)|0.29000002 (14th f-call)|YES|
+
+The above table displays the process of populating **texturesArray** during the time when polygonal face elements (ie lines beginning with `f`) are read. It can clearly be seen that all indexes are populated more than once. Indexes 0, 1, 2, 3, 9 and 11 are populated with same texture coordinates, which is why two of the faces are rendered correctly. Indexes 4, 5, 6, 7, 8, 10, 12, 13, 14 and 15 are populated with different texture coordinates, which is why four faces are rendered incorrectly.
