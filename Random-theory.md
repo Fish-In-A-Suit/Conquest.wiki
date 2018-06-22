@@ -80,4 +80,26 @@ Setting a single variable to one of two states based on a single condition is su
 
 `(a > b) ? a : b;` is an expression which returns one of two values, `a` or `b`. The condition, `(a > b)`, is tested. If it is true the first value, `a`, is returned. If it is false, the second value, `b`, is returned. Whichever value is returned is dependent on the conditional test, `a > b`. The condition can be any expression which returns a boolean value.
 
+## Recursion
+A **resursive method** is  a method that calls itself. With each method call, the problem becomes simpler. The recursive method eventually leads to a point where it no longer calls itself (it must have a condition that leads to the method no longer making another method call on itself). Example:
+```java
+private static void foo() {
+    foo();
+}
+```
+A recursive method is adding itself on the stack again and again ([very nice explanation)](https://www.youtube.com/watch?v=ttTH_WX-Cbo) and if no solution is found, a stack overflow error is thrown (such an error would be thrown by the example above, since there is no condition that would make the method stop calling itself).  Therefore, a way is needed to be found for the method to stop calling itself and adding itself on the stack.
+```java
+main(String[] args) {
+    reduceByOne(3);
+}
+
+reduceByOne(int n) {
+    if (n > 0) {
+        reduceByOne(n - 1);
+    }
+}
+```
+This is the correct way to use a recursive method. First, `3` is passed to **reduceByOne** from the **main** method. First, the condition is checked (if input parameter is greater than 0). It is (3 > 0), so the method calls itself,  with the expression `n - 1 --> 3 - 1 --> 2`. `2` is passed to this very same method. Again, first the condition is checked (it's true) and then the method calls itself again: `n-1 --> 2 - 1 --> 1`. `1` is passed to the method. The condition is checked (it's true), the method calls itself again `n-1 --> 1 - 1 --> 0`. `0` is passed to the method, but this time the condition isn't met, therefore the method does not perform a further method call on itself.
+
+
 
