@@ -88,6 +88,7 @@ private static void foo() {
 }
 ```
 A recursive method is adding itself on the stack again and again ([very nice explanation)](https://www.youtube.com/watch?v=ttTH_WX-Cbo) and if no solution is found, a stack overflow error is thrown (such an error would be thrown by the example above, since there is no condition that would make the method stop calling itself).  Therefore, a way is needed to be found for the method to stop calling itself and adding itself on the stack.
+
 ```java
 main(String[] args) {
     reduceByOne(3);
