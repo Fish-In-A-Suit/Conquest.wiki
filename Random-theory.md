@@ -98,9 +98,13 @@ reduceByOne(int n) {
     if (n > 0) {
         reduceByOne(n - 1);
     }
+
+    System.out.println(n);
 }
 ```
 This is the correct way to use a recursive method. First, `3` is passed to **reduceByOne** from the **main** method. First, the condition is checked (if input parameter is greater than 0). It is (3 > 0), so the method calls itself,  with the expression `n - 1 --> 3 - 1 --> 2`. `2` is passed to this very same method. Again, first the condition is checked (it's true) and then the method calls itself again: `n-1 --> 2 - 1 --> 1`. `1` is passed to the method. The condition is checked (it's true), the method calls itself again `n-1 --> 1 - 1 --> 0`. `0` is passed to the method, but this time the condition isn't met, therefore the method does not perform a further method call on itself.
+
+When the condition is met, the body of the if statement is skipped and current **n** is printed to console (`0`). Then, because the method `reduceByOne(0)` has completed executing and no further recursive call has been made, it is removed from the stack. The method that is waiting for `reduceByOne(0)` to comeplete is `reduceByOne(1)`. When `reduceByOne(0)` is completed and removed from the stack, the method `reduceByOne(1)` goes out of the if statement (since the method `reduceByOne(0)`) is completed and prints `1` to console. The method waiting for `reduceByOne(1)` to complete is `reduceByOne(2)`. When `reduceByOne(1)` is completed, `reduceByOne(2)` proceeds execution, goes out of the if statement and prints `2` to console. Repeated for `reduceByOne(3)`.
 
 
 
