@@ -81,6 +81,8 @@ Setting a single variable to one of two states based on a single condition is su
 `(a > b) ? a : b;` is an expression which returns one of two values, `a` or `b`. The condition, `(a > b)`, is tested. If it is true the first value, `a`, is returned. If it is false, the second value, `b`, is returned. Whichever value is returned is dependent on the conditional test, `a > b`. The condition can be any expression which returns a boolean value.
 
 ## Recursion
+https://www.youtube.com/watch?v=ttTH_WX-Cbo
+
 A **resursive method** is  a method that calls itself. With each method call, the problem becomes simpler. The recursive method eventually leads to a point where it no longer calls itself (it must have a condition that leads to the method no longer making another method call on itself). Example:
 ```java
 private static void foo() {
