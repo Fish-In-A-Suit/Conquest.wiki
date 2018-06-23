@@ -187,9 +187,60 @@ Then it is checked whether **processedVertex** already has a duplicate _**Vertex
 
 After all PFEs are processed, all unused _**Vertex**_ instances (ie. _**Vertex**_ instances that have no assigned **textureIndex** and **normalIndex**) are removed by `removeUnusedVertices(vertices);`.
 
-Then, all of the "final" float arrays for vertex positions, texture coordinates and normal vector components are created. Do note that, for example, the size of the array which stores vertex positions should be three times the size of **vertices** List, since **vertices** stores _**Vector3f**_s. There is a need to convert _**Vector3f**_s from vertices to floats since OpenGL expects float values, not Vector3fs:
+Then, all of the "final" float arrays for vertex positions, texture coordinates and normal vector components are created. Do note that, for example, the size of the array which stores vertex positions should be three times the size of **vertices** List, since **vertices** stores _**Vector3f**_s. There is a need to convert _**Vector3f**_s from **vertices** List to floats since OpenGL expects float values, not _**Vector3f**_s:
 ```java
 vertexPosArray = new float[vertices.size() * 3];
 texturesArray = new float[vertices.size() * 2];
 normalsArray = new float[vertices.size() * 3];
+```
+
+After that, **convertDataToArrays** is called to convert data from **vertices**, **textures** and **normals** Lists to corresponding float arrays (**vertexPosArray**, **texturesArray**, **normalsArray**). The method iterates through all Vertex instances of a model (which are stores inside vertices List). Vector3f position, Vector2f textureCoord and Vector3f normalVector are extracted from each Vertex instance. Then, the components of those vectors are set to corresponding indexes in the float arrays:
+```java
+    private static void convertDataToArrays(List<Vertex> vertices, List<Vector2f> textures,
+    		List<Vector3f> normals, float[] verticesArray, float[] texturesArray, float[] normalsArray) {
+    	for (int i = 0; i < vertices.size(); i++) {
+            Vertex currentVertex = vertices.get(i);
+            Vector3f position = currentVertex.getPosition();
+            Vector2f textureCoord = textures.get(currentVertex.getTextureIndex());
+            Vector3f normalVector = normals.get(currentVertex.getNormalIndex());
+            verticesArray[i * 3] = position.x;
+            verticesArray[i * 3 + 1] = position.y;
+            verticesArray[i * 3 + 2] = position.z;
+            texturesArray[i * 2] = textureCoord.x;
+            texturesArray[i * 2 + 1] = 1 - textureCoord.y;
+            normalsArray[i * 3] = normalVector.x;
+            normalsArray[i * 3 + 1] = normalVector.y;
+            normalsArray[i * 3 + 2] = normalVector.z;
+    	}
+    }
+```
+
+Then, **indices** List is converted to float array (**indicesArray**) with the method **convertIndicesListToArray**:
+```java
+    private static int[] convertIndicesListToArray(List<Integer> indices) {
+        int[] indicesArray = new int[indices.size()];
+        for (int i = 0; i < indicesArray.length; i++) {
+            indicesArray[i] = indices.get(i);
+        }
+        return indicesArray;
+    }
+```
+
+Finally, all of the float arrays which are required to represent (and render) a model are stored as a _**ModelData**_ instance (**data**). ModelData class is basically a storage for data which is used to render a 3D model. This includes a float array of vertex positional vector components, texture coordinates, normal vector components and an int array of indices.
+```java
+ModelData data = new ModelData(vertexPosArray, texturesArray, normalsArray, indicesArray);
+```
+
+Then, a new GameEntity instance is returned using the constructor **GameEntity(ModelData data, String texturePath)**:
+```java
+        //the constructor for GameEntity related to ModelData:
+	public GameEntity(ModelData data, String texturePath) throws Exception {
+		modelTexture = new renderEngine.Texture(texturePath);
+		mesh = new Mesh(data.getVertices(), data.getIndices(), data.getTextureCoordinates(), modelTexture);
+		setDefaultPRS();
+	}
+
+        //call to the constructor from loadObjModel:
+        return new GameEntity(data, texturePath);
+
 ```
