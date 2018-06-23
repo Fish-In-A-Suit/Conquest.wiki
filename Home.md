@@ -14,6 +14,11 @@ All of the explanation about this repository and the game can be found here:
   - theme: fantasy
   - genre; MMO
   - world size: huge
+### Render engine
+  - textureless model default colour: rgb(237, 14, 196) | OpenGL(0.93f, 0.05f, 0.77f)
+
+# Tools:
+  - Hex to RGB to OpenGL colour code converter: https://openglcolor.mpeters.me/
 
 # Gameplay
 todo
