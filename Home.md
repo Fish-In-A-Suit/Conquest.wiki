@@ -46,3 +46,16 @@ These are just some of my favourite pictures in low-poly style. The end result o
 
 ![weapons](https://cdna.artstation.com/p/assets/images/images/008/312/348/large/fabian-orrego-war04.jpg?1511934221)
 
+![Balloons](https://heydesign.com/wp-content/uploads/2016/12/d58df033007887.569d4c8589d18.jpg)
+
+![Lorcha boat](https://heydesign.com/wp-content/uploads/2016/12/b963ef45244927.584577880f4df.jpg)
+
+![castle](https://heydesign.com/wp-content/uploads/2016/12/e6fd9233007887.569d4c8590294.jpg)
+
+![Castle (desert)](https://heydesign.com/wp-content/uploads/2016/12/1cf85d33007887.569d4c858f172.jpg)
+
+![Kangaroo](https://heydesign.com/wp-content/uploads/2016/12/730d0f33007887.569d4c858e137.jpg)
+
+
+
+
