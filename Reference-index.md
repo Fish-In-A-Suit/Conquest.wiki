@@ -15,6 +15,16 @@
   - [How to design a rendering engine?](https://www.gamedev.net/forums/topic/476852-engine-design-renderer---scene-manager-interaction/) (forum question)
   - [Drawing a cube with indexed arrays](http://in2gpu.com/2015/07/09/drawing-cube-with-indices/)
 
+## Lighting
+  - OpenGL 4.0 Shading Language Cookbook by David Wolff pages 81-105
+  - OpenGL Programming Guide, 8th edition (D. Shreiner, G. Seller, J. Kessenich, B.L-Kane) pages 359-400
+  - OpenGL game programming by Kevin Hawkins pages 181-206
+  - [Lighting in OpenGL by Jeffrey Chastine](https://www.youtube.com/watch?v=gFZqzVQrw84) MUST WATCH 
+  - [Per-pixel lighting by ThinMatrix](https://www.youtube.com/watch?v=bcxX0R8nnDs)
+## Shadows
+  - OpenGL 4.0 Shading Language Cookbook by David Wolff pages 235-263
+  - OpenGL Programming Guide, 8th edition (D. Shreiner, G. Seller, J. Kessenich, B.L-Kane) pages 400, 401
+
 ## Textures
   - [Basic texture mapping](http://ogldev.atspace.co.uk/www/tutorial16/tutorial16.html)
 
