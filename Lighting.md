@@ -48,7 +48,7 @@ Ambient lighting by itself doesn't add the most interesting results, since a 3D 
 ### Diffuse lighting
 Diffuse lighting component of the classic lighting model adds significant visual realism to 3D models, since faces of models which are closer (and facing) a light source appear brighter than faces that are farther (or turned) away from the light source.
 
-To implement diffuse lighting, two vectors are needed: a **normal vector** of a vertex and a **vector from a vertex to the source of the light**. Then, the **diffuse lighting constant** (which ranges from 0 to 1) is found by dotting these two vectors (which have to be **normalized**!). If these two vectors are completely parallel (ie, a vertex is facing the light source directly), then their dot product is 1, which is the brightest value for the diffuse component. If these two vectors are perpendicular, then their dot product is 0, which is the darkest value for the diffuse component. 
+To implement diffuse lighting, two vectors are needed: a **normal vector** of a vertex and a vector from a vertex to the source of the light (called **directed light ray**). Then, the **diffuse lighting constant** (which ranges from 0 to 1) is found by dotting these two vectors (which have to be **normalized**!). If these two vectors are completely parallel (ie, a vertex is facing the light source directly), then their dot product is 1, which is the brightest value for the diffuse component. If these two vectors are perpendicular, then their dot product is 0, which is the darkest value for the diffuse component. 
 
 ![Diffuse light](https://learnopengl.com/img/lighting/diffuse_light.png)
 
