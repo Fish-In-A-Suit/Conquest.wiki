@@ -4,8 +4,8 @@ This is a 3D model, which is not lit by any light source:
 
 ![pine tree](https://image.ibb.co/ezUhuy/pineTree.png)
 
-## Lighting models
-### Classic lighting model (Blinn-Phong model)
+# Lighting models
+## Classic lighting model (Blinn-Phong model)
 This lighting model adds up a set of independently computed lighting components to get a total lighting effect for a particučar spot on a material surface. These components are **ambient**, **diffuse** and **specular**.
 
 ![blinn phong model](https://learnopengl.com/img/lighting/basic_lighting_phong.png)
@@ -13,3 +13,31 @@ This lighting model adds up a set of independently computed lighting components 
   - **ambient lighting**: objects are almost never completely dark (even when it is dark there is usually still some light somewhere, such as a moon, for example). To simulate this we use _ambient lighting constant_ that always gives objects some colour.
   - **diffuse lighting**: simulates the directional impact a light has on an object. This is the most visually significant component of the lighting model, since the more a part of an object faces a light source, the brighter it becopmes.
   - **specular lighting**: simulates the bright spot of a light that appears on shiny objeccts. Specular highlights are often more inclined to the colour of the light than the colour of the object (for example, if a purple light shines on a white shiny surface, the surface appears purple). Do note, however, that this lighting component is not used in flat shading technique (low-poly style, where each face has the same colour).
+
+### Ambient light
+Light usually does not come from a single light source, but from many light sources scattered all around us, even when they're not immediately visible. One of the properties of light is that it can scatter and bounce in many directions reaching spots that aren't in its direct vicinity; light can thus reflect on other surfaces and have an indirect impact on the lighting of an object. Algorithms that take this into consideration are called **global illumination algorithms**, but these are memory-expensive and/or complicated.
+
+To avoid such expensive algorithms, a very simplistic model of global illumination can be used - **ambient lighting**. This can be implemented quite simply, by adding a constant (ambientConstant) to the fragment shader and then multiply the final output colour of a fragment by this constant:
+```
+#version 330
+
+in vec2 outTexCoord;
+layout (location = 0) out vec4 fragColour;
+
+uniform sampler2D texture_sampler;
+uniform vec3 colour;
+uniform int useColour;
+
+float ambientConstant;
+
+void main() {
+  
+    ambientConstant = 0.2f;
+    
+	if (useColour == 1) {
+	    fragColour = ambientConstant * vec4(colour, 1);
+	} else {
+	    fragColour = ambientConstant * texture(texture_sampler, outTexCoord);
+    }
+}
+```
