@@ -17,7 +17,7 @@ This lighting model adds up a set of independently computed lighting components 
 ### Ambient light
 Light usually does not come from a single light source, but from many light sources scattered all around us, even when they're not immediately visible. One of the properties of light is that it can scatter and bounce in many directions reaching spots that aren't in its direct vicinity; light can thus reflect on other surfaces and have an indirect impact on the lighting of an object. Algorithms that take this into consideration are called **global illumination algorithms**, but these are memory-expensive and/or complicated.
 
-To avoid such expensive algorithms, a very simplistic model of global illumination can be used - **ambient lighting**. This can be implemented quite simply, by adding a constant (ambientConstant) to the fragment shader and then multiply the final output colour of a fragment by this constant:
+To avoid such expensive algorithms, a very simplistic model of global illumination can be used - **ambient lighting**. This can be implemented quite simply, by adding a constant (**ambientConstant**) to the fragment shader and then multiply the final output colour of a fragment by this constant:
 ```
 #version 330
 
@@ -41,3 +41,9 @@ void main() {
     }
 }
 ```
+Ambient lighting by itself doesn't add the most interesting results, since a 3D model still looks 2Dish. For example, by using **ambientConstant** of `0.2f` in the above fragment shader, the pine tree model would be rendered as:
+
+![pine tree ambient](https://image.ibb.co/nvHwMd/pine_Tree_ambient.png)
+
+### Diffuse lighting
+Diffuse lighting component of the classic lighting model adds significant visual realism to 3D models, since faces of models which are closer (and facing) a light source appear brighter than faces that are farther (or turned) away from the light source.
