@@ -48,8 +48,12 @@ Ambient lighting by itself doesn't add the most interesting results, since a 3D 
 ### Diffuse lighting
 Diffuse lighting component of the classic lighting model adds significant visual realism to 3D models, since faces of models which are closer (and facing) a light source appear brighter than faces that are farther (or turned) away from the light source.
 
-To implement diffuse lighting, two vectors are needed: a **normal vector** of a vertex and a vector from a vertex to the source of the light (called **directed light ray**). Then, the **diffuse lighting constant** (which ranges from 0 to 1) is found by dotting these two vectors (which have to be **normalized**!). If these two vectors are completely parallel (ie, a vertex is facing the light source directly), then their dot product is 1, which is the brightest value for the diffuse component. If these two vectors are perpendicular, then their dot product is 0, which is the darkest value for the diffuse component. 
+To implement diffuse lighting, two vectors are needed: a **normal vector** of a vertex and a vector from a vertex to the source of the light (called **directed light ray**). Then, the **diffuse lighting constant** (which ranges from 0 to 1) is found by dotting these two vectors (which have to be **normalized**!).
+
+When calculating lighting we usually do not care about the magnitude of a vector or their position; we only care about their direction. Because we only care about their direction almost all the calculations are done with unit vectors since it simplifies most calculations (like the dot product). So when doing lighting calculations, make sure you always normalize the relevant vectors to ensure they're actual unit vectors. **Forgetting to normalize a vector is a popular mistake.**
+
+If these two vectors are completely parallel (ie, a vertex is facing the light source directly), then their dot product is 1, which is the brightest value for the diffuse component. If these two vectors are perpendicular, then their dot product is 0, which is the darkest value for the diffuse component. 
 
 ![Diffuse light](https://learnopengl.com/img/lighting/diffuse_light.png)
 
-But what if the angle between these two vectors is more than 90 degrees?
+But what if the angle between these two vectors is more than 90 degrees? If the angle is greater than 90 degrees, then diffuse component becomes negative. Since diffuse component can only range from 0 to 1, GLSL built-in **float max(float x, float y)** method is used, with diffuse component being passed as first parameter and `0.0f` as second parameter. This method returns the highest of both of its parameters. Therefore, if a diffuse component is less than `0.0f`, max method will clamp it to `0.0f`.
