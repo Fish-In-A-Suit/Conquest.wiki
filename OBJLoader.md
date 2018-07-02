@@ -4,19 +4,21 @@ This class is responsible for reading geometry data from a wavefront .obj file a
 
 To put it shortly, this method reads all of the lines of a .obj file, stores data out of each line into corresponding lists based on line qualifiers at the beginning of each line, reorders these lists and stores reordered values in arrays, so these values can be rendered by OpenGL and finally stores all of this ordered information about a model as a **_ModelData_** instance and passes this to the constructor for `GameEntity(ModelData data, String texturePath);`
 
-At the start of the method, some lists and arrays are defined:
+First, a full String for a texture (.png image) is created out of **textureName** (do note that textures are expected to be located inside `resources/textures/`)
+
+Then some lists and arrays are defined, which are used throughout the method to store or sort data read out of .obj file:
 ```
-  - List<Vector3f> vertices
-  - List<Vector2f> textures
-  - List<Vector3f> normals
-  - List<Integer> indices
-
-  - float[] vertexPosArray
-  - float[] texturesArray
-  - float[] normalsArray 
-  - int[] indicesArray
-
-  - String line
+    List<Vertex> vertices = null;
+    List<Vector2f> textures = null;
+    List<Vector3f> normals = null;
+    List<Integer> indices = null;
+		
+     String line;
+		
+     float[] vertexPosArray = null;
+     float[] texturesArray = null;
+     float[] normalsArray = null;
+     int[] indicesArray = null;
 ```
 The _**List**_s will be used as storage for the data which is read from the .obj file. This data is read and stored dynamically, which renders arrays useless, as they have to be created with pre-specified fixed ranges. The arrays, however, are used for storage for vertex data after the .obj file is completely read. First, vertex data is reordered and then added to the array of corresponding vertex data (either vertex position, texture or normal).
 
