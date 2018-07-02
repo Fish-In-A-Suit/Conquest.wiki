@@ -1,8 +1,10 @@
-This class is responsible for reading geometry data from a wavefront .obj file and passing it in the correct order to the constructor `GameEntity(float[] vPositions, int[] indices, float[] textureCoordinates, String texturePath)`. The above task is performed using the method **loadObjModel(String fileName, String texturePath)**.
+This class is responsible for reading geometry data from a wavefront .obj file and creating a GameEntity instance out of it. To perform this task, method**loadObjModel(String fileName, String texturePath)** is used.
   - **fileName** corresponds to the name of the .obj file in the resources/models/ folder. Example: The fileName for file `resources/models/cube.obj` is `cube`
   - **texturePath** corresponds to the full path to the corresponding texture image (it's preferred to keep it stored inside `resources/textures`)
 
-At the start of the method, a couple of lists and arrays are defined:
+To put it shortly, this method reads all of the lines of a .obj file, stores data out of each line into corresponding lists based on line qualifiers at the beginning of each line, reorders these lists and stores reordered values in arrays, so these values can be rendered by OpenGL and finally stores all of this ordered information about a model as a **_ModelData_** instance and passes this to the constructor for `GameEntity(ModelData data, String texturePath);`
+
+At the start of the method, some lists and arrays are defined:
 ```
   - List<Vector3f> vertices
   - List<Vector2f> textures
