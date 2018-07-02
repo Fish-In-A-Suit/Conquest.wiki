@@ -24,7 +24,72 @@ The _**List**_s will be used as storage for the data which is read from the .obj
 
 An additional String called **line** is added, which is later used by a _**BufferedReader**_ instance to read through the file.
 
-Here, the term _**Vertex**_ first appears: `List<Vertex> vertices`. Each _**Vertex**_ instance corresponds to a single point (vertex) if a 3D mesh (model). Each such point MUST have an associated position and it can also possibly have two texture coordinates and a normal vector (but it's not necessery). Position, texture coordinates and normal vector of vertices are already stored in Lists. Therefore, specifying them once again using "raw form" (ie Vectors) isn't the smartest idea, since date would be duplicated. Therefore, they are specified with numbers, which tell where in the corresponding array a vertex positional vector, texture coordinates or a normal vector is located. In other words, these numbers specify an index of a specific element and are therefore called **indices**. Variables **position**, **textureIndex** and **normalIndex** (which comprise a _**Vertex**_ instance) all refer to a specific element in a corresponding List (of positional vectors, texture coordinates or normal vectors).
+Here, the term _**Vertex**_ first appears: `List<Vertex> vertices`. Each _**Vertex**_ instance corresponds to a single point (vertex) if a 3D mesh (model). Each such point MUST have an associated position and it can also possibly have two texture coordinates and a normal vector (but it's not necessery). Position, texture coordinates and normal vector of vertices are already stored in Lists. Therefore, specifying them once again using "raw form" (ie Vectors) isn't the smartest idea, since date would be duplicated. Therefore, they are specified with numbers, which tell where in the corresponding array a vertex positional vector, texture coordinates or a normal vector is located. In other words, these numbers specify an index of a specific element and are therefore called **indices**. Variables **position**, **textureIndex** and **normalIndex** (which comprise a _**Vertex**_ instance) all refer to a specific element in a corresponding List (of positional vectors, texture coordinates or normal vectors). This code represents **_Vertex_** class:
+```java
+public class Vertex {
+	private static final int NO_INDEX = -1;
+	
+	private Vector3f position;
+	private int textureIndex = NO_INDEX;
+	private int normalIndex = NO_INDEX;
+	private Vertex duplicateVertex = null;
+	private int index;
+	private float length;
+	
+	public Vertex(int index, Vector3f position) {
+		this.index = index;
+		this.position = position;
+		this.length = position.length();
+	}
+	
+	public int getIndex() {
+		return index;
+	}
+	
+	public float getLength() {
+		return length;
+	}
+	
+	public boolean isSet() {
+		return textureIndex != NO_INDEX && normalIndex != NO_INDEX;
+ 	}
+	
+	public boolean hasSameTextureAndNormal(int textureIndexOther, int normalIndexOther) {
+		return textureIndexOther == textureIndex && normalIndexOther == normalIndex;
+	}
+	
+	public void setTextureIndex(int textureIndex) {
+		this.textureIndex = textureIndex;
+	}
+	
+	public void setNormalIndex(int normalIndex) {
+		this.normalIndex = normalIndex;
+	}
+	
+	public Vector3f getPosition() {
+		return position;
+	}
+	
+	public int getTextureIndex() {
+		return textureIndex;
+	}
+	
+	public int getNormalIndex() {
+		return normalIndex;
+	}
+	
+	public Vertex getDuplicateVertex() {
+		return duplicateVertex;
+	}
+	
+	public void setDuplicateVertex(Vertex duplicateVertex) {
+		this.duplicateVertex = duplicateVertex;
+	}
+}
+```
+**Note #1:** If a **_Vertex_** instance has no texture coordinates or a normal vector, then the value of **textureIndex** or **normalIndex** is `-1`.
+
+**Note #2:** Vertices that are part of a texture seam (ie, a line which breaks up a 3D model into bunches of 2D shapes, which is done in a DCC app such as Blender to perform UV mapping) have to be duplicated in order for texture mapping to work correctly, due to the face that vertices which are a part of a texture seam hold different texture coordinates. To keep track of these duplicate vertices, each **_Vertex_** instance has a field called **duplicateVertex**, which is assigned a **_Vertex_** instance if a vertex is a part of a texture seam. 
 
 Then, the code steps into a "big hefty" try loop. The following steps will analyse the code line by line:
 1. Create a new _**FileReader**_ instance based on the specified file name: `FileReader fr = new FileReader(new File("resources/models/" + fileName + ".obj"));`
