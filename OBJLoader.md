@@ -24,7 +24,7 @@ The _**List**_s will be used as storage for the data which is read from the .obj
 
 An additional String called **line** is added, which is later used by a _**BufferedReader**_ instance to read through the file.
 
-Here, the term _**Vertex**_ first appears: `List<Vertex> vertices`. Each _**Vertex**_ instance corresponds to a single point (vertex) if a 3D mesh (model). Each such point MUST have an associated position and it can also possibly have two texture coordinates and a normal vector (but it's not necessery).
+Here, the term _**Vertex**_ first appears: `List<Vertex> vertices`. Each _**Vertex**_ instance corresponds to a single point (vertex) if a 3D mesh (model). Each such point MUST have an associated position and it can also possibly have two texture coordinates and a normal vector (but it's not necessery). Position, texture coordinates and normal vector of vertices are already stored in Lists. Therefore, specifying them once again using "raw form" (ie Vectors) isn't the smartest idea, since date would be duplicated. Therefore, they are specified with numbers, which tell where in the corresponding array a vertex positional vector, texture coordinates or a normal vector is located. In other words, these numbers specify an index of a specific element and are therefore called **indices**.
 
 Then, the code steps into a "big hefty" try loop. The following steps will analyse the code line by line:
 1. Create a new _**FileReader**_ instance based on the specified file name: `FileReader fr = new FileReader(new File("resources/models/" + fileName + ".obj"));`
