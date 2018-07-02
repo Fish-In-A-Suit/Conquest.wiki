@@ -101,32 +101,26 @@ textures = new ArrayList<>();
 normals = new ArrayList<>();
 indices = new ArrayList<>();
 ```
-4. Read vertex position, vertex texture and vertex normal elements of the file:
+4. Read vertex position vectors, vertex texture coordinates and vertex normal elements of the file. If a line is an empty line ("") or it begins with a hashtag (#), then ignore this line. If not, then split the lines based on spacebar characters: `String[] splitLine = line.split(" ");` Then, the first Steing in the array of Strings obtained from the split line is evaluated: `switch(splitLine[0])`. If it equals to `v` (the line represents vertex position), then a new _**Vector3f**_ called **vertexPos** is created out of line data: `Vector3f vertexPos = new Vector3f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]), Float.parseFloat(splitLine[3]));`. Then, a new **_Vertex_** instance is created based on the current size of the **vertices** List (`vertices.size()` returns an int value which is equal to the number of elements inside this List. This number is used as an index which specifies the position of the newly added **_Vertex_** instance to the end of **vertices** List.
 ```java
-while((line = br.readLine()) != null) {
-				
-	if (!line.equals("") || !line.startsWith("#")) {
-	    String[] splitLine = line.split(" ");
+while((line = br.readLine()) != null) {	
+				if (!line.equals("") || !line.startsWith("#")) {
+					String[] splitLine = line.split(" ");
 					
-	    switch(splitLine[0]) {
-	    case "v":
-		Vector3f vertex = new Vector3f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]), Float.parseFloat(splitLine[3]));
-		vertices.add(vertex);
-		System.out.println("[OBJLoader.loadObjModel]: Vertex " + vertex.toString() + " has been added to vertices from " + fileName);
-		break;
-	    case "vt":
-		Vector2f texture = new Vector2f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]));
-                textures.add(texture);
-        	System.out.println("[OBJLoader.loadObjModel]: Texture coordinate [" + texture.x +  ", " + texture.y  + "] has been added to textures from " + fileName);
-        	break;
-	    case "vn":
-		Vector3f normal = new Vector3f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]), Float.parseFloat(splitLine[3]));
-        	normals.add(normal);
-        	System.out.println("OBJLoader.loadObjModel]: Normal " + normal + " has been added to normals from " + fileName);
-        	break;
-	    }
-       }
-}
+					switch(splitLine[0]) {
+					case "v":
+						Vector3f vertexPos = new Vector3f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]), Float.parseFloat(splitLine[3]));
+						Vertex newVertex = new Vertex(vertices.size(), vertexPos); //vertices.size() equals to how much there are currently elements in vertices --> index of the vertex
+						vertices.add(newVertex);
+						break;
+					case "vt":
+						Vector2f texture = new Vector2f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]));
+	    				textures.add(texture);
+	    				break;
+					case "vn":
+						Vector3f normal = new Vector3f(Float.parseFloat(splitLine[1]), Float.parseFloat(splitLine[2]), Float.parseFloat(splitLine[3]));
+	    				normals.add(normal);
+	    				break;
 ```
    - First, a new **line** is read as the condition to the while loop. If the end of the file is reached, the **line** variable will be assigned value **null** and the while loop will be terminated: `while((line = br.readLine()) != null)`
    - Then it is checked whether the **line** is not empty and that it doesn't start with a hashtag. If the condition is met (the line isn't empty and the line doesn't start with a hashtag), the contents of the if loop are executed:` if (!line.equals("") || !line.startsWith("#"))`. If the above condition is met, the following steps are executed:
