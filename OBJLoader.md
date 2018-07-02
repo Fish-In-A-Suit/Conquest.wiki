@@ -20,9 +20,11 @@ Then some lists and arrays are defined, which are used throughout the method to 
      float[] normalsArray = null;
      int[] indicesArray = null;
 ```
-The _**List**_s will be used as storage for the data which is read from the .obj file. This data is read and stored dynamically, which renders arrays useless, as they have to be created with pre-specified fixed ranges. The arrays, however, are used for storage for vertex data after the .obj file is completely read. First, vertex data is reordered and then added to the array of corresponding vertex data (either vertex position, texture or normal).
+The _**List**_s will be used as storage for the data which is read from the .obj file. Why use Lists you ask? Data is read out of .obj file dynamically - the program at the start doesn't know the number of the texture coordinates or normal vectors in a file. Arrays have to be initialized with a fixed size (number of elements which an array can accept), but how to do that if the number of elements (ex texture coordinates) isn't known? Lists, however, can be added data dynamically and are therefore a perfect choice.
 
 An additional String called **line** is added, which is later used by a _**BufferedReader**_ instance to read through the file.
+
+Here, the term _**Vertex**_ first appears: `List<Vertex> vertices`. Each _**Vertex**_ instance corresponds to a single point (vertex) if a 3D mesh (model). Each such point MUST have an associated position and it can also possibly have two texture coordinates and a normal vector (but it's not necessery).
 
 Then, the code steps into a "big hefty" try loop. The following steps will analyse the code line by line:
 1. Create a new _**FileReader**_ instance based on the specified file name: `FileReader fr = new FileReader(new File("resources/models/" + fileName + ".obj"));`
