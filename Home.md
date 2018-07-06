@@ -18,7 +18,9 @@ All of the explanation about this repository and the game can be found here:
   - textureless model default colour: rgb(237, 14, 196) | OpenGL(0.93f, 0.05f, 0.77f)
 
 # Tools:
+### Colour
   - Hex to RGB to OpenGL colour code converter: https://openglcolor.mpeters.me/
+  - Caucasion skin colours RGB: http://www.color-hex.com/color-palette/737
 
 # Gameplay
 todo
