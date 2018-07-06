@@ -108,6 +108,20 @@ This is the correct way to use a recursive method. First, `3` is passed to **red
 
 When the condition is met, the body of the if statement is skipped and current **n** is printed to console (`0`). Then, because the method `reduceByOne(0)` has completed executing and no further recursive call has been made, it is removed from the stack. The method that is waiting for `reduceByOne(0)` to comeplete is `reduceByOne(1)`. When `reduceByOne(0)` is completed and removed from the stack, the method `reduceByOne(1)` goes out of the if statement (since the method `reduceByOne(0)`) is completed and prints `1` to console. The method waiting for `reduceByOne(1)` to complete is `reduceByOne(2)`. When `reduceByOne(1)` is completed, `reduceByOne(2)` proceeds execution, goes out of the if statement and prints `2` to console. Repeated for `reduceByOne(3)`.
 
+### Comparing String literals
+When you compare a variable with a string literal, most of people would do that this way:
+```
+if (state.equals("OK")) {
+  ...
+}
+```
+However, if state is null, then a NullPointerException is thrown. A better way to do it is to always put the String literal in front:
+```
+if ("OK".equals(state)) {
+  ...
+}
+```
+If state variable is now null, a NullPointerException won't be thrown.
 
 
 
