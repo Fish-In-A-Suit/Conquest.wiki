@@ -21,6 +21,7 @@ All of the explanation about this repository and the game can be found here:
 ### Colour
   - Hex to RGB to OpenGL colour code converter: https://openglcolor.mpeters.me/
   - Caucasion skin colours RGB: http://www.color-hex.com/color-palette/737
+  - Hair colour rgb: http://www.collectedwebs.com/art/colors/hair/
 
 # Gameplay
 todo
