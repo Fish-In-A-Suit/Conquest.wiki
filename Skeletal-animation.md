@@ -36,7 +36,18 @@ The renderer's job is to take in an AnimatedModel instance and render it onto th
   - **float timeStamp**
 
 ### Animator
-The role of this class is to apply an animation to _**AnimatedModel**_. It runs through the animation and finds out what the current pose of a model should be at each frame (based on the animation) and put _**AnimatedModel**_ in that pose by setting the joint transforms. To do this, the _**Animator**_ class requires access to **currenntAnimation** (the animation that is currently being carried out) and the current time of the animation, ie how far through the animation it has already come ... it increases this time every frame so that the animation keeps progressing. When the time gets bigger than  the length of the animation, it sets it back to zero, so that the animation plays from the beginning again. For any given time in the animation, to find out what the current pose should be, it gets the previous and next keyframes and it interpolates between the poses at those keyframes based on how far the animation currently is. To interpolate between two poses, the position and rotation of each joints need to be interpolated (this data is stored in JointTransform)
+The role of this class is to apply an animation to _**AnimatedModel**_. It runs through the animation and finds out what the current pose of a model should be at each frame (based on the animation) and put _**AnimatedModel**_ in that pose by setting the joint transforms. To do this, the _**Animator**_ class requires access to **currenntAnimation** (the animation that is currently being carried out) and the current time of the animation, ie how far through the animation it has already come ... it increases this time every frame so that the animation keeps progressing. When the time gets bigger than  the length of the animation, it sets it back to zero, so that the animation plays from the beginning again. For any given time in the animation, to find out what the current pose should be, it gets the previous and next keyframes and it interpolates between the poses at those keyframes based on how far the animation currently is. To interpolate between two poses, the position and rotation of each joints need to be interpolated (this data is stored in JointTransform).
+
+Interpolating between two positions is simple: just interpolate between x, y and z values. Interpolating between rotations, however, is much more difficult. If you try to interpolate between each of the components of two Euler rotations (rotx, roty, rotz), the results won't be correct and often an occurrence known as deadlock occurs, where the object's rotation is fixed to some weird value. Therefore, to represent the rotation of joint transforms at each keyframe, quaternions are used. These make it very easy to correctly interpolate between two rotations by using a method called SLERP. Once we've interpolated between two quaternions defining two joint rotations for a given pose, it's also pretty easy to convert the quaternion rotation into a rotation matrix, which is then applied to transformation matrices when the final joint transforms are calculated.
+
+## Loaders
+We need two loaders: one to load mesh data from a Collada file, and the other to load animation data from a Collada file.
+
+### ModelLoader
+The role of this class is to load mesh data from a Collada (.dae) file
+
+### AnimationLoader
+Loads animation data (all keyframes etc) from a Collada file.
 
 ### JointTransform
   - _**Vector3f**_ position
