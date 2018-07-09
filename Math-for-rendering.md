@@ -123,6 +123,16 @@ X Y Z 1
 ```
 So, to implememt a column-order translation matrix, you must set m30 = x, m31 = y and m32 = z.
 
+### Computing the determinant of a 4x4 matrix
+There are several different ways of computing a 4x4 matrix, such as:
+  - block-diagonal approximations
+  - Laplace (cofactor) expansion
+  - [Leibniz formula for determinants](https://en.wikipedia.org/wiki/Leibniz_formula_for_determinants)
+  - principal minors of inverses
+  - sparse inverse approximations
+
+(http://www4.ncsu.edu/~ipsen/ps/slides_iwasep.pdf)
+
 ## References
   - http://www.julapy.com/blog/2008/12/22/quaternion-rotation/
   - https://introcs.cs.princeton.edu/java/32class/Quaternion.java.html
