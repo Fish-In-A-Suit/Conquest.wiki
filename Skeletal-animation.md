@@ -16,6 +16,7 @@ This is an overview of the code (classes) that will be used to implement animati
 
 ![animation overview](https://image.ibb.co/idPwnT/animation_overview.png)
 ### AnimatedModel
+An animated model is made out of two things: the skeleton and the skin. The skeleton is made up of joints (or bones as some call them), which are in a hierarchy. The skin refers to the mesh data (vertices and their attribtues).
   - _**Joint**_ jointHierachy
   - _**Mesh**_, which holds vertex positions, texture coordinates and normals, which are stored inside a vao. Now, hoewever, each vertex is going to need some extra information about how it should be affected by the joints (**jointIDs** and **weights**, both stored as vec3 - allow a vertex to be affected by maximum up to three joints for simplicity, where weights determine how much each of those joints affect the vertex in question).
 
