@@ -31,6 +31,10 @@ The renderer's job is to take in an AnimatedModel instance and render it onto th
 ### Animation
   - **KeyFrame[] frames** - a series of keyframes
 
+### JointTransform
+  - _**Vector3f**_ position
+  - _**Quaternion**_ rotation
+
 ### KeyFrame (is just a certain pose, represented as joint transform for every join in the skeleton at certain time)
   - (pose) **JointTransform[] transforms**; if a model has 10 joints, then the length of JointTransform[] array is going to have 10 transforms (one for each joint). Note: these transforms are all in relation to the parent joint, rather in relation to the model's origin --> between JointTransform[] transforms (in KeyFrame) and Matrix4f transform (in Joint), the transforms are going to have to be calculated into model-space coordinate system. 
   - **float timeStamp**
@@ -49,6 +53,3 @@ The role of this class is to load mesh data from a Collada (.dae) file
 ### AnimationLoader
 Loads animation data (all keyframes etc) from a Collada file.
 
-### JointTransform
-  - _**Vector3f**_ position
-  - _**Quaternion**_ rotation
