@@ -43,6 +43,8 @@
   - [RotationMatrix](https://www.opengl.org/discussion_boards/showthread.php/171651-Rotation-Matrix) (forum question)
   - [Transformations in OpenGL](https://open.gl/transformations)
   - [Right vs left handed CS](https://gamedev.stackexchange.com/questions/14572/left-hand-and-right-hand-coordinate-systems)
+  - [Introduction to matrix inverse](https://www.mathsisfun.com/algebra/matrix-inverse.html)
+  - [Matrix inverse using elementary row operations (Gauss-Jordan)](https://www.mathsisfun.com/algebra/matrix-inverse-row-operations-gauss-jordan.html)
 
 # World generation
   - [Making maps with perlin noise](https://www.redblobgames.com/maps/terrain-from-noise/)
