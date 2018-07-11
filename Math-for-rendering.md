@@ -134,6 +134,9 @@ There are several different ways of computing a 4x4 matrix, such as:
 ### Computing the inverse of a matrix
 The most efficient way of computing a matrix inverse is by using a process called **Gauss-Jordan elimination**. If A is an n × n square matrix, then one can use row reduction to compute its inverse matrix, if it exists. First, the n × n identity matrix is augmented to the right of A, forming an n × 2n block matrix [A | I]. Now through application of elementary row operations, find the reduced echelon form of this n × 2n matrix. The matrix A is invertible if and only if the left block can be reduced to the identity matrix I; in this case the right block of the final matrix is A−1. If the algorithm is unable to reduce the left block to I, then A is not invertible.
 
+Take a look here for how to compute matrix inverse:
+https://github.com/LWJGL/lwjgl/blob/master/src/java/org/lwjgl/util/vector/Matrix4f.java
+
 ## References
   - http://www.julapy.com/blog/2008/12/22/quaternion-rotation/
   - https://introcs.cs.princeton.edu/java/32class/Quaternion.java.html
