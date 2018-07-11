@@ -1,1 +1,1 @@
-Animation is a series of keyframes
+**Animation is a series of keyframes and a keyframe is a certain pose at certain time of the animation.** The job ob _**Animator **_is to keep track of the current animation time (**animationTime**), which it increases every frame so that the animation keeps progressing and each frame it also has to calculate the current pose of the model by interpolating between the poses at previous and next keyframe.
