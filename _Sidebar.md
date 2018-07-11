@@ -59,6 +59,8 @@
   - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
   - [Rendering with index buffers](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
 
+  - [Skeletal animation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Skeletal-animation)
+
   - [Setting up Eclipse for LWJGL development](https://github.com/Fish-In-A-Suit/Conquest/wiki/Setting-up-Eclipse-for-LWJGL-development)
   - [HashMap](https://github.com/Fish-In-A-Suit/Conquest/wiki/HashMaps)
   - [Lamba expressions](https://github.com/Fish-In-A-Suit/Conquest/wiki/Anonymous-inner-classes-and-lambdas)
