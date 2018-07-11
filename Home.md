@@ -20,6 +20,7 @@ All of the explanation about this repository and the game can be found here:
 # Tools:
 ### Colour
   - Hex to RGB to OpenGL colour code converter: https://openglcolor.mpeters.me/
+  - RGB to integer conversion: https://www.shodor.org/stella2java/rgbint.html
   - Caucasion skin colours RGB: http://www.color-hex.com/color-palette/737
   - Hair colour rgb: http://www.collectedwebs.com/art/colors/hair/
 
