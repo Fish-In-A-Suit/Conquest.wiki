@@ -62,6 +62,7 @@
   - [Skeletal animation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Skeletal-animation)
     - [Joint](https://github.com/Fish-In-A-Suit/Conquest/wiki/Joint)
     - [AnimatedModel](https://github.com/Fish-In-A-Suit/Conquest/wiki/AnimatedModel)
+    - [animatedEntityVertex.glsl](https://github.com/Fish-In-A-Suit/Conquest/wiki/animatedEntityVertex.glsl)
 
   - [Setting up Eclipse for LWJGL development](https://github.com/Fish-In-A-Suit/Conquest/wiki/Setting-up-Eclipse-for-LWJGL-development)
   - [HashMap](https://github.com/Fish-In-A-Suit/Conquest/wiki/HashMaps)
