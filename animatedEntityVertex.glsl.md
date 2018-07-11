@@ -46,4 +46,10 @@ We're just calculating **gl_Position** by multiplying the position of the vertex
 
 The for loop loops once for every joint that could affect this vertex. For each joint that affects the vertex, we first get the index of the joint from **in_jointIndices** and then use that index to get the current transform for that joint from the **jointTransforms** array. Then, this transform (**jointTransform**) is applied to the original vertex position, which transforms the vertex from its original position to the desired position in the pose, as if it was affected by that single joint: `vec4 posePosition = jointTransform * vec4(in_position, 1.0);` That happens for each joint that affects the vertex, giving us three different end positions and then we basically take a weighted average of those three final positions by multiplying them by the associated joint weight and adding them to **totalLocalPos**: `totalLocalPos += posePosition * in_weights[i];`
 
+The exact same thing is performed on the normal for that vertex, since the normal vector is also going to change by the deformation of the vertex.
+```
+vec4 worldNormal = jointTransform * vec4(in_normal, 0.0);
+totalNormal += worldNormal * in_weights[i];
+```
+
 
