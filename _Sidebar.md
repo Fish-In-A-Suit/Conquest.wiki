@@ -65,6 +65,8 @@
     - [animatedEntityVertex.glsl](https://github.com/Fish-In-A-Suit/Conquest/wiki/animatedEntityVertex.glsl)
     - [Animation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Animation)
     - [KeyFrame](https://github.com/Fish-In-A-Suit/Conquest/wiki/KeyFrame)
+    - [JointTransform](https://github.com/Fish-In-A-Suit/Conquest/wiki/JointTransform)
+    - 
 
   - [Setting up Eclipse for LWJGL development](https://github.com/Fish-In-A-Suit/Conquest/wiki/Setting-up-Eclipse-for-LWJGL-development)
   - [HashMap](https://github.com/Fish-In-A-Suit/Conquest/wiki/HashMaps)
