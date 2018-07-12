@@ -66,7 +66,7 @@
     - [Animation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Animation)
     - [KeyFrame](https://github.com/Fish-In-A-Suit/Conquest/wiki/KeyFrame)
     - [JointTransform](https://github.com/Fish-In-A-Suit/Conquest/wiki/JointTransform)
-    - 
+    - [Quaternion](https://github.com/Fish-In-A-Suit/Conquest/wiki/Quaternion)
 
   - [Setting up Eclipse for LWJGL development](https://github.com/Fish-In-A-Suit/Conquest/wiki/Setting-up-Eclipse-for-LWJGL-development)
   - [HashMap](https://github.com/Fish-In-A-Suit/Conquest/wiki/HashMaps)
