@@ -256,3 +256,8 @@ These calculations all take place in `applyPoseToJoints(Map<String, Matrix4f> cu
 
 Blue shape refers to the original position of a joint in a model when no animation is applied. Purple position is the position of the joint in the current pose. The transform that we are trying to calculate is denoted by the green arrow. We have model-space joint transform in the pose position, since we've calculated it in the `applyPoseToJoints` method (**currentTransform**). To perform the calculation, the original model-space position of the joint when no animation is applied is needed aswell ("model-space bind transform"). The calculation seems pretty easy, since the majority of the people would subtract T and S. However, 4x4 matrices are not vectors. In matrix math, the same result is achieved by multiplying model-space pose transform of a joint (**T**) with the inverse of the local bind transform (**S**):
 
+![matrix transform correct](https://preview.ibb.co/eo4V48/matrix_transform_1.png)
+
+This final transform is then set to the current _**Joint**_ instance as it's **transform**.
+
+After this method is called for all the joints, the model will be able to be rendered in the current pose.
