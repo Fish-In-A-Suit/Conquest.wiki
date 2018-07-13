@@ -1,5 +1,7 @@
 **Animation is a series of keyframes and a keyframe is a certain pose at certain time of the animation.** The job ob _**Animator**_ is to apply an animation to an _**AnimatedModel**_ by going though the animation, calculating the current pose of the model and setting joint transforms accordingly.
 
+Every frame Animator increases the animation time, so that the animation keeps progressing. It then calculates the current pose in bone-space by interpolating between poses at previous and next keyframes. Finally it calculates and sets the joint transforms in model-space for all the joints to apply the pose to the model.
+
 ```java
 package animation;
 
