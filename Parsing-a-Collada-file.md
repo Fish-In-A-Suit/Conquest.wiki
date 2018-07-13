@@ -21,6 +21,16 @@ Geometries library stores basic mesh data, same as the one you'd expect to find 
 In comparison to .obj, the Collada format already gives you the number of floats that are in a desired array, specified by the **count** variable. _Accessor_ section gives further information about model data - for vertex positions, it tells how many floats comprise one vertex position and how many vertex positional vectors there are in total.
 `<accessor source="#Cube_000-mesh-positions-array" count="911" stride="3">` <-- This tells that there are 911 vertex positional vectors and that each vector is comprised of 3 floats. Similar for normals and textures.
 
-Indices are defined in the _Polylist_ section - similar to face elements in .obj, just that Collada has all of this information specified in one single line. For example, consider the following: `<p>8 0 0 19 0 1 2 0 2 75 1 3 79 1 4 56 ... etc`. Here, vertex definitions follow this paradigm: `vertex_pos vertex_normal vertex_texCoord vertex_colour`.
+Indices are defined in the _Polylist_ node - similar to face elements in .obj, just that Collada has all of this information specified in one single line. Prior to reading indices specified in `<p>` node make sure to take a look at `input` nodes to see how many indexes comprise one vertex:
+```
+ <polylist material="Material-material" count="1822">
+          <input semantic="VERTEX" source="#Cube_000-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_000-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_000-mesh-map-0" offset="2" set="0"/>
+          <vcount> 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 ... etc
+          <p> 8 0 0 19 0 1 2 0 2 75 1 3 79 1 4 56 1 5 77 2 6 59 2 7 80 2 8 14 3 9 13 3 10 16 3 11
+</polylist>
+```
+In my example, indices follow vertex_position vertex_normal and vertex_texcoord paradigm. For example, `8 0 0` defines that that face is comprised of the vertex position at index 8 (+1 +2 ?), vertex normal at index 0 (+1 +2 ?) and texture coordinate at index 0 (+1 ?) in corresponding arrays.
 
 
