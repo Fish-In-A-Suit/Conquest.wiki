@@ -59,6 +59,8 @@ An example of joints section would be the following:
 ```
 The line  `<Name_array id="Armature_tobby-skin-joints-array" count="29"> ... ` is important, since it tells us the index of all of the joints in the model. `torso` joint is index 0, `chest` joint is index 1, `neck` joint is index 2 and so on. To confirm that this information refers to the list of joints, take a look at the _joints_ node (xml section below). The line `<input semantic="JOINT" source="#Armature_tobby-skin-joints"/>` tells that joints can be found at source specified by `#Armature_tobby-skin-joints` String, which is the same as the source of the node where the names of the joints are listed.
 
+Furthermore, all of the inverse bind transforms of joints can also be found (`<input semantic="INV_BIND_MATRIX" source="#Armature_tobby-skin-bind_poses"/>`). Therefore, inverse bind transforms can be loaded directly from the file, rather than calculating them in the program. These transforms are 4x4 matrices and are stored row by row. So the inverse bind matrix for the torso joint (which is the first joint specified) can be obtained by reading the first 16 values of the bind poses array (4 rows, each of 4 elements = 16 elements in total which comprise the inverse bind matrix).
+
 An example of weights section would be the following:
 ```xml
 <source id="Armature_tobby-skin-weights">
