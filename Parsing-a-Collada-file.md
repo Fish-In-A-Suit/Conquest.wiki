@@ -21,4 +21,6 @@ Geometries library stores basic mesh data, same as the one you'd expect to find 
 In comparison to .obj, the Collada format already gives you the number of floats that are in a desired array, specified by the **count** variable. _Accessor_ section gives further information about model data - for vertex positions, it tells how many floats comprise one vertex position and how many vertex positional vectors there are in total.
 `<accessor source="#Cube_000-mesh-positions-array" count="911" stride="3">` <-- This tells that there are 911 vertex positional vectors and that each vector is comprised of 3 floats. Similar for normals and textures.
 
+Indices are defined in the _Polylist_ section - similar to face elements in .obj, just that Collada has all of this information specified in one single line. For example, consider the following: `<p>8 0 0 19 0 1 2 0 2 75 1 3 79 1 4 56 ... etc`. Here, vertex definitions follow this paradigm: `vertex_pos vertex_normal vertex_texCoord vertex_colour`.
+
 
