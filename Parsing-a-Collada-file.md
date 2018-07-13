@@ -1,0 +1,9 @@
+There are two main components that we want to load up from files for use in the animation system. One is animated models and the other is animations.
+
+For animated models (AnimatedModel), we are going to need to extract the mesh (skin) and the skeleton (hierarchy of joints).
+
+Mesh data is just everything that is stored in a VAO: vertex position, texture coordinates, normals, IDs of joints and weights. When you're parsing skinning information (ie joint ids and weights), you need to be aware of the limitations of the animation system that we've built: each vertex can only have a maximum of three joints affecting it (so 3 joint ids and 3 weights) --> therefore, you'll only have to take the three most influential joint id and weights. The second thing to be careful with is that all of the weights that affect a vertex must add up to one. Since we are going to be taking the three most influential ids (weights; there are likely to be more than three joints that affect a certain vertex defined in collada files), the weights won't add up to one --> normalize the weight values.
+
+The skeleton is made up of a hierarchy of _**Joint**_s and each **Joint** needs the following data: index, name and the original bind transform of the joint (either in bone-space, relative to the parent joint, or in model-space, if the exported format supports that --> in this case assign it (model-space bind transform) to **inverseBindTransform**): `public Joint(int index, String name, Matrix4f bindLocalTransform)`. 
+  - The joint **index** is the position in the **jointTransforms** (in animatedEntityVertex.glsl) array and it has to correspond with the joint IDs (**in_jointIndices** in animatedEntityVertex.glsl) - you have to use indexes that the file is using for a joint, rather than coming up with your own order.
+  - name is used to identify a joint and in _**Animation**_ data structure to indicate which transform applies to each joint.
