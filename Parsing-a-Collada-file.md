@@ -90,7 +90,37 @@ _vcount_ data tells us how many joints affect each vertex (there should be x val
 
 ![colllada weight](https://preview.ibb.co/cBkNK8/collada_weights.png)
 
-To find out about the hierarchy of the joints, we have to navigate to the _visual_scenes_ library. There, we can find the root joint in the first _node_ section (type="JOINT" confirms that it is a joint). The id gives us the name of this joint --> we can get the index of this joint by finding its position in the list of joints from _controllers_ section. Each specified joint has indented nodes of children joints (or none if there are no children joints) and it's original bone-space transform.
+To find out about the **hierarchy of the joints**, we have to navigate to the _visual_scenes_ library. There, we can find the root joint in the first _node_ section (type="JOINT" confirms that it is a joint). The id gives us the name of this joint --> we can get the index of this joint by finding its position in the list of joints from _controllers_ section. Each specified joint has indented nodes of children joints (or none if there are no children joints) and it's original bone-space transform.
 
+**ANIMATION DATA** is in the _animations_ library. This contains the animation data for each of the joints of a model. This looks like:
+
+![animlib](https://image.ibb.co/eYALp8/collada_animations_library.png)
+
+If you open one of the animation nodes, you are greeted by the following:
+
+![torsoajk](https://i.imgur.com/QKsTOKv.png)
+
+Animation data for each joint comprises of input and output, specified in _sampler_ node:
+```xml
+<sampler id="Armature_torso_pose_matrix-sampler">
+        <input semantic="INPUT" source="#Armature_torso_pose_matrix-input"/>
+        <input semantic="OUTPUT" source="#Armature_torso_pose_matrix-output"/>
+        <input semantic="INTERPOLATION" source="#Armature_torso_pose_matrix-interpolation"/>
+</sampler>
+```
+From the source of input, we can obtain the list of times for each of the keyframes of this joint:
+```xml
+<source id="Armature_torso_pose_matrix-input">
+        <float_array id="Armature_torso_pose_matrix-input-array" count="11">0.04166662 0.125 0.2083333 0.375 0.5416667 0.7083333 ... 
+```
+
+The output is the list of bone-space transforms at each of those keyframes:
+```xml
+<source id="Armature_torso_pose_matrix-output">
+        <float_array id="Armature_torso_pose_matrix-output-array" count="176">0.9550999 0.04036125 -0.2935219 0.01349609 0.2885617 ...
+```
+For example, at time 0.04166662 the jont will have this `0.9550999 0.04036125 -0.2935219 0.01349609 0.2885617 ... up to element 16` transform.
+
+The target attribute in the channel node tells us the name of the joint to which these keyframes refer to.
 
 
