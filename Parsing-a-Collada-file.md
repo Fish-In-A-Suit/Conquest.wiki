@@ -35,10 +35,32 @@ In my example, indices follow `vertex_position vertex_normal and vertex_texcoord
 
 **SKINNING DATA** (joints and weights that affect each vertex) is found in the _controllers_ library.
 
-//joints info here
+An example of joints section would be the following:
+```xml
+<controller id="Armature_tobby-skin" name="Armature">
+      <skin source="#Cube_000-mesh">
+        <bind_shape_matrix>0.9999999 0 0 0 0 1 -7.45058e-9 1.11759e-8 0 -7.45058e-9 1 -4.76837e-7 0 0 0 1</bind_shape_matrix>
+        <source id="Armature_tobby-skin-joints">
+          <Name_array id="Armature_tobby-skin-joints-array" count="29">torso chest neck head Upper_Arm_L Lower_Arm_L Hand_L Fingers01_L Fingers02_L Thumb01_L Thumb02_L Upper_Arm_R Lower_Arm_R Hand_R Fingers01_R Fingers02_R Thumb01_R Thumb02_R Upper_Leg_L Lower_Leg_L Upper_Leg_R Lower_Leg_R Lower_Leg_L_001 Lower_Leg_L_002 Toes_Control_L Lower_Leg_R_001 Lower_Leg_R_002 Toes_Control_R Hat</Name_array>
+          <technique_common>
+            <accessor source="#Armature_tobby-skin-joints-array" count="29" stride="1">
+              <param name="JOINT" type="name"/>
+            </accessor>
+          </technique_common>
+        </source>
+<source id="Armature_tobby-skin-bind_poses">
+          <float_array id="Armature_tobby-skin-bind_poses-array" count="464">0.3604596 0 0 0.008701086 3.03334e-7 0.01854109 0.3599773 -2.092182 0 -0.3599824 0.01854079 -0.09485429 ... etc</float_array>
+          <technique_common>
+            <accessor source="#Armature_tobby-skin-bind_poses-array" count="29" stride="16">
+              <param name="TRANSFORM" type="float4x4"/>
+            </accessor>
+          </technique_common>
+        </source>
+```
+The line  `<Name_array id="Armature_tobby-skin-joints-array" count="29"> ... ` is important, since it tells us the index of all of the joints in the model. `torso` joint is index 0, `chest` joint is index 1, `neck` joint is index 2 and so on. To confirm that this information refers to the list of joints, take a look at the _joints_ node (xml section below). The line `<input semantic="JOINT" source="#Armature_tobby-skin-joints"/>` tells that joints can be found at source specified by `#Armature_tobby-skin-joints` String, which is the same as the source of the node where the names of the joints are listed.
 
 An example of weights section would be the following:
-```
+```xml
 <source id="Armature_tobby-skin-weights">
     <float_array id="Armature_tobby-skin-weights-array" count="1917">0.2986837 0.3652646 0.008785247 0.3272664 0.5671062 0.1636662 0.2692276 ... etc
     <technique_common>
@@ -62,5 +84,9 @@ At the beginning (`<float_array id="Armature_tobby-skin-weights-array" count="19
 
 ![collada jw pair](https://image.ibb.co/etgXmo/collade_JW_pair.png)
 
-_vcount_ data tells us how many joints affect each vertex (there should be x values here, where x is equal to the number of vertices a model has). `4` at the beginning of _vcount_ tells us that the first vertex is affected by 4 joints: `12 0`, `13 1`,`14 2` and `16 3`. Do note that rather than going at the start of the `v` line again, these three joints are taken from the end of where the line has been read by the previous vertex-joint relations from `vcount`. For example, the second vertex is affected by three joints: `12 4`, `13 5` and `16 6`, RATHER THAN `12 0`, `13 1` and `14 2`
+_vcount_ data tells us how many joints affect each vertex (there should be x values here, where x is equal to the number of vertices a model has). `4` at the beginning of _vcount_ tells us that the first vertex is affected by 4 joints: `12 0`, `13 1`,`14 2` and `16 3`. Do note that rather than going at the start of the `v` line again, these three joints are taken from the end of where the line has been read by the previous vertex-joint relations from `vcount`. For example, the second vertex is affected by three joints: `12 4`, `13 5` and `16 6`, RATHER THAN `12 0`, `13 1` and `14 2`. One more note: these integers in vcount and v do not refer to the actual weight values. They are indexes which have to be used to get the actual weight value from the array of weights.
+
+![colllada weight](https://preview.ibb.co/cBkNK8/collada_weights.png)
+
+
 
