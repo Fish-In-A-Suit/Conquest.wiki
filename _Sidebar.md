@@ -68,6 +68,7 @@
     - [JointTransform](https://github.com/Fish-In-A-Suit/Conquest/wiki/JointTransform)
     - [Quaternion](https://github.com/Fish-In-A-Suit/Conquest/wiki/Quaternion)
     - [Animator](https://github.com/Fish-In-A-Suit/Conquest/wiki/Animator)
+    - [Parsing a Collada file](https://github.com/Fish-In-A-Suit/Conquest/wiki/Parsing-a-Collada-file)
 
   - [Setting up Eclipse for LWJGL development](https://github.com/Fish-In-A-Suit/Conquest/wiki/Setting-up-Eclipse-for-LWJGL-development)
   - [HashMap](https://github.com/Fish-In-A-Suit/Conquest/wiki/HashMaps)
