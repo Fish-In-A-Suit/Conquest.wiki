@@ -17,3 +17,8 @@ Collada files are structured in `.xml` format. It is split into multiple section
 Geometries library stores basic mesh data, same as the one you'd expect to find in a .obj file. From here, we can parse vertex position, texture coordinates, normals and indices.
 
 ![collada geometries lib](https://preview.ibb.co/iQvy7T/collada_gheometries_lib_finished.jpg)
+
+In comparison to .obj, the Collada format already gives you the number of floats that are in a desired array, specified by the **count** variable. _Accessor_ section gives further information about model data - for vertex positions, it tells how many floats comprise one vertex position and how many vertex positional vectors there are in total.
+`<accessor source="#Cube_000-mesh-positions-array" count="911" stride="3">` <-- This tells that there are 911 vertex positional vectors and that each vector is comprised of 3 floats. Similar for normals and textures.
+
+
