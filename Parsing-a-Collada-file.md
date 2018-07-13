@@ -31,6 +31,36 @@ Indices are defined in the _Polylist_ node - similar to face elements in .obj, j
           <p> 8 0 0 19 0 1 2 0 2 75 1 3 79 1 4 56 1 5 77 2 6 59 2 7 80 2 8 14 3 9 13 3 10 16 3 11
 </polylist>
 ```
-In my example, indices follow vertex_position vertex_normal and vertex_texcoord paradigm. For example, `8 0 0` defines that that face is comprised of the vertex position at index 8 (+1 +2 ?), vertex normal at index 0 (+1 +2 ?) and texture coordinate at index 0 (+1 ?) in corresponding arrays.
+In my example, indices follow `vertex_position vertex_normal and vertex_texcoord paradigm`. For example, `8 0 0` defines that that face is comprised of the vertex position at index 8 (+1 +2 ?), vertex normal at index 0 (+1 +2 ?) and texture coordinate at index 0 (+1 ?) in corresponding arrays.
 
+**SKINNING DATA** (joints and weights that affect each vertex) is found in the _controllers_ library.
+
+//joints info here
+
+An example of weights section would be the following:
+```
+<source id="Armature_tobby-skin-weights">
+    <float_array id="Armature_tobby-skin-weights-array" count="1917">0.2986837 0.3652646 0.008785247 0.3272664 0.5671062 0.1636662 0.2692276 ... etc
+    <technique_common>
+        <accessor source="#Armature_tobby-skin-weights-array" count="1917" stride="1">
+            <param name="WEIGHT" type="float"/>
+        </accessor>
+    </technique_common>
+</source>
+     <joints>
+         <input semantic="JOINT" source="#Armature_tobby-skin-joints"/>
+         <input semantic="INV_BIND_MATRIX" source="#Armature_tobby-skin-bind_poses"/>
+     </joints>
+     <vertex_weights count="911">
+         <input semantic="JOINT" source="#Armature_tobby-skin-joints" offset="0"/>
+         <input semantic="WEIGHT" source="#Armature_tobby-skin-weights" offset="1"/>
+         <vcount>4 3 3 4 4 4 4 4 3 3 5 4 3 2 2 2 2 2 5 5 3 4 4 3 4 4 5 5 2 4 4 2 2 4 ... etc
+         <v>12 0 13 1 14 2 16 3 12 4 13 5 16 6 12 7 13 8 14 9 12 10 13 11 14 12 ... etc
+    </vertex_weights>
+```
+At the beginning (`<float_array id="Armature_tobby-skin-weights-array" count="1917">0.2986837 0.3652646 0.008785247 0.3272664 0.5671062 0.1636662 0.2692276 ... etc`) the weight values of the model are specified. When parsing weights, reading this data (and storing weight values as floats) would be the first step. The majority of the important stuff regarding weights is found in the _vertex_weights_ node. The `count` value referes to the number of vertices in the model. The above input information tells us that the data in _<v>_ node is in the format `joint weight`, like so:
+
+![collada jw pair](https://image.ibb.co/etgXmo/collade_JW_pair.png)
+
+_vcount_ data tells us how many joints affect each vertex (there should be x values here, where x is equal to the number of vertices a model has). `4` at the beginning of _vcount_ tells us that the first vertex is affected by 4 joints: `12 0`, `13 1`,`14 2` and `16 3`. Do note that rather than going at the start of the `v` line again, these three joints are taken from the end of where the line has been read by the previous vertex-joint relations from `vcount`. For example, the second vertex is affected by three joints: `12 4`, `13 5` and `16 6`, RATHER THAN `12 0`, `13 1` and `14 2`
 
