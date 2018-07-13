@@ -90,5 +90,7 @@ _vcount_ data tells us how many joints affect each vertex (there should be x val
 
 ![colllada weight](https://preview.ibb.co/cBkNK8/collada_weights.png)
 
+To find out about the hierarchy of the joints, we have to navigate to the _visual_scenes_ library. There, we can find the root joint in the first _node_ section (type="JOINT" confirms that it is a joint). The id gives us the name of this joint --> we can get the index of this joint by finding its position in the list of joints from _controllers_ section.
+
 
 
