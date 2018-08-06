@@ -24,7 +24,7 @@ An animated model is made out of two things: the skeleton and the skin. The skel
 Each _**Joint**_ has a:
   - **list of children joints**
   - **id**, so it can be identified
-  - **Matrix4f transform**, which refers to the current position and rotation of that joint. By changing the transform of the joint we change how the joints are positioned and therefore put our model into different poses. 
+  - **Matrix4f transform**, which refers to the current position and rotation of that joint in model space. By changing the transform of the joint we change how the joints are positioned and therefore put our model into different poses. 
 
 ### Renderer
 The renderer's job is to take in an AnimatedModel instance and render it onto the screen in the pose determined by the joint transforms. The joint transforms are going to be loaded to the shaders as an uniform array of type mat4. The information about how much each vertex is affected by those joints comes from the vao of the model as per-vertex attribtues (in_jointIndices and in_weights). The vertex shader calculates the deformed position of a vertex by applying the transforms of all the joints that affect it and taking the weighted average of the result.
