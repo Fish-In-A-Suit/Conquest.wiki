@@ -7,3 +7,4 @@ A **regular expression** defines a search pattern for strings. The abbreviation 
 Note that
 * regular expressions are case-sensitive. Searching `BKANJBWA` for `abc` won't return any matches.
 * pattern `.` matches each and every String. Searching `Poo` with `.` matches `Poo`; it's because dot is a special character. If you wanted to seach for a dot, then you would have to precede it with an escape character (`\`) like this `\.`.
+* All of the characters that need to be escaped like the dot are: `.[{()}]\$|?*+` Note that if you want to search for backslash (`\`), you have to escape itself: `\\`
