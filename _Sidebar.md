@@ -58,6 +58,7 @@
   - [GLSL](https://github.com/Fish-In-A-Suit/Conquest/wiki/GLSL---OpenGL-Shading-Language)
   - [Rendering with OpenGL](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-OpenGL)
   - [Rendering with index buffers](https://github.com/Fish-In-A-Suit/Conquest/wiki/Rendering-with-index-buffers)
+  - [Understanding regex in Java](https://github.com/Fish-In-A-Suit/Conquest/wiki/Understanding-regex-expressions-in-Java)
 
   - [Skeletal animation](https://github.com/Fish-In-A-Suit/Conquest/wiki/Skeletal-animation)
     - [Joint](https://github.com/Fish-In-A-Suit/Conquest/wiki/Joint)
