@@ -1,4 +1,9 @@
+Tutorial: [Regular Expressions (Regex) Tutorial: How to Match Any Pattern of Text](https://www.youtube.com/watch?v=sa-TUpSx1JA)
+
 A **regular expression** defines a search pattern for strings. The abbreviation for regular expression is **regex**. The search pattern can be anything from a simple character, a fixed string or a complex expression containing special characters describing the pattern. The pattern defined by the regex may match one or several times or not at all for a given string.
 
 **Regular expressions can be used to search, edit and manipulate text.**
 
+Note that
+* regular expressions are case-sensitive. Searching `BKANJBWA` for `abc` won't return any matches.
+* pattern `.` matches each and every String. Searching `Poo` with `.` matches `Poo`; it's because dot is a special character. If you wanted to seach for a dot, then you would have to precede it with an escape character (`\`) like this `\.`.
