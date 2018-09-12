@@ -19,7 +19,20 @@ Types of characters that we can match are:
 \s       - whitespace (space, tab, newline)
 \S       - not whitespace
 
+Anchors (match invisible positions before or after characters:
 \b       - word boundary
 \B       - not a word boundary
-\
+^        - beginning of a string
+$        - end of a string
 ```
+
+Example: searching string `Ha HaHa` for word boundaries:
+* pattern: `\bHa` matches `Ha Ha`; there is a word boundary at the start of the line (first `Ha`) and space is also a word boundary, so the first `Ha` in `HaHa` gets matched as well. Last `Ha` in `HaHa` doesn't get matched because there is no word boundary between the two "`Ha`"s
+* pattern `\BHa` matches only the last `Ha` in `HaHa`
+* using two word boundaries, like `\bHa\b` only matches the first `Ha` in the string
+* if you'd want to match a `Ha` that was only at the beginning of a string, use `^Ha`
+* if you'd want to match a `Ha` that was only ath the end of a string, use `$Ha`
+
+Example: searching through telephone numbers `321-555-4321` and `123.555.1234`
+* `\d\d\d.\d\d\d.\d\d\d\d`: "search for three digits, allow any character, search another three digits, allow any character and search for four digits
+
