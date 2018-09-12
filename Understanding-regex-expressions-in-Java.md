@@ -82,5 +82,5 @@ private static final Pattern CLOSED = Pattern.compile("(</|/>)");
 * **START_TAG** refers to all of the characters that are found between the starting and ending tags of a node (`<` and `>`). `<(.+?)>` = match one or more (and zero or one) characters between `<` and `>`. If this was compared against `<float_array id="Cube-mesh-map-0-array" count="8520">0.7784072 0.465048 0.7570394 0.4704542 0.7588501 0.4620934 0.7588501</float_array>`, it would return `<float_array id="Cube-mesh-map-0-array" count="8520"></float_array>`.
 * **ATTR_NAME** refers to all of the characters that are found prior to equals sign (ie, the name of an attribute).`(.+?)=`= match one or more (and zero or one) characters from the input string prior to `=` sign.
 * **ATTR_VAL** refers to the value of the attribute (specified by ATTR_NAME). In Collada, the values of the attributes are enclosed withing "" - note that they have be escaped in java using backslashes, so that Java doesn't read such characters as String termination ones. `\"(.+?)\"` = match one or more (and zero or one) characters that are found between `"` and `"`.
-* CLOSED refers to the closing tag. It matches either `</` or `/>` characters: `(</|/>)`
+* **CLOSED** refers to the closing tag. It matches either `</` or `/>` characters: `(</|/>)`
 
