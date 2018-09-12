@@ -71,7 +71,7 @@ Mr. T
 * Groups allow to match several different patterns. To create a group, use parantheses: `M(r|s|rs)\.?\s[A-Z]\w*` --> first, seek for an `M`, and then allow either `r`, `s` or `rs` to follow. Allow a dot to or not to follow (question mark). Continue with a whitespace character, search for a Capital letter and allow 0 or more word characters to follow.
 
 **Some examples from collada xml parser**:
-```
+```java
 private static final Pattern DATA = Pattern.compile(">(.+?)<");
 private static final Pattern START_TAG = Pattern.compile("<(.+?)>");
 private static final Pattern ATTR_NAME = Pattern.compile("(.+?)=");
