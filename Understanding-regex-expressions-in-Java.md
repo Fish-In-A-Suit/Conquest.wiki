@@ -68,5 +68,5 @@ Mrs. Robinson
 Mr. T
 ```
 * `Mr\.?\s[A-Z]\w*`: First, search for `Mr`. Then, allow a dot to or not to follow `Mr` --> question mark allows 0 or none occurrences of the previous pattern being sought after (in this case, this is dot). Then, allow a spacebar and then search for a capital letter. Then, with the use of the asterisk, allow zero or more word characters to follow. Do note that if you were to use plus instead of the asterisk, therefore matching one or more word characters following the capital letter, Mr. T wouldn't be matched, since no characters follow after the capital letter.
-* Groups allow to match several different patterns. To create a group, use parantheses: M(r|s|rs)\.?\s[A-Z]\w* --> first, seek for an M, and then allow either r, s or rs to follow. Allow a dot to or not to follow (question mark). Continue with a whitespace character, search for a Capital letter and allow 0 or more word characters to follow.
+* Groups allow to match several different patterns. To create a group, use parantheses: `M(r|s|rs)\.?\s[A-Z]\w*` --> first, seek for an `M`, and then allow either `r`, `s` or `rs` to follow. Allow a dot to or not to follow (question mark). Continue with a whitespace character, search for a Capital letter and allow 0 or more word characters to follow.
 
