@@ -70,3 +70,13 @@ Mr. T
 * `Mr\.?\s[A-Z]\w*`: First, search for `Mr`. Then, allow a dot to or not to follow `Mr` --> question mark allows 0 or none occurrences of the previous pattern being sought after (in this case, this is dot). Then, allow a spacebar and then search for a capital letter. Then, with the use of the asterisk, allow zero or more word characters to follow. Do note that if you were to use plus instead of the asterisk, therefore matching one or more word characters following the capital letter, Mr. T wouldn't be matched, since no characters follow after the capital letter.
 * Groups allow to match several different patterns. To create a group, use parantheses: `M(r|s|rs)\.?\s[A-Z]\w*` --> first, seek for an `M`, and then allow either `r`, `s` or `rs` to follow. Allow a dot to or not to follow (question mark). Continue with a whitespace character, search for a Capital letter and allow 0 or more word characters to follow.
 
+**Some examples from collada xml parser**:
+```
+private static final Pattern DATA = Pattern.compile(">(.+?)<");
+private static final Pattern START_TAG = Pattern.compile("<(.+?)>");
+private static final Pattern ATTR_NAME = Pattern.compile("(.+?)=");
+private static final Pattern ATTR_VAL = Pattern.compile("\"(.+?)\"");
+private static final Pattern CLOSED = Pattern.compile("(</|/>)");
+```
+* DATA: refers to the data found between the end of the starting tag and the start of the end tag of a node. `>(.+?)<` = match one or more (and zero or one) characters between `>` and `<`. Example of such data in .dae file: `<float_array id="Cube-mesh-map-0-array" count="8520">0.7784072 0.465048 0.7570394 0.4704542 0.7588501 0.4620934 0.7588501</float_array>`. If this was matched against `>(.+?)<`, all of the numbers between `>` after count declaration and `<` of the ending tag for a float array would be returned.
+
