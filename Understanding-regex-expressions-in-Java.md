@@ -24,6 +24,11 @@ Anchors (match invisible positions before or after characters:
 \B       - not a word boundary
 ^        - beginning of a string
 $        - end of a string
+
+[]       - (charaacter set) matches characters in brackets
+[^ ]     - matches characters not in brackets
+|        - either or
+()       - group
 ```
 
 Example: searching string `Ha HaHa` for word boundaries:
@@ -34,5 +39,6 @@ Example: searching string `Ha HaHa` for word boundaries:
 * if you'd want to match a `Ha` that was only ath the end of a string, use `$Ha`
 
 Example: searching through telephone numbers `321-555-4321` and `123.555.1234`
-* `\d\d\d.\d\d\d.\d\d\d\d`: "search for three digits, allow any character, search another three digits, allow any character and search for four digits
+* `\d\d\d.\d\d\d.\d\d\d\d`: "search for three digits, allow any character, search another three digits, allow any character and search for four digits" goal: only match a phone number if it uses dash or dot as a separator --> use character sets
+* `\d\d\d[-.]\d\d\d[-.]\d\d\d\d` search for three digits, then allow dash or dot, search another three digits, allow dash or dot and search another four digits. Note: **there is no need to escape specifal characters in character sets**!
 
