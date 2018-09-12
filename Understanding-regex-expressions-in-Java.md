@@ -25,10 +25,17 @@ Anchors (match invisible positions before or after characters:
 ^        - beginning of a string
 $        - end of a string
 
-[]       - (charaacter set) matches characters in brackets
+[]       - (character set) matches characters in brackets
 [^ ]     - matches characters not in brackets
 |        - either or
 ()       - group
+
+Quantifiers:
+*        - 0 or more (of what you are searching for)
++        - 1 or more
+?        - 0 or one
+{3}      - exact number
+{3, 4}   - range of numbers (minimum, maximum)
 ```
 
 Example: searching string `Ha HaHa` for word boundaries:
@@ -40,7 +47,7 @@ Example: searching string `Ha HaHa` for word boundaries:
 
 Example: searching through telephone numbers `321-555-4321` and `123.555.1234`
 * `\d\d\d.\d\d\d.\d\d\d\d`: "search for three digits, allow any character, search another three digits, allow any character and search for four digits" goal: only match a phone number if it uses dash or dot as a separator --> use character sets
-* `\d\d\d[-.]\d\d\d[-.]\d\d\d\d` search for three digits, then allow dash or dot, search another three digits, allow dash or dot and search another four digits. Note: **there is no need to escape specifal characters in character sets**!
+* `\d\d\d[-.]\d\d\d[-.]\d\d\d\d` search for three digits, then allow dash or dot, search another three digits, allow dash or dot and search another four digits. Note: **there is no need to escape specifal characters in character sets**! Improvement with quantifiers: `\d{3}[-.]\d{3}[-.]\d{4}`: achieves the same as the example before
 
 Example: match telephone numbers only if they begin with 800 or 900, such as `800-555-4341` and `900-555-3456`:
 * `[89]00[-.]\d\d\d[-.]\d\d\d\d` allow 8 or 9 to be the first character, then search for 0 and 0 following that, then allow dash or dot, then search three digits, allow dash or dot and search 4 digits.
@@ -51,4 +58,14 @@ Example: specify a range of characters that you want to search through:
 * `[a-zA-Z]` searches through all lowercase a through z and all uppercase A through Z
 
 If a caret (^) is used inside a character set, it negates everything and matches everything that is not in the set (even all of the whitespace): `[^]`. If you'd wanted to match any character that is not lowercase letter: `[^a-z]`.
+
+Example: processing the following text
+```
+Mr.Schafer
+Mr Smith
+Ms Davis
+Mrs. Robinson
+Mr. T
+```
+* `Mr\.?\s[A-Z]\w*`: First, search for `Mr`. Then, allow a dot to or not to follow `Mr` --> question mark allows 0 or none occurrences of the previous pattern being sought after (in this case, this is dot). Then, allow a spacebar and then search for a capital letter. Then, with the use of the asterisk, allow zero or more word characters to follow. Do note that if you were to use plus instead of the asterisk, therefore matching one or more word characters following the capital letter, Mr. T wouldn't be matched, since no characters follow after the capital letter.
 
