@@ -48,4 +48,7 @@ Example: match telephone numbers only if they begin with 800 or 900, such as `80
 Example: specify a range of characters that you want to search through:
 * if you're a noob: `[1234567]`
 * if you're a pro: `[1-7]`
+* `[a-zA-Z]` searches through all lowercase a through z and all uppercase A through Z
+
+If a caret (^) is used inside a character set, it negates everything and matches everything that is not in the set (even all of the whitespace): `[^]`. If you'd wanted to match any character that is not lowercase letter: `[^a-z]`.
 
