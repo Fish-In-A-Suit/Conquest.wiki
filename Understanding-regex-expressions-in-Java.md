@@ -42,3 +42,10 @@ Example: searching through telephone numbers `321-555-4321` and `123.555.1234`
 * `\d\d\d.\d\d\d.\d\d\d\d`: "search for three digits, allow any character, search another three digits, allow any character and search for four digits" goal: only match a phone number if it uses dash or dot as a separator --> use character sets
 * `\d\d\d[-.]\d\d\d[-.]\d\d\d\d` search for three digits, then allow dash or dot, search another three digits, allow dash or dot and search another four digits. Note: **there is no need to escape specifal characters in character sets**!
 
+Example: match telephone numbers only if they begin with 800 or 900, such as `800-555-4341` and `900-555-3456`:
+* `[89]00[-.]\d\d\d[-.]\d\d\d\d` allow 8 or 9 to be the first character, then search for 0 and 0 following that, then allow dash or dot, then search three digits, allow dash or dot and search 4 digits.
+
+Example: specify a range of characters that you want to search through:
+* if you're a noob: `[1234567]`
+* if you're a pro: `[1-7]`
+
