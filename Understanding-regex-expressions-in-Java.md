@@ -84,3 +84,6 @@ private static final Pattern CLOSED = Pattern.compile("(</|/>)");
 * **ATTR_VAL** refers to the value of the attribute (specified by ATTR_NAME). In Collada, the values of the attributes are enclosed withing "" - note that they have be escaped in java using backslashes, so that Java doesn't read such characters as String termination ones. `\"(.+?)\"` = match one or more (and zero or one) characters that are found between `"` and `"`.
 * **CLOSED** refers to the closing tag. It matches either `</` or `/>` characters: `(</|/>)`
 
+**Matching in Java using Pattern and Matcher:**
+In Java, performing regex operations is done using two classes: Pattern and Matcher. Pattern refers to a regular expression, specified as a string, which must first be compiled into an instance of the Pattern class (for example: `Pattern dot = Pattern.compile(".");`) The resulting pattern can then be used to create a Matcher object that can match arbitrary character sequences against the regular expression. All of the state involved in performing a match resides in the matcher, and not in the pattern.
+
