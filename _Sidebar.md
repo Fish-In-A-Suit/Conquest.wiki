@@ -1,7 +1,7 @@
 # Navigation
 ## Introductory pages
 - [Home](https://github.com/Fish-In-A-Suit/Conquest/wiki)
-[Book of life](https://github.com/Fish-In-A-Suit/Conquest/wiki/Book-of-life)
+- [Book of life](https://github.com/Fish-In-A-Suit/Conquest/wiki/Book-of-life)
 - [Repository layout](https://github.com/Fish-In-A-Suit/Conquest/wiki/Conquest-repository-layout)
 - [Principles of updating](https://github.com/Fish-In-A-Suit/Conquest/wiki/Principles-of-updating)
 
